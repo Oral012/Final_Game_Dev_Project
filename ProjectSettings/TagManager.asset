@@ -44,5 +44,8 @@ TagManager:
   - name: background
     uniqueID: 1803170957
     locked: 0
+  - name: Character
+    uniqueID: 1195691353
+    locked: 0
   m_RenderingLayers:
   - Default

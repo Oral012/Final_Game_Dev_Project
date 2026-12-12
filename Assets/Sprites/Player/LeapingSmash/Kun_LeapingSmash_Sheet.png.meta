@@ -1,0 +1,307 @@
+fileFormatVersion: 2
+guid: 5a91621a33ad896448f82967f7198035
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4719977096670957375
+    second: Kun_LeapingSmash_Sheet_0
+  - first:
+      213: 436139195254170712
+    second: Kun_LeapingSmash_Sheet_1
+  - first:
+      213: 320374224227453711
+    second: Kun_LeapingSmash_Sheet_2
+  - first:
+      213: -8590772204779304011
+    second: Kun_LeapingSmash_Sheet_3
+  - first:
+      213: 7784080066570012507
+    second: Kun_LeapingSmash_Sheet_4
+  - first:
+      213: 4590541698368956894
+    second: Kun_LeapingSmash_Sheet_5
+  - first:
+      213: 2176890068674716343
+    second: Kun_LeapingSmash_Sheet_6
+  - first:
+      213: -1636782091250208305
+    second: Kun_LeapingSmash_Sheet_7
+  - first:
+      213: 1061276766328919692
+    second: Kun_LeapingSmash_Sheet_8
+  - first:
+      213: -50680775817200976
+    second: Kun_LeapingSmash_Sheet_9
+  - first:
+      213: -6454299082471717689
+    second: Kun_LeapingSmash_Sheet_10
+  - first:
+      213: 2505882145561993705
+    second: Kun_LeapingSmash_Sheet_11
+  - first:
+      213: 7153128848734496150
+    second: Kun_LeapingSmash_Sheet_12
+  - first:
+      213: -12649689659795582
+    second: Kun_LeapingSmash_Sheet_13
+  - first:
+      213: -8230172303212447546
+    second: Kun_LeapingSmash_Sheet_14
+  - first:
+      213: 4413827500931298319
+    second: Kun_LeapingSmash_Sheet_15
+  - first:
+      213: -7659496500171914726
+    second: Kun_LeapingSmash_Sheet_16
+  - first:
+      213: -8669385373071652585
+    second: Kun_LeapingSmash_Sheet_17
+  - first:
+      213: -6517278848922872035
+    second: Kun_LeapingSmash_Sheet_18
+  - first:
+      213: -649668486869875351
+    second: Kun_LeapingSmash_Sheet_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 135
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Kun_LeapingSmash_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 905
+        width: 353
+        height: 269
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0b2fc86d54f7eb0800000000000000
+      internalID: -4719977096670957375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kun_LeapingSmash_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 893
+        width: 391
+        height: 406
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57ca17249b960c60800000000000000
+      internalID: 7784080066570012507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kun_LeapingSmash_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 451
+        width: 476
+        height: 399
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2ae6adbfdd53e10800000000000000
+      internalID: 2176890068674716343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kun_LeapingSmash_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 457
+        width: 647
+        height: 269
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ba79785a12fb4ff0800000000000000
+      internalID: -50680775817200976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kun_LeapingSmash_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 9
+        width: 416
+        height: 356
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9650b5a04f9ebf6f0800000000000000
+      internalID: -649668486869875351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6943d6e82fac63f45b093276319cbe63
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Kun_LeapingSmash_Sheet_0: -4719977096670957375
+      Kun_LeapingSmash_Sheet_1: 436139195254170712
+      Kun_LeapingSmash_Sheet_10: -6454299082471717689
+      Kun_LeapingSmash_Sheet_11: 2505882145561993705
+      Kun_LeapingSmash_Sheet_12: 7153128848734496150
+      Kun_LeapingSmash_Sheet_13: -12649689659795582
+      Kun_LeapingSmash_Sheet_14: -8230172303212447546
+      Kun_LeapingSmash_Sheet_15: 4413827500931298319
+      Kun_LeapingSmash_Sheet_16: -7659496500171914726
+      Kun_LeapingSmash_Sheet_17: -8669385373071652585
+      Kun_LeapingSmash_Sheet_18: -6517278848922872035
+      Kun_LeapingSmash_Sheet_19: -649668486869875351
+      Kun_LeapingSmash_Sheet_2: 320374224227453711
+      Kun_LeapingSmash_Sheet_3: -8590772204779304011
+      Kun_LeapingSmash_Sheet_4: 7784080066570012507
+      Kun_LeapingSmash_Sheet_5: 4590541698368956894
+      Kun_LeapingSmash_Sheet_6: 2176890068674716343
+      Kun_LeapingSmash_Sheet_7: -1636782091250208305
+      Kun_LeapingSmash_Sheet_8: 1061276766328919692
+      Kun_LeapingSmash_Sheet_9: -50680775817200976
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
