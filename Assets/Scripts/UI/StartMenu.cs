@@ -1,0 +1,118 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public enum Difficulty { Apprentice, Warrior, Grandmaster }
+
+/// Self-contained start screen: player name, difficulty, PLAY button.
+/// No other project scripts are required.
+
+/// Other scripts can read:
+///   StartMenu.GameStarted, StartMenu.SelectedDifficulty, StartMenu.PlayerName
+///   StartMenu.OnPlay (event, fired once when PLAY is pressed)
+///   StartMenu.SubmitScore(score)  -> saves a best score per difficulty
+///
+/// While the menu is showing, Time.timeScale is 0 (freezeUntilPlay), so enemies,
+/// spawners and animations are frozen until the player presses PLAY.
+public class StartMenu : MonoBehaviour
+{
+    public static bool GameStarted { get; private set; }
+    public static Difficulty SelectedDifficulty { get; private set; } = Difficulty.Warrior;
+    public static string PlayerName { get; private set; } = "PLAYER";
+    public static event Action<Difficulty, string> OnPlay;
+
+    public static int GetBest(Difficulty d) => PlayerPrefs.GetInt("kls_best_" + d, 0);
+    public static string GetBestName(Difficulty d) => PlayerPrefs.GetString("kls_best_" + d + "_name", "-");
+
+    /// Call at game over. Returns true if it is a new best for the current difficulty.
+    public static bool SubmitScore(int score)
+    {
+        if (score <= GetBest(SelectedDifficulty)) return false;
+        PlayerPrefs.SetInt("kls_best_" + SelectedDifficulty, score);
+        PlayerPrefs.SetString("kls_best_" + SelectedDifficulty + "_name", PlayerName);
+        PlayerPrefs.Save();
+        return true;
+    }
+    
+    [Header("Panels")]
+    public GameObject menuPanel;             
+    public GameObject[] showOnPlay;           
+    public bool freezeUntilPlay = true;
+
+    [Header("Widgets")]
+    public Button playButton;
+    public Button apprenticeButton, warriorButton, grandmasterButton;
+    public TMP_InputField nameInput;
+    public TMP_Text modeDescriptionText;
+    public TMP_Text bestScoreText;
+    public Color selectedColor = new Color(1f, 0.8f, 0.2f);
+    public Color normalColor = Color.white;
+
+    const string NameKey = "kls_player_name";
+
+    void Awake()
+    {
+        GameStarted = false;
+        if (freezeUntilPlay) Time.timeScale = 0f;
+    }
+
+    void Start()
+    {
+        if (menuPanel) menuPanel.SetActive(true);
+        foreach (var go in showOnPlay) if (go) go.SetActive(false);
+
+        if (nameInput)
+        {
+            nameInput.characterLimit = 12;
+            nameInput.text = PlayerPrefs.GetString(NameKey, "");
+            nameInput.onSubmit.AddListener(_ => Play());         
+        }
+
+        if (playButton)        playButton.onClick.AddListener(Play);
+        if (apprenticeButton)  apprenticeButton.onClick.AddListener(() => Select(Difficulty.Apprentice));
+        if (warriorButton)     warriorButton.onClick.AddListener(() => Select(Difficulty.Warrior));
+        if (grandmasterButton) grandmasterButton.onClick.AddListener(() => Select(Difficulty.Grandmaster));
+
+        Select(Difficulty.Warrior);
+    }
+
+    void OnDestroy() => Time.timeScale = 1f;    
+    void Select(Difficulty d)
+    {
+        SelectedDifficulty = d;
+        Tint(apprenticeButton,  d == Difficulty.Apprentice);
+        Tint(warriorButton,     d == Difficulty.Warrior);
+        Tint(grandmasterButton, d == Difficulty.Grandmaster);
+
+        if (modeDescriptionText)
+            modeDescriptionText.text =
+                d == Difficulty.Apprentice ? "Slow enemies  |  short words  |  light damage" :
+                d == Difficulty.Warrior    ? "Standard speed  |  mixed words  |  standard damage" :
+                                             "Fast enemies  |  long phrases  |  heavy damage";
+
+        if (bestScoreText)
+            bestScoreText.text = $"BEST: {GetBest(d)}  by {GetBestName(d)}";
+    }
+
+    void Tint(Button b, bool on)
+    {
+        if (b && b.image) b.image.color = on ? selectedColor : normalColor;
+    }
+
+    void Play()
+    {
+        if (GameStarted) return;
+
+        string n = nameInput ? nameInput.text.Trim().ToUpperInvariant() : "";
+        PlayerName = string.IsNullOrEmpty(n) ? "PLAYER" : n;
+        if (nameInput) PlayerPrefs.SetString(NameKey, nameInput.text);
+
+        GameStarted = true;
+        Time.timeScale = 1f;
+        if (menuPanel) menuPanel.SetActive(false);
+        foreach (var go in showOnPlay) if (go) go.SetActive(true);
+
+        OnPlay?.Invoke(SelectedDifficulty, PlayerName);
+    }
+}
