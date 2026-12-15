@@ -14,6 +14,7 @@ public class enemy : MonoBehaviour
     private float speedTigerSpirit = 1f;
     private float speedDvarapala = 0.5f;
     private float speedYaksha = 0.5f;
+    private bool isStopped;
 
     private void Awake()
     {
@@ -54,6 +55,11 @@ public class enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isStopped)
+        {
+            return;
+        }
+
         float speed = 0;
         switch (enemyType)
         {
@@ -71,5 +77,29 @@ public class enemy : MonoBehaviour
                 break;
         }
         transform.position = new Vector3(transform.position.x - speed * Time.deltaTime, transform.position.y, transform.position.z);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        StopIfPlayer(collision.gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        StopIfPlayer(other.gameObject);
+    }
+
+    private void StopIfPlayer(GameObject other)
+    {
+        if (!other.CompareTag("Player"))
+        {
+            return;
+        }
+
+        isStopped = true;
+        if (animator != null)
+        {
+            animator.SetBool("isWalk", false);
+        }
     }
 }
