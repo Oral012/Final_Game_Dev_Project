@@ -103,12 +103,38 @@ jobs:
               "Brace yourselves. The pull request has arrived."
           ]
           fallback_khmer_memes = [
-              "កូដសរសេរក្នុងឯកសារ ឯកសារក្នុងកុំព្យូទ័រ កូដល្អមិនមានប៊័គ មានប៊័គព្រោះសរសេរកូដ។",
-              "ហ្គេមលេងលើអេក្រង់ អេក្រង់នៅលើតុ បើហ្គេមមិនទាន់ដើរ គឺមកពីហ្គេមមិនទាន់រត់។",
-              "តួអង្គដើរលើដី ដីនៅក្នុងហ្គេម បើតួអង្គធ្លាក់ដី ព្រោះដីមិននៅក្រោមជើង។",
-              "ចុច Push ឡើង GitHub ឡើង GitHub ព្រោះចុច Push បើមិនទាន់ឃើញកូដ ព្រោះមិនទាន់បាន Pull។",
-              "គូររូបដាក់ក្នុងហ្គេម ហ្គេមមានរូបដែលគូរ គូរយប់គូរថ្ងៃ រូបនៅតែក្នុងអេក្រង់។"
+              "កូដសរសេរយប់ជ្រៅ ភ្នែកឡើងក្រហម ចុច Run ភ្លាមភ្លែត Error ឡើងពេញអេក្រង់។",
+              "ពាក្យចាស់ពោលថា សរសេរកូដកុំភ្លេច Save បើភ្លេច Save ហើយ នោះត្រូវសរសេរឡើងវិញ។",
+              "បើហ្គេមមិនទាន់ដើរ គឺមកពីហ្គេមមិនទាន់រត់ បើតួអង្គមិនទាន់ឈប់ គឺមកពីមិនទាន់ចុច Pause។",
+              "ចុច Push ឡើង GitHub ដោយក្តីសង្ឃឹម ប្រយ័ត្នភ្លេច Pull នាំឲ្យ Conflict ពេញភូមិ។",
+              "ប្រយុទ្ធទាំងយប់ ដូរស្ព្រាយទាំងថ្ងៃ ដើម្បីឲ្យហ្គេមដើរស្រួល តែភ្លេចដេកទៀតហើយ។"
           ]
+          khmer_meme_styles = [
+              (
+                  "4-Line Rhyming Comedy Poem (កំណាព្យកំប្លែង ៤ ឃ្លាមានជួន): Write 4 short rhyming Khmer lines "
+                  "with real Khmer end/internal rhyme (ជួន) about this commit's game dev change, ending with a sudden funny twist or relatable dev pain on line 4. "
+                  "Do NOT use 'X នៅក្នុង Y, Y នៅក្នុង Z' location chains."
+              ),
+              (
+                  "Fake Deep Khmer Proverb (សុភាសិតកំប្លែងបែបអ្នកប្រាជ្ញ): Start like ancient wisdom (e.g., 'ពាក្យចាស់ពោលថា...' or a wise-sounding proverb) "
+                  "in 2 to 4 balanced, poetic Khmer phrases that deliver absurdly obvious or sarcastically funny game-dev advice tied to this commit. "
+                  "Do NOT use 'X នៅក្នុង Y, Y នៅក្នុង Z' location chains."
+              ),
+              (
+                  "Classic Deadpan Obviousness (បែប 'ទឹកហូរក្រោមស្ពាន ស្ពាននៅលើទឹក'): Write 4 short chained Khmer phrases "
+                  "that sound deep and poetic while stating the completely obvious or circular logic about this commit's topic. "
+                  "Keep it punchy (strictly 4 short phrases max — never a long list ending with 'នៅលើដី/កម្ពុជា')."
+              ),
+              (
+                  "Overly Dramatic Khmer Soap-Opera / Epic Poem (កំណាព្យវីរភាពហួសហេតុ): Write 3 to 4 short rhythmic Khmer lines "
+                  "treating this commit's change (like fixing UI, enemy logic, or sprites) like an epic heroic war or tragic heartbreak."
+              ),
+              (
+                  "Playful Team-Teasing Couplet (កំណាព្យញោះមិត្តរួមក្រុម): Write 2 to 4 witty, rhythmic Khmer lines "
+                  "playfully teasing the developer or reminding the team (e.g., to pull, test, or admire the new feature) based on this commit."
+              ),
+          ]
+          chosen_meme_style = random.choice(khmer_meme_styles)
 
           commit_title = (os.environ.get("COMMIT_MSG") or os.environ.get("PR_TITLE") or "").strip()
 
@@ -119,10 +145,10 @@ jobs:
                       "Review the git commit/diff provided.\n"
                       "1. Under the label 'PATCH_NOTES:', write 1 to 2 clear, practical bullet points summarizing what changed in this commit. Keep it simple and direct.\n"
                       "2. Under the label 'PUNCHLINE:', write a short, witty 1-sentence dramatic action-movie tagline or humorous punchline based specifically on the changes made in this commit (e.g., In a world where enemies ignored walls, one developer dared to add colliders.).\n"
-                      "3. Under the label 'KHMER_MEME:', write a funny Khmer meme poem (កំណាព្យបែបកំប្លែង) in Khmer script ONLY, strictly following the classic Cambodian meme style of "
-                      "'ទឹកហូរក្រោមស្ពាន ស្ពាននៅលើទឹក ទឹកហូរល្ងាចព្រឹក ទឹកនៅលើមេឃ សត្វហើរលើមេឃ មេឃនៅលើដី' "
-                      "(4 to 6 short chained phrases that sound deep and poetic, linking one word to the next, while stating the completely obvious in a deadpan humorous way). "
-                      "Relate the imagery/topic to this commit's changes (about 80-100% relevant to the commit topic — e.g., sprites, combat, enemies, scenes, UI, bug fixes, animations, code), while keeping the funny Khmer meme rhythm and obviousness intact. Do not add English translation or explanation under KHMER_MEME:.\n\n"
+                      "3. Under the label 'KHMER_MEME:', write a funny Khmer meme poem (កំណាព្យបែបកំប្លែង) using ONLY standard Khmer Unicode characters (U+1780-U+17FF; NEVER mix Thai or Lao letters such as 'ว' — e.g. write ទ្វារបាល, never ទวារបាល).\n"
+                      f"For this commit, use this specific Khmer meme poem style: {chosen_meme_style}\n"
+                      "Keep it short (2 to 4 lines max), genuinely funny, and 80-100% relevant to this commit's changes (e.g., sprites, combat, enemies, scenes, UI, bug fixes, animations, code). "
+                      "Do not add English translation, style labels, or explanations under KHMER_MEME:.\n\n"
                       f"Commit / PR Title:\n{commit_title[:400]}\n\n"
                       f"Changed Files:\n" + "\n".join(changed_files[:15]) + f"\n\nDiff Summary:\n{diff_stat[:1500]}"
                   )
@@ -197,7 +223,10 @@ jobs:
                               punchline = f"\n\n━━━━━━━━━━━━━━━━━━━━━━\n🎬 <i>\"{html.escape(punch_part)}\"</i>"
                           meme_part = sections.get("KHMER_MEME", "").strip().strip('"').strip("'")
                           if meme_part:
-                              khmer_meme = f"\n\n📜 <b>កំណាព្យប្រចាំ Commit:</b>\n<i>{html.escape(meme_part)}</i>"
+                              if re.search(r"[\u0E00-\u0EFF]", meme_part):
+                                  print("Warning: Non-Khmer (Thai/Lao) script detected in KHMER_MEME; using fallback.", file=sys.stderr)
+                              else:
+                                  khmer_meme = f"\n\n📜 <b>កំណាព្យប្រចាំ Commit:</b>\n<i>{html.escape(meme_part)}</i>"
                       else:
                           patch_notes = f"\n\n🎮 <b>PATCH NOTES:</b>\n{html.escape(text_reply)}"
               except Exception as e:
