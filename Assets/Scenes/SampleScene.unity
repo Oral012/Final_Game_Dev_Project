@@ -495,6 +495,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &695129977
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 695129979}
+  - component: {fileID: 695129978}
+  m_Layer: 0
+  m_Name: UIManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &695129978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695129977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e83e1320b509868439b79be096089c94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIBuilder
+  font: {fileID: 0}
+  title: KUN LBOKATOR
+  subtitle: SPIRIT OF ANGKOR
+  panelColor: {r: 0.1, g: 0.07, b: 0.16, a: 0.95}
+  accent: {r: 1, g: 0.8, b: 0.2, a: 1}
+  freezeUntilPlay: 1
+  showOnPlay: []
+--- !u!4 &695129979
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695129977}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.40701, y: -0.03015, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &735802468 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8030022633084557924, guid: 798fd5317e1eb7f4c9cd86891b37cbcb, type: 3}
@@ -1055,3 +1106,4 @@ SceneRoots:
   - {fileID: 1735567372550349075}
   - {fileID: 403431864}
   - {fileID: 528823936}
+  - {fileID: 695129979}
