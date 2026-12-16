@@ -9,11 +9,6 @@ public class spawner : MonoBehaviour
     [SerializeField] private enemy[] enemyPrefabs;
     private IObjectPool<enemy> enemyPool;
 
-    public void setPool(IObjectPool<enemy> pool)
-    {
-        enemyPool = pool;
-    }
-
     private void Awake()
     {
         enemyPool = new ObjectPool<enemy>(CreateEnemy, OnGet, OnRelease);
