@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   enemyType: 1
+  wordList: {fileID: 4900000, guid: 9a2ceb872ab199c47913798cb08f8c23, type: 3}
 --- !u!50 &912345678901234020
 Rigidbody2D:
   serializedVersion: 5

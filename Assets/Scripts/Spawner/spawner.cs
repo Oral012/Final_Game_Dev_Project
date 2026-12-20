@@ -1,36 +1,40 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Pool;
 
 public class spawner : MonoBehaviour
 {
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private float timeBetweenSpawns = 2f;
-    private float timeSinceLastSpawn;
+    [SerializeField, Min(1)] private int enemiesInFirstWave = 5;
+    [SerializeField, Min(0)] private int enemiesAddedPerWave = 1;
+    [SerializeField, Min(0f)] private float spawnIntervalReductionPerWave = 0.1f;
+    [SerializeField, Min(0.1f)] private float minimumSpawnInterval = 0.5f;
+    [SerializeField, Range(0f, 1f)] private float movementSpeedIncreasePerWave = 0.1f;
+    [SerializeField, Min(1f)] private float maximumMovementSpeedMultiplier = 2f;
     [SerializeField] private enemy[] enemyPrefabs;
-    private IObjectPool<enemy> enemyPool;
 
-    private void Awake()
+    private readonly List<enemy> regularEnemyPrefabs = new List<enemy>();
+    private enemy bossPrefab;
+    private float timeSinceLastSpawn;
+    private int currentWave;
+    private int regularEnemiesToSpawn;
+    private int activeRegularEnemies;
+    private int activeBosses;
+    private bool bossSpawned;
+    private bool waveDisplaySynced;
+
+    private void OnEnable()
     {
-        enemyPool = new ObjectPool<enemy>(CreateEnemy, OnGet, OnRelease);
+        enemy.OnDefeated += HandleEnemyDefeated;
     }
 
-    private void OnGet(enemy enemy)
+    private void OnDisable()
     {
-        Vector3 position = enemy.transform.position;
-        position.x = spawnPoint.position.x;
-        position.z = spawnPoint.position.z;
-        enemy.transform.position = position;
-        enemy.gameObject.SetActive(true);
+        enemy.OnDefeated -= HandleEnemyDefeated;
     }
 
-    private void OnRelease(enemy enemy)
+    private void Start()
     {
-    }
-
-    void Start()
-    {
-        timeSinceLastSpawn = 0f;
-
         if (spawnPoint == null)
         {
             Debug.LogError("Spawner requires a spawn point.", this);
@@ -38,31 +42,158 @@ public class spawner : MonoBehaviour
             return;
         }
 
-        if (enemyPrefabs == null || enemyPrefabs.Length == 0)
+        if (enemyPrefabs != null)
         {
-            Debug.LogError("Spawner requires at least one enemy prefab.", this);
-            enabled = false;
+            foreach (enemy prefab in enemyPrefabs)
+            {
+                if (prefab == null)
+                {
+                    continue;
+                }
+
+                if (prefab.IsBoss)
+                {
+                    bossPrefab = prefab;
+                }
+                else
+                {
+                    regularEnemyPrefabs.Add(prefab);
+                }
+            }
         }
+
+        if (regularEnemyPrefabs.Count == 0)
+        {
+            Debug.LogError("Spawner requires at least one regular enemy prefab.", this);
+            enabled = false;
+            return;
+        }
+
+        if (bossPrefab == null)
+        {
+            Debug.LogError("Spawner requires a Yaksha boss prefab.", this);
+            enabled = false;
+            return;
+        }
+
+        StartWave(1);
     }
 
-    void Update()
+    private void Update()
     {
-        timeSinceLastSpawn += Time.deltaTime;
-
-        if (timeSinceLastSpawn < timeBetweenSpawns)
+        if (!StartMenu.GameStarted || GameUI.IsPaused || GameUI.IsGameOver)
         {
             return;
         }
 
-        timeSinceLastSpawn = 0f;
-        enemyPool.Get();
+        if (!waveDisplaySynced)
+        {
+            UpdateWaveDisplay();
+            waveDisplaySynced = true;
+        }
+
+        if (regularEnemiesToSpawn > 0)
+        {
+            timeSinceLastSpawn += Time.deltaTime;
+            if (timeSinceLastSpawn >= GetSpawnInterval())
+            {
+                SpawnRegularEnemy();
+                regularEnemiesToSpawn--;
+                timeSinceLastSpawn = 0f;
+                UpdateWaveDisplay();
+            }
+            return;
+        }
+
+        if (activeRegularEnemies > 0)
+        {
+            return;
+        }
+
+        if (IsBossWave() && !bossSpawned)
+        {
+            SpawnBoss();
+            bossSpawned = true;
+            UpdateWaveDisplay();
+            return;
+        }
+
+        if (activeBosses == 0)
+        {
+            StartWave(currentWave + 1);
+        }
     }
 
-    private enemy CreateEnemy()
+    private void StartWave(int wave)
     {
-        enemy prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+        currentWave = wave;
+        regularEnemiesToSpawn = Mathf.Max(1,
+            Mathf.Max(1, enemiesInFirstWave) + (currentWave - 1) * Mathf.Max(0, enemiesAddedPerWave));
+        activeRegularEnemies = 0;
+        activeBosses = 0;
+        bossSpawned = false;
+        timeSinceLastSpawn = 0f;
+        UpdateWaveDisplay();
+    }
+
+    private bool IsBossWave()
+    {
+        return currentWave % 3 == 0;
+    }
+
+    private float GetSpawnInterval()
+    {
+        float minimum = Mathf.Max(0.1f, minimumSpawnInterval);
+        float initial = Mathf.Max(minimum, timeBetweenSpawns);
+        float reduction = Mathf.Max(0f, spawnIntervalReductionPerWave);
+        return Mathf.Max(minimum, initial - (currentWave - 1) * reduction);
+    }
+
+    private float GetSpeedMultiplier()
+    {
+        float maximum = Mathf.Max(1f, maximumMovementSpeedMultiplier);
+        float increase = Mathf.Max(0f, movementSpeedIncreasePerWave);
+        return Mathf.Min(maximum, 1f + (currentWave - 1) * increase);
+    }
+
+    private void SpawnRegularEnemy()
+    {
+        enemy prefab = regularEnemyPrefabs[Random.Range(0, regularEnemyPrefabs.Count)];
         enemy spawnedEnemy = Instantiate(prefab, spawnPoint.position, spawnPoint.rotation);
-        spawnedEnemy.gameObject.SetActive(false);
-        return spawnedEnemy;
+        spawnedEnemy.SetWaveSpeedMultiplier(GetSpeedMultiplier());
+        activeRegularEnemies++;
+    }
+
+    private void SpawnBoss()
+    {
+        enemy spawnedBoss = Instantiate(bossPrefab, spawnPoint.position, spawnPoint.rotation);
+        spawnedBoss.SetWaveSpeedMultiplier(GetSpeedMultiplier());
+        activeBosses++;
+    }
+
+    private void HandleEnemyDefeated(enemy defeatedEnemy)
+    {
+        if (defeatedEnemy.IsBoss)
+        {
+            activeBosses = Mathf.Max(0, activeBosses - 1);
+        }
+        else
+        {
+            activeRegularEnemies = Mathf.Max(0, activeRegularEnemies - 1);
+        }
+
+        UpdateWaveDisplay();
+    }
+
+    private void UpdateWaveDisplay()
+    {
+        if (GameUI.Instance == null)
+        {
+            return;
+        }
+
+        int bossStillToCome = IsBossWave() && !bossSpawned ? 1 : 0;
+        int enemiesLeft = regularEnemiesToSpawn + activeRegularEnemies + activeBosses + bossStillToCome;
+        GameUI.Instance.SetWave(currentWave, enemiesLeft);
     }
 }

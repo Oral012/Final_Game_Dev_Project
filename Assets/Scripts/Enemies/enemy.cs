@@ -1,12 +1,21 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class enemy : MonoBehaviour
 {
+    public static event Action<enemy> OnDefeated;
+
     // Neak Ta position Y= -2.87
     // Tiger Spirit position Y= -2.85
     // Dvarapala position Y= -2.63
     // Yaksha position Y= -2.40
     [SerializeField] private int enemyType; // 0=Neak Ta, 1=Tiger Spirit, 2=Dvarapala, 3=Yaksha
+    [SerializeField] private TextAsset wordList;
+
+    public bool IsBoss => enemyType == 3;
 
     private Animator animator;
     private float yPos;
@@ -15,10 +24,66 @@ public class enemy : MonoBehaviour
     private float speedDvarapala = 0.5f;
     private float speedYaksha = 0.5f;
     private bool isStopped;
+    private bool isDead;
+    private string word;
+    private float waveSpeedMultiplier = 1f;
+
+    private static readonly HashSet<enemy> activeEnemies = new HashSet<enemy>();
+    private static readonly Dictionary<int, List<string>> wordsByType = new Dictionary<int, List<string>>();
+    private static TextAsset cachedWordList;
+    private static enemy inputOwner;
+    private static enemy typingTarget;
+    private static string typedWord = "";
+    private Keyboard subscribedKeyboard;
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
+    }
+
+    private void OnEnable()
+    {
+        activeEnemies.Add(this);
+        if (inputOwner == null)
+        {
+            inputOwner = this;
+        }
+
+        if (inputOwner == this)
+        {
+            SubscribeToKeyboard();
+        }
+    }
+
+    private void OnDisable()
+    {
+        activeEnemies.Remove(this);
+        if (GameUI.Instance != null)
+        {
+            GameUI.Instance.HideWord(transform);
+        }
+
+        if (typingTarget == this)
+        {
+            typingTarget = null;
+            typedWord = "";
+            RefreshWordDisplays();
+        }
+
+        if (inputOwner == this)
+        {
+            UnsubscribeFromKeyboard();
+            inputOwner = null;
+            foreach (enemy activeEnemy in activeEnemies)
+            {
+                if (activeEnemy != null && activeEnemy.isActiveAndEnabled)
+                {
+                    inputOwner = activeEnemy;
+                    inputOwner.SubscribeToKeyboard();
+                    break;
+                }
+            }
+        }
     }
 
     void SetEnemyPosition()
@@ -45,6 +110,8 @@ public class enemy : MonoBehaviour
     void Start()
     {
         SetEnemyPosition();
+        AssignWord();
+        RefreshWordDisplays();
 
         if (animator != null)
         {
@@ -55,6 +122,11 @@ public class enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (inputOwner == this)
+        {
+            SubscribeToKeyboard();
+        }
+
         if (isStopped)
         {
             return;
@@ -76,7 +148,259 @@ public class enemy : MonoBehaviour
                 speed = speedYaksha;
                 break;
         }
-        transform.position = new Vector3(transform.position.x - speed * Time.deltaTime, transform.position.y, transform.position.z);
+        transform.position = new Vector3(transform.position.x - speed * waveSpeedMultiplier * Time.deltaTime, transform.position.y, transform.position.z);
+    }
+
+    public void SetWaveSpeedMultiplier(float multiplier)
+    {
+        waveSpeedMultiplier = Mathf.Max(1f, multiplier);
+    }
+
+    private void AssignWord()
+    {
+        if (!wordList)
+        {
+            Debug.LogError("Enemy requires the Bokator word-list CSV to be assigned.", this);
+            return;
+        }
+
+        if (cachedWordList != wordList)
+        {
+            cachedWordList = wordList;
+            wordsByType.Clear();
+            ParseWordList(wordList.text);
+        }
+
+        if (!wordsByType.TryGetValue(enemyType, out List<string> availableWords) || availableWords.Count == 0)
+        {
+            Debug.LogError("The assigned word list has no words for enemy type " + enemyType + ".", this);
+            return;
+        }
+
+        word = availableWords[UnityEngine.Random.Range(0, availableWords.Count)];
+    }
+
+    private static void ParseWordList(string csv)
+    {
+        string[] lines = csv.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        foreach (string line in lines)
+        {
+            string[] columns = line.Split(',');
+            if (columns.Length < 3)
+            {
+                continue;
+            }
+
+            int type = GetEnemyType(columns[0].Trim());
+            string entry = columns[2].Trim().Trim('"').ToUpperInvariant();
+            if (type < 0 || string.IsNullOrEmpty(entry))
+            {
+                continue;
+            }
+
+            if (!wordsByType.TryGetValue(type, out List<string> entries))
+            {
+                entries = new List<string>();
+                wordsByType.Add(type, entries);
+            }
+
+            entries.Add(entry);
+        }
+    }
+
+    private static int GetEnemyType(string category)
+    {
+        if (string.Equals(category, "Neak Ta", StringComparison.OrdinalIgnoreCase)) return 0;
+        if (string.Equals(category, "Spirit Tiger", StringComparison.OrdinalIgnoreCase)) return 1;
+        if (string.Equals(category, "Guard", StringComparison.OrdinalIgnoreCase)) return 2;
+        if (string.Equals(category, "Yaksha", StringComparison.OrdinalIgnoreCase)) return 3;
+        return -1;
+    }
+
+    private void SubscribeToKeyboard()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || subscribedKeyboard == keyboard)
+        {
+            return;
+        }
+
+        UnsubscribeFromKeyboard();
+        subscribedKeyboard = keyboard;
+        subscribedKeyboard.onTextInput += OnTextInput;
+    }
+
+    private void UnsubscribeFromKeyboard()
+    {
+        if (subscribedKeyboard != null)
+        {
+            subscribedKeyboard.onTextInput -= OnTextInput;
+            subscribedKeyboard = null;
+        }
+    }
+
+    private static void OnTextInput(char character)
+    {
+        if (!StartMenu.GameStarted || GameUI.IsPaused || GameUI.IsGameOver || !char.IsLetter(character))
+        {
+            return;
+        }
+
+        char typedCharacter = char.ToUpperInvariant(character);
+        if (typingTarget != null && typingTarget.isActiveAndEnabled && !typingTarget.isDead)
+        {
+            string candidate = typedWord + typedCharacter;
+            if (typingTarget.word.StartsWith(candidate, StringComparison.Ordinal))
+            {
+                typedWord = candidate;
+                if (candidate.Length == typingTarget.word.Length)
+                {
+                    enemy defeated = typingTarget;
+                    typingTarget = null;
+                    typedWord = "";
+                    defeated.Die();
+                }
+                RefreshWordDisplays();
+                return;
+            }
+        }
+
+        typingTarget = FindMatchingEnemy(typedCharacter);
+        typedWord = typingTarget != null ? typedCharacter.ToString() : "";
+        RefreshWordDisplays();
+    }
+
+    private static enemy FindMatchingEnemy(char firstLetter)
+    {
+        enemy nearest = null;
+        float nearestDistance = float.MaxValue;
+        float playerX = GameUI.Instance != null && GameUI.Instance.player != null
+            ? GameUI.Instance.player.position.x
+            : 0f;
+
+        foreach (enemy candidate in activeEnemies)
+        {
+            if (candidate == null || !candidate.isActiveAndEnabled || candidate.isDead ||
+                string.IsNullOrEmpty(candidate.word) || candidate.word[0] != firstLetter)
+            {
+                continue;
+            }
+
+            float distance = Mathf.Abs(candidate.transform.position.x - playerX);
+            if (distance < nearestDistance)
+            {
+                nearest = candidate;
+                nearestDistance = distance;
+            }
+        }
+
+        return nearest;
+    }
+
+    private static void RefreshWordDisplays()
+    {
+        GameUI ui = GameUI.Instance;
+        if (ui == null)
+        {
+            return;
+        }
+
+        foreach (enemy activeEnemy in activeEnemies)
+        {
+            if (activeEnemy == null || !activeEnemy.isActiveAndEnabled || activeEnemy.isDead ||
+                string.IsNullOrEmpty(activeEnemy.word))
+            {
+                continue;
+            }
+
+            bool isTarget = activeEnemy == typingTarget;
+            ui.ShowWord(activeEnemy.transform, activeEnemy.word, isTarget ? typedWord.Length : 0, isTarget);
+        }
+
+        ui.SetTyping(typingTarget != null ? typingTarget.word : "", typingTarget != null ? typedWord.Length : 0);
+    }
+
+    private void Die()
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        isDead = true;
+        if (GameUI.Instance != null)
+        {
+            GameUI.Instance.HideWord(transform);
+        }
+
+        isStopped = true;
+        if (animator == null)
+        {
+            Debug.LogWarning("Enemy has no Animator; removing it without a death animation.", this);
+            CompleteDeath();
+            return;
+        }
+
+        string deathState = GetDeathStatePath();
+        int deathStateHash = Animator.StringToHash(deathState);
+        if (!animator.HasState(0, deathStateHash))
+        {
+            Debug.LogError("Enemy Animator is missing death state '" + deathState + "'.", this);
+            CompleteDeath();
+            return;
+        }
+
+        animator.SetBool("isWalk", false);
+        animator.SetBool("isDead", true);
+        StartCoroutine(CompleteDeathAfterAnimation(deathStateHash));
+    }
+
+    private string GetDeathStatePath()
+    {
+        switch (enemyType)
+        {
+            case 0: return "Base Layer.NeakTa_Death";
+            case 1: return "Base Layer.TigerSpirit_Death";
+            case 2: return "Base Layer.Dvarapala_Death";
+            case 3: return "Base Layer.Yaksha_Death";
+            default: return "";
+        }
+    }
+
+    private IEnumerator CompleteDeathAfterAnimation(int deathStateHash)
+    {
+        const float timeoutSeconds = 5f;
+        float elapsed = 0f;
+
+        while (elapsed < timeoutSeconds)
+        {
+            if (animator == null)
+            {
+                break;
+            }
+
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            if (state.fullPathHash == deathStateHash && state.normalizedTime >= 1f)
+            {
+                break;
+            }
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (elapsed >= timeoutSeconds)
+        {
+            Debug.LogWarning("Enemy death animation did not finish in time; removing it.", this);
+        }
+
+        CompleteDeath();
+    }
+
+    private void CompleteDeath()
+    {
+        OnDefeated?.Invoke(this);
+        Destroy(gameObject);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
