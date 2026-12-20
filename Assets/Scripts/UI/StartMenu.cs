@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public enum Difficulty { Apprentice, Warrior, Grandmaster }
@@ -21,6 +22,8 @@ public class StartMenu : MonoBehaviour
     public static Difficulty SelectedDifficulty { get; private set; } = Difficulty.Warrior;
     public static string PlayerName { get; private set; } = "PLAYER";
     public static event Action<Difficulty, string> OnPlay;
+    /// Set by GameUI "Restart": the next scene load skips the menu and starts right away.
+    public static bool AutoStartNextLoad;
 
     public static int GetBest(Difficulty d) => PlayerPrefs.GetInt("kls_best_" + d, 0);
     public static string GetBestName(Difficulty d) => PlayerPrefs.GetString("kls_best_" + d + "_name", "-");
@@ -74,7 +77,15 @@ public class StartMenu : MonoBehaviour
         if (warriorButton)     warriorButton.onClick.AddListener(() => Select(Difficulty.Warrior));
         if (grandmasterButton) grandmasterButton.onClick.AddListener(() => Select(Difficulty.Grandmaster));
 
-        Select(Difficulty.Warrior);
+        Select(SelectedDifficulty);
+
+        if (AutoStartNextLoad) { AutoStartNextLoad = false; Play(); }
+    }
+
+    void Update()
+    {
+        var kb = Keyboard.current;
+        if (!GameStarted && kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)) Play();
     }
 
     void OnDestroy() => Time.timeScale = 1f;    
@@ -92,12 +103,14 @@ public class StartMenu : MonoBehaviour
                                              "Fast enemies  |  long phrases  |  heavy damage";
 
         if (bestScoreText)
-            bestScoreText.text = $"BEST: {GetBest(d)}  by {GetBestName(d)}";
+            bestScoreText.text = GetBest(d).ToString("000000");
     }
 
     void Tint(Button b, bool on)
     {
         if (b && b.image) b.image.color = on ? selectedColor : normalColor;
+        var label = b ? b.GetComponentInChildren<TMP_Text>() : null;
+        if (label) label.color = on ? new Color(0.08f, 0.06f, 0.16f) : new Color(0.95f, 0.9f, 0.78f);
     }
 
     void Play()
