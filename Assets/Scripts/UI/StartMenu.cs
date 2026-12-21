@@ -57,6 +57,7 @@ public class StartMenu : MonoBehaviour
     public TMP_Text modeDescriptionText;
     public TMP_Text bestScoreText;
     public TMP_Text nameErrorText;   // Added: red message shown when PLAY is pressed without a name
+    public TMP_Text namePreviewText;
     public Color selectedColor = new Color(1f, 0.8f, 0.2f);
     public Color normalColor = Color.white;
 
@@ -79,6 +80,8 @@ public class StartMenu : MonoBehaviour
             nameInput.text = PlayerPrefs.GetString(NameKey, "");
             nameInput.onSubmit.AddListener(_ => Play());         
             nameInput.onValueChanged.AddListener(_ => ShowNameError(false));   // Added: hide the error once they type
+            nameInput.onValueChanged.AddListener(UpdateNamePreview);
+            UpdateNamePreview(nameInput.text);
         }
         ShowNameError(false);   // Added
 
@@ -166,5 +169,14 @@ public class StartMenu : MonoBehaviour
     void ShowNameError(bool show)
     {
         if (nameErrorText) nameErrorText.gameObject.SetActive(show);
+    }
+
+    void UpdateNamePreview(string value)
+    {
+        if (namePreviewText)
+        {
+            string preview = string.IsNullOrWhiteSpace(value) ? "PLAYER" : value.Trim().ToUpperInvariant();
+            namePreviewText.text = "PREVIEW: " + preview;
+        }
     }
 }

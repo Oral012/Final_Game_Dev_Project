@@ -21,6 +21,7 @@ public class enemy : MonoBehaviour
     [SerializeField] private TextAsset wordList;
 
     public bool IsBoss => enemyType == 3;
+    public int EnemyType => enemyType;
 
     private Animator animator;
     private float yPos;
@@ -39,6 +40,7 @@ public class enemy : MonoBehaviour
 
     private static readonly HashSet<enemy> activeEnemies = new HashSet<enemy>();
     private static readonly Dictionary<int, List<string>> wordsByType = new Dictionary<int, List<string>>();
+    private static readonly Dictionary<int, List<int>> wordLengthsByType = new Dictionary<int, List<int>>();
     // Added: the Khmer spelling of each word (same position as in wordsByType), for Khmer typing practice.
     private static readonly Dictionary<int, List<string>> khmerWordsByType = new Dictionary<int, List<string>>();
     private static TextAsset cachedWordList;
@@ -180,6 +182,7 @@ public class enemy : MonoBehaviour
         {
             cachedWordList = wordList;
             wordsByType.Clear();
+            wordLengthsByType.Clear();
             khmerWordsByType.Clear(); // Added
             ParseWordList(wordList.text);
         }
@@ -190,8 +193,39 @@ public class enemy : MonoBehaviour
             return;
         }
 
-        // Changed: pick a position first, so the Khmer practice can use the Khmer spelling of the same word.
-        int index = UnityEngine.Random.Range(0, availableWords.Count);
+        List<int> eligibleIndexes = new List<int>();
+        wordLengthsByType.TryGetValue(enemyType, out List<int> wordLengths);
+        int targetWordLength = StartMenu.SelectedDifficulty == Difficulty.Apprentice
+            ? int.MaxValue
+            : int.MinValue;
+
+        if (wordLengths != null)
+        {
+            for (int i = 0; i < wordLengths.Count; i++)
+            {
+                if (StartMenu.SelectedDifficulty == Difficulty.Apprentice)
+                {
+                    targetWordLength = Mathf.Min(targetWordLength, wordLengths[i]);
+                }
+                else if (StartMenu.SelectedDifficulty == Difficulty.Grandmaster)
+                {
+                    targetWordLength = Mathf.Max(targetWordLength, wordLengths[i]);
+                }
+            }
+        }
+
+        for (int i = 0; i < availableWords.Count; i++)
+        {
+            if (StartMenu.SelectedDifficulty == Difficulty.Warrior || wordLengths == null ||
+                (StartMenu.SelectedDifficulty == Difficulty.Apprentice && wordLengths[i] == targetWordLength) ||
+                (StartMenu.SelectedDifficulty == Difficulty.Grandmaster && wordLengths[i] == targetWordLength))
+            {
+                eligibleIndexes.Add(i);
+            }
+        }
+
+        // Keep the Khmer spelling aligned with the selected English word.
+        int index = eligibleIndexes[UnityEngine.Random.Range(0, eligibleIndexes.Count)];
         word = availableWords[index];
         if (StartMenu.Typing == TypingMode.Khmer && khmerWordsByType.TryGetValue(enemyType, out List<string> khmerWords) &&
             !string.IsNullOrEmpty(khmerWords[index]))
@@ -225,6 +259,14 @@ public class enemy : MonoBehaviour
             }
 
             entries.Add(entry);
+
+            if (!wordLengthsByType.TryGetValue(type, out List<int> wordLengths))
+            {
+                wordLengths = new List<int>();
+                wordLengthsByType.Add(type, wordLengths);
+            }
+            int.TryParse(columns[1].Trim(), out int wordLength);
+            wordLengths.Add(wordLength);
 
             // Added: column 4 (khmer_script) holds the Khmer spelling.
             if (!khmerWordsByType.TryGetValue(type, out List<string> khmerEntries))

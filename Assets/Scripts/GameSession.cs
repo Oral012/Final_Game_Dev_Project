@@ -17,14 +17,17 @@ public class GameSession : MonoBehaviour
     [SerializeField, Min(1)] private int maxHP = 100;
 
     [Header("Score")]
-    [SerializeField] private int pointsPerEnemy = 10;
-    [SerializeField] private int pointsPerBoss = 50;
+    [SerializeField] private int pointsForNeakTa = 10;
+    [SerializeField] private int pointsForTigerSpirit = 15;
+    [SerializeField] private int pointsForDvarapala = 20;
+    [SerializeField] private int pointsForYaksha = 50;
 
     [Header("Fury (Tvear 12)")]
     [SerializeField, Range(0f, 1f)] private float furyPerEnemy = 0.1f;   // 10 kills = full
     [SerializeField, Range(0f, 1f)] private float furyPerBoss = 0.25f;
 
     private int hp;
+    private bool healthInitialized;
     private int score;
     private int combo;
     private int maxCombo;
@@ -65,14 +68,29 @@ public class GameSession : MonoBehaviour
 
     private void OnEnable()
     {
+        StartMenu.OnPlay += InitializeHealth;
         enemy.OnDefeated += HandleEnemyDefeated;
         enemy.OnLetterTyped += HandleLetterTyped;
     }
 
     private void OnDisable()
     {
+        StartMenu.OnPlay -= InitializeHealth;
         enemy.OnDefeated -= HandleEnemyDefeated;
         enemy.OnLetterTyped -= HandleLetterTyped;
+    }
+
+    private void InitializeHealth(Difficulty difficulty, string playerName)
+    {
+        if (healthInitialized)
+        {
+            return;
+        }
+
+        maxHP = Mathf.Max(1, Mathf.RoundToInt(maxHP * GetHealthMultiplier(difficulty)));
+        hp = maxHP;
+        healthInitialized = true;
+        RefreshHud();
     }
 
     private void Update()
@@ -107,7 +125,7 @@ public class GameSession : MonoBehaviour
     // Called by enemy.cs when an enemy hits the player. Boss hits do double damage.
     public void TakeHit(bool fromBoss)
     {
-        if (GameUI.IsGameOver || hp <= 0)
+        if (!StartMenu.GameStarted || GameUI.IsGameOver || hp <= 0)
         {
             return;
         }
@@ -159,7 +177,7 @@ public class GameSession : MonoBehaviour
         combo++;
         maxCombo = Mathf.Max(maxCombo, combo);
 
-        int basePoints = defeatedEnemy.IsBoss ? pointsPerBoss : pointsPerEnemy;
+        int basePoints = GetPointsForEnemy(defeatedEnemy.EnemyType);
         int points = basePoints * Multiplier;
         score += points;
 
@@ -171,6 +189,30 @@ public class GameSession : MonoBehaviour
             GameUI.Instance.Popup(defeatedEnemy.transform.position, "+" + points);
         }
         RefreshHud();
+    }
+
+    private int GetPointsForEnemy(int enemyType)
+    {
+        switch (enemyType)
+        {
+            case 0: return pointsForNeakTa;
+            case 1: return pointsForTigerSpirit;
+            case 2: return pointsForDvarapala;
+            case 3: return pointsForYaksha;
+            default:
+                Debug.LogError("Unknown enemy type " + enemyType + " defeated.");
+                return 0;
+        }
+    }
+
+    private static float GetHealthMultiplier(Difficulty difficulty)
+    {
+        switch (difficulty)
+        {
+            case Difficulty.Apprentice: return 1.2f;
+            case Difficulty.Grandmaster: return 0.8f;
+            default: return 1f;
+        }
     }
 
     private void HandleLetterTyped(bool correct)

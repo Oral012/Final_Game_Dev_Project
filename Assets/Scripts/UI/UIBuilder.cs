@@ -72,6 +72,7 @@ public class UIBuilder : MonoBehaviour
         sm.nameInput = menu.input;
         sm.bestScoreText = menu.best;
         sm.nameErrorText = menu.nameError;   // Added
+        sm.namePreviewText = menu.namePreview;
         sm.englishTypingButton = menu.englishTyping;   // Added
         sm.khmerTypingButton = menu.khmerTyping;       // Added
         sm.khmerKeyboardHint = menu.keyboardHint;      // Added
@@ -80,7 +81,7 @@ public class UIBuilder : MonoBehaviour
     }
 
     // ---------------- start menu ----------------
-    struct Menu { public GameObject panel; public Button play; public Button[] modes; public TMP_InputField input; public TMP_Text best; public TMP_Text nameError;
+    struct Menu { public GameObject panel; public Button play; public Button[] modes; public TMP_InputField input; public TMP_Text best; public TMP_Text nameError; public TMP_Text namePreview;
         public Button englishTyping, khmerTyping; public TMP_Text keyboardHint; }   // Changed: added nameError and the typing practice fields
 
     Menu BuildMenu(Transform root, GameObject canvasGO)
@@ -101,16 +102,18 @@ public class UIBuilder : MonoBehaviour
         var box = Framed("MenuBox", p, TC, new Vector2(0, -232), new Vector2(780, 340), Gold);
         Txt(lf, "NameLabel", box, TL, new Vector2(28, -22), new Vector2(400, 18), "PLAYER NAME", 14, Lilac, TextAlignmentOptions.Left);
         m.input = MakeInput(box, new Vector2(28, -44), new Vector2(724, 48));
+        m.namePreview = Txt(lf, "NamePreview", box, TL, new Vector2(28, -98), new Vector2(724, 18),
+            "PREVIEW: PLAYER", 12, Gold, TextAlignmentOptions.Left);
         // Added: error message on the same row as "PLAYER NAME", right side. StartMenu shows it when the name is empty.
         m.nameError = Txt(lf, "NameError", box, TR, new Vector2(-28, -22), new Vector2(400, 18),
             "PLEASE ENTER YOUR NAME TO PLAY", 14, Danger, TextAlignmentOptions.Right, true);
 
-        Txt(lf, "PathLabel", box, TL, new Vector2(28, -110), new Vector2(400, 18), "CHOOSE YOUR PATH", 14, Lilac, TextAlignmentOptions.Left);
+        Txt(lf, "PathLabel", box, TL, new Vector2(28, -120), new Vector2(400, 18), "CHOOSE YOUR PATH", 14, Lilac, TextAlignmentOptions.Left);
         string[] names = { "APPRENTICE", "WARRIOR", "GRANDMASTER" };
         string[] descs = { "Slow · short words", "Normal · mixed words", "Fast · long phrases" };
         for (int i = 0; i < 3; i++)
         {
-            var b = Btn(f, names[i] + "Button", box, TL, new Vector2(28 + i * 246, -134), new Vector2(232, 104),
+            var b = Btn(f, names[i] + "Button", box, TL, new Vector2(28 + i * 246, -144), new Vector2(232, 104),
                 $"<b>{names[i]}</b>\n<size=14>{descs[i]}</size>", false, 22);
             var t = b.GetComponentInChildren<TextMeshProUGUI>();
             t.alignment = TextAlignmentOptions.Center;
