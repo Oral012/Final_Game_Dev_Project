@@ -448,12 +448,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIBuilder
   font: {fileID: 0}
+  labelFont: {fileID: 0}
   title: KUN LBOKATOR
   subtitle: SPIRIT OF ANGKOR
-  panelColor: {r: 0.1, g: 0.07, b: 0.16, a: 0.95}
-  accent: {r: 1, g: 0.8, b: 0.2, a: 1}
   freezeUntilPlay: 1
   showOnPlay: []
+  player: {fileID: 0}
 --- !u!4 &695129979
 Transform:
   m_ObjectHideFlags: 0
@@ -469,6 +469,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1217801271 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5803964841066620977, guid: 44a3ad96319a8a343b39b36c8551e6df, type: 3}
+  m_PrefabInstance: {fileID: 1735567372550349075}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1217801278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217801271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d92f1dc69273344d8044aa02862683d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNameTag
+  nameOffset: {x: 0, y: 2, z: 0}
+  fontSize: 4
+  nameColor:
+    r: 1
+    g: 0.8
+    b: 0.2
+    a: 1
 --- !u!1 &1369367413
 GameObject:
   m_ObjectHideFlags: 0
@@ -622,6 +646,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::spawner
   spawnPoint: {fileID: 1425692023}
   timeBetweenSpawns: 2
+  enemiesInFirstWave: 5
+  enemiesAddedPerWave: 1
+  spawnIntervalReductionPerWave: 0.1
+  minimumSpawnInterval: 0.5
+  movementSpeedIncreasePerWave: 0.1
+  maximumMovementSpeedMultiplier: 2
   enemyPrefabs:
   - {fileID: 912345678901234001, guid: 8b823358b462b744399a47b43884551b, type: 3}
   - {fileID: 912345678901234002, guid: 7c1ec2027524ccc43ba4a88b88338c98, type: 3}
@@ -706,7 +736,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5803964841066620977, guid: 44a3ad96319a8a343b39b36c8551e6df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1217801278}
   m_SourcePrefab: {fileID: 100100000, guid: 44a3ad96319a8a343b39b36c8551e6df, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
