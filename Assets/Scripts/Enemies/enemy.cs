@@ -9,6 +9,8 @@ public class enemy : MonoBehaviour
     public static event Action<enemy> OnDefeated;
     // Added: tells GameSession and PlayerController about each typed letter (true = correct, false = mistake).
     public static event Action<bool> OnLetterTyped;
+    // Added: tells TypingFeedback which enemy a correct letter hit, so it can flash it and play a sound.
+    public static event Action<enemy> OnEnemyHit;
 
     // Neak Ta position Y= -2.87
     // Tiger Spirit position Y= -2.85
@@ -36,6 +38,8 @@ public class enemy : MonoBehaviour
 
     private static readonly HashSet<enemy> activeEnemies = new HashSet<enemy>();
     private static readonly Dictionary<int, List<string>> wordsByType = new Dictionary<int, List<string>>();
+    // Added: the Khmer spelling of each word (same position as in wordsByType), for Khmer typing practice.
+    private static readonly Dictionary<int, List<string>> khmerWordsByType = new Dictionary<int, List<string>>();
     private static TextAsset cachedWordList;
     private static enemy inputOwner;
     private static enemy typingTarget;
@@ -175,6 +179,7 @@ public class enemy : MonoBehaviour
         {
             cachedWordList = wordList;
             wordsByType.Clear();
+            khmerWordsByType.Clear(); // Added
             ParseWordList(wordList.text);
         }
 
@@ -184,7 +189,14 @@ public class enemy : MonoBehaviour
             return;
         }
 
-        word = availableWords[UnityEngine.Random.Range(0, availableWords.Count)];
+        // Changed: pick a position first, so the Khmer practice can use the Khmer spelling of the same word.
+        int index = UnityEngine.Random.Range(0, availableWords.Count);
+        word = availableWords[index];
+        if (StartMenu.Typing == TypingMode.Khmer && khmerWordsByType.TryGetValue(enemyType, out List<string> khmerWords) &&
+            !string.IsNullOrEmpty(khmerWords[index]))
+        {
+            word = khmerWords[index];
+        }
     }
 
     private static void ParseWordList(string csv)
@@ -212,6 +224,14 @@ public class enemy : MonoBehaviour
             }
 
             entries.Add(entry);
+
+            // Added: column 4 (khmer_script) holds the Khmer spelling.
+            if (!khmerWordsByType.TryGetValue(type, out List<string> khmerEntries))
+            {
+                khmerEntries = new List<string>();
+                khmerWordsByType.Add(type, khmerEntries);
+            }
+            khmerEntries.Add(columns.Length > 3 ? columns[3].Trim().Trim('"') : "");
         }
     }
 
@@ -248,7 +268,8 @@ public class enemy : MonoBehaviour
 
     private static void OnTextInput(char character)
     {
-        if (!StartMenu.GameStarted || GameUI.IsPaused || GameUI.IsGameOver || !char.IsLetter(character))
+        // Changed: was !char.IsLetter(character). IsTypingKey also lets Khmer keys through in Khmer practice.
+        if (!StartMenu.GameStarted || GameUI.IsPaused || GameUI.IsGameOver || !IsTypingKey(character))
         {
             return;
         }
@@ -259,6 +280,7 @@ public class enemy : MonoBehaviour
             string candidate = typedWord + typedCharacter;
             if (typingTarget.word.StartsWith(candidate, StringComparison.Ordinal))
             {
+                OnEnemyHit?.Invoke(typingTarget); // Added
                 typedWord = candidate;
                 if (candidate.Length == typingTarget.word.Length)
                 {
@@ -276,6 +298,10 @@ public class enemy : MonoBehaviour
         typingTarget = FindMatchingEnemy(typedCharacter);
         typedWord = typingTarget != null ? typedCharacter.ToString() : "";
         RefreshWordDisplays();
+        if (typingTarget != null)
+        {
+            OnEnemyHit?.Invoke(typingTarget); // Added: first letter of a new target is a hit too
+        }
         OnLetterTyped?.Invoke(typingTarget != null); // Added: no enemy starts with this letter = mistake
     }
 
@@ -292,6 +318,17 @@ public class enemy : MonoBehaviour
             }
         }
         RefreshWordDisplays();
+    }
+
+    // Added: Khmer practice takes Khmer keys (letters, vowel signs and the ្ subscript key).
+    // English practice takes letters, like before.
+    private static bool IsTypingKey(char character)
+    {
+        if (StartMenu.Typing == TypingMode.Khmer)
+        {
+            return KhmerWords.IsKhmer(character);
+        }
+        return char.IsLetter(character);
     }
 
     private static enemy FindMatchingEnemy(char firstLetter)

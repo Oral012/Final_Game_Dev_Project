@@ -47,6 +47,12 @@ public class GameSession : MonoBehaviour
     {
         Instance = this;
         hp = maxHP;
+
+        // Added: flash + strike sound on every correct letter (see TypingFeedback.cs).
+        if (GetComponent<TypingFeedback>() == null)
+        {
+            gameObject.AddComponent<TypingFeedback>();
+        }
     }
 
     private void OnDestroy()
@@ -114,6 +120,13 @@ public class GameSession : MonoBehaviour
 
         hp = Mathf.Max(0, hp - damage);
         combo = 0;   // getting hit breaks the combo
+
+        // Added: enemy attack sound.
+        TypingFeedback feedback = GetComponent<TypingFeedback>();
+        if (feedback != null)
+        {
+            feedback.PlayEnemyAttack(fromBoss);
+        }
         RefreshHud();
 
         if (hp == 0)

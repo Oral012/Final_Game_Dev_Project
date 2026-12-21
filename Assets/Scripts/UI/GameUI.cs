@@ -51,7 +51,12 @@ public class GameUI : MonoBehaviour
     [HideInInspector] public TMP_Text[] goStats;   // WPM, ACCURACY, MAX COMBO, WAVES CLEARED, ENEMIES DEFEATED, TVEAR 12 USED
     [HideInInspector] public Button pauseButton, resumeButton, restartButton, pauseMenuButton, fightAgainButton, gameOverMenuButton;
 
-    class Plate { public RectTransform rt; public Image frame; public TMP_Text text; public Renderer target; }
+    class Plate { public RectTransform rt; public Image frame; public TMP_Text text; public Renderer target; public KhmerWord khmer; }   // Changed: added khmer
+
+    // Added: a Khmer word shown as a picture (TextMeshPro draws Khmer wrong), with a gold progress bar under it
+    // that fills as the player types, because a picture can't colour the typed letters one by one.
+    class KhmerWord { public RectTransform root; public RawImage picture; public Image progress; }
+    KhmerWord typingKhmer;   // Added: the Khmer word in the typing box at Kun's feet
     readonly Dictionary<Transform, Plate> plates = new Dictionary<Transform, Plate>();
     readonly Stack<Plate> freePlates = new Stack<Plate>();
     RectTransform canvasRect;
@@ -172,6 +177,17 @@ public class GameUI : MonoBehaviour
 
     public void SetTyping(string word, int typed)
     {
+        // Added: Khmer words are shown as a picture + progress bar.
+        bool khmer = !string.IsNullOrEmpty(word) && KhmerWords.WordPicture(word) != null;
+        typingText.enabled = !khmer;
+        if (khmer)
+        {
+            if (typingKhmer == null) typingKhmer = NewKhmerWord(typingBox);
+            ShowKhmerWord(typingKhmer, word, typed, 26, typingBox.rect.width - 16);
+            return;
+        }
+        if (typingKhmer != null) typingKhmer.root.gameObject.SetActive(false);
+
         typingText.text = string.IsNullOrEmpty(word) ? "<color=#B9AED6>TYPE A WORD</color>" : Split(word, typed, "|");
     }
 
@@ -194,12 +210,25 @@ public class GameUI : MonoBehaviour
             p.rt.gameObject.SetActive(true);
             plates[enemy] = p;
         }
+        p.frame.color = isTarget ? Gold : Border;
+        if (isTarget) p.rt.SetAsLastSibling();
+
+        // Added: Khmer words are shown as a picture + progress bar.
+        bool khmer = KhmerWords.WordPicture(word) != null;
+        p.text.enabled = !khmer;
+        if (khmer)
+        {
+            if (p.khmer == null) p.khmer = NewKhmerWord(p.rt);
+            Vector2 khmerSize = ShowKhmerWord(p.khmer, word, typed, isTarget ? 26 : 20, 400);
+            p.rt.sizeDelta = khmerSize + new Vector2(28, 14);
+            return;
+        }
+        if (p.khmer != null) p.khmer.root.gameObject.SetActive(false);
+
         p.text.text = Split(word, typed, "");
         p.text.fontSize = isTarget ? 26 : 20;
-        p.frame.color = isTarget ? Gold : Border;
         var size = p.text.GetPreferredValues(p.text.text);
         p.rt.sizeDelta = new Vector2(size.x + 28, size.y + 14);
-        if (isTarget) p.rt.SetAsLastSibling();
     }
 
     public void HideWord(Transform enemy)
@@ -235,6 +264,49 @@ public class GameUI : MonoBehaviour
         UIKit.Stretch(p.text.rectTransform);
         p.text.characterSpacing = 4;
         return p;
+    }
+
+    // Added: builds an empty Khmer word view (picture + progress bar) inside a plate or the typing box.
+    KhmerWord NewKhmerWord(RectTransform parent)
+    {
+        var k = new KhmerWord();
+        k.root = UIKit.Node("KhmerWord", parent, UIKit.Center, Vector2.zero, Vector2.zero);
+        k.picture = new GameObject("Picture", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+        k.picture.rectTransform.SetParent(k.root, false);
+        k.picture.rectTransform.anchorMin = k.picture.rectTransform.anchorMax = k.picture.rectTransform.pivot = new Vector2(0.5f, 1f);
+        k.picture.raycastTarget = false;
+        k.picture.color = Cream;
+
+        var bar = UIKit.Img("ProgressBack", k.root, new Vector2(0.5f, 0f), Vector2.zero, Vector2.zero, Hex("#3A2F5C"));
+        bar.rectTransform.anchorMin = new Vector2(0f, 0f);
+        bar.rectTransform.anchorMax = new Vector2(1f, 0f);
+        bar.rectTransform.sizeDelta = new Vector2(0f, 4f);
+        k.progress = UIKit.Fill("ProgressFill", bar.transform, Gold);
+        return k;
+    }
+
+    // Added: shows a Khmer word picture at the given font size (shrunk to maxWidth) and fills the bar by typed / length.
+    // Returns the size it takes up.
+    Vector2 ShowKhmerWord(KhmerWord k, string word, int typed, float fontSize, float maxWidth)
+    {
+        Texture2D picture = KhmerWords.WordPicture(word);
+        float height = picture.height * fontSize / KhmerWords.RenderSize;
+        float width = picture.width * height / picture.height;
+        if (maxWidth > 0f && width > maxWidth)
+        {
+            height *= maxWidth / width;
+            width = maxWidth;
+        }
+
+        k.root.gameObject.SetActive(true);
+        k.picture.texture = picture;
+        k.picture.rectTransform.anchoredPosition = Vector2.zero;
+        k.picture.rectTransform.sizeDelta = new Vector2(width, height);
+        k.progress.fillAmount = word.Length > 0 ? Mathf.Clamp01((float)typed / word.Length) : 0f;
+
+        Vector2 size = new Vector2(width, height + 8f);   // picture + gap + 4 px bar
+        k.root.sizeDelta = size;
+        return size;
     }
 
     // ---------------- pop-ups ----------------

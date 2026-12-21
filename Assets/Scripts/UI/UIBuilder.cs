@@ -71,12 +71,17 @@ public class UIBuilder : MonoBehaviour
         sm.grandmasterButton = menu.modes[2];
         sm.nameInput = menu.input;
         sm.bestScoreText = menu.best;
+        sm.nameErrorText = menu.nameError;   // Added
+        sm.englishTypingButton = menu.englishTyping;   // Added
+        sm.khmerTypingButton = menu.khmerTyping;       // Added
+        sm.khmerKeyboardHint = menu.keyboardHint;      // Added
         sm.selectedColor = Gold;
         sm.normalColor = Dark;
     }
 
     // ---------------- start menu ----------------
-    struct Menu { public GameObject panel; public Button play; public Button[] modes; public TMP_InputField input; public TMP_Text best; }
+    struct Menu { public GameObject panel; public Button play; public Button[] modes; public TMP_InputField input; public TMP_Text best; public TMP_Text nameError;
+        public Button englishTyping, khmerTyping; public TMP_Text keyboardHint; }   // Changed: added nameError and the typing practice fields
 
     Menu BuildMenu(Transform root, GameObject canvasGO)
     {
@@ -96,6 +101,9 @@ public class UIBuilder : MonoBehaviour
         var box = Framed("MenuBox", p, TC, new Vector2(0, -232), new Vector2(780, 340), Gold);
         Txt(lf, "NameLabel", box, TL, new Vector2(28, -22), new Vector2(400, 18), "PLAYER NAME", 14, Lilac, TextAlignmentOptions.Left);
         m.input = MakeInput(box, new Vector2(28, -44), new Vector2(724, 48));
+        // Added: error message on the same row as "PLAYER NAME", right side. StartMenu shows it when the name is empty.
+        m.nameError = Txt(lf, "NameError", box, TR, new Vector2(-28, -22), new Vector2(400, 18),
+            "PLEASE ENTER YOUR NAME TO PLAY", 14, Danger, TextAlignmentOptions.Right, true);
 
         Txt(lf, "PathLabel", box, TL, new Vector2(28, -110), new Vector2(400, 18), "CHOOSE YOUR PATH", 14, Lilac, TextAlignmentOptions.Left);
         string[] names = { "APPRENTICE", "WARRIOR", "GRANDMASTER" };
@@ -116,9 +124,19 @@ public class UIBuilder : MonoBehaviour
         m.best = Txt(f, "BestScore", box, TL, new Vector2(28, -276), new Vector2(300, 38), "000000", 30, Gold, TextAlignmentOptions.Left, true);
         m.play = Btn(f, "PlayButton", box, TR, new Vector2(-28, -254), new Vector2(200, 60), "PLAY", true, 30);
 
+        // Added: typing practice choice (English Latin letters or Khmer words), to the right of the menu box.
+        var typing = Framed("TypingPracticeBox", p, TC, new Vector2(515, -232), new Vector2(210, 260), Gold);
+        Txt(lf, "TypingLabel", typing, TC, new Vector2(0, -20), new Vector2(180, 18), "TYPING PRACTICE", 14, Lilac);
+        m.englishTyping = TypingButton(typing, "EnglishTypingButton", -50, "ENGLISH", "Latin letters A-Z");
+        m.khmerTyping = TypingButton(typing, "KhmerTypingButton", -128, "KHMER", "Khmer keyboard");
+        m.keyboardHint = Txt(lf, "KeyboardHint", typing, TC, new Vector2(0, -206), new Vector2(186, 40),
+            "Switch your keyboard to Khmer (Shift + Alt) before you play.", 12, Gold);
+        m.keyboardHint.textWrappingMode = TextWrappingModes.Normal;
+
         Txt(lf, "PressEnter", p, TC, new Vector2(0, -592), new Vector2(800, 20), "PRESS ENTER TO BEGIN", 14, Cream).characterSpacing = 8;
         Txt(f, "Hint", p, TC, new Vector2(0, -620), new Vector2(1100, 22),
             "Type the word above each enemy to strike · At 100% Fury press ENTER for TVEAR 12", 15, Lilac);
+        Fact(p, new Vector2(0, -652));   // Added: a Lbokator / Angkor fact
         return m;
     }
 
@@ -192,9 +210,9 @@ public class UIBuilder : MonoBehaviour
         Title(box, new Vector2(0, -28), new Vector2(440, 84), "PAUSED", 72, Gold, GameUI.Hex("#6B2418"));
         KramaStrip("Strip", box, TC, new Vector2(0, -114), new Vector2(224, 8));
         ui.pauseInfoText = Txt(lf, "Info", box, TC, new Vector2(0, -130), new Vector2(440, 20), "", 13, Lilac);
-        ui.resumeButton = Btn(f, "ResumeButton", box, TC, new Vector2(0, -170), new Vector2(360, 56), "RESUME  [ESC]", true);
-        ui.restartButton = Btn(f, "RestartButton", box, TC, new Vector2(0, -242), new Vector2(360, 56), "RESTART  [R]", false);
-        ui.pauseMenuButton = Btn(f, "MainMenuButton", box, TC, new Vector2(0, -314), new Vector2(360, 56), "MAIN MENU  [M]", false);
+        ui.resumeButton = Btn(f, "ResumeButton", box, TC, new Vector2(0, -170), new Vector2(360, 56), "RESUME  <size=60%><alpha=#B3>ESC</size>", true);
+        ui.restartButton = Btn(f, "RestartButton", box, TC, new Vector2(0, -242), new Vector2(360, 56), "RESTART  <size=60%><alpha=#B3>R</size>", false);
+        ui.pauseMenuButton = Btn(f, "MainMenuButton", box, TC, new Vector2(0, -314), new Vector2(360, 56), "MAIN MENU  <size=60%><alpha=#B3>M</size>", false);
         ui.pausePanel = dim.gameObject;
         ui.pausePanel.SetActive(false);
     }
@@ -230,13 +248,33 @@ public class UIBuilder : MonoBehaviour
             Txt(lf, "Label", card.transform, TL, new Vector2(12, -10), new Vector2(160, 14), labels[i], 11, Lilac, TextAlignmentOptions.Left);
             ui.goStats[i] = Txt(f, "Value", card.transform, TL, new Vector2(12, -26), new Vector2(160, 32), "0", 30, Cream, TextAlignmentOptions.Left, true);
         }
-        ui.fightAgainButton = Btn(f, "FightAgainButton", p, TC, new Vector2(-135, -510), new Vector2(250, 58), "FIGHT AGAIN  [ENTER]", true, 22);
-        ui.gameOverMenuButton = Btn(f, "MainMenuButton", p, TC, new Vector2(135, -510), new Vector2(250, 58), "MAIN MENU  [ESC]", false, 22);
+        ui.fightAgainButton = Btn(f, "FightAgainButton", p, TC, new Vector2(-155, -510), new Vector2(290, 60), "FIGHT AGAIN  <size=60%><alpha=#B3>ENTER</size>", true, 22);
+        ui.gameOverMenuButton = Btn(f, "MainMenuButton", p, TC, new Vector2(155, -510), new Vector2(290, 60), "MAIN MENU  <size=60%><alpha=#B3>ESC</size>", false, 22);
+        // Small, dim key hint and tighter letters so the labels sit inside the buttons with room to spare.
+        foreach (var b in new[] { ui.fightAgainButton, ui.gameOverMenuButton })
+            b.GetComponentInChildren<TextMeshProUGUI>().characterSpacing = 3;
+        Fact(p, new Vector2(0, -598));   // Added: a Lbokator / Angkor fact
         ui.gameOverPanel = dim.gameObject;
         ui.gameOverPanel.SetActive(false);
     }
 
     // ---------------- helpers ----------------
+    // Added: a typing practice button with a big name and a small line under it (same style as the difficulty buttons).
+    Button TypingButton(Transform parent, string name, float y, string title, string note)
+    {
+        var b = Btn(f, name, parent, TC, new Vector2(0, y), new Vector2(170, 66), $"<b>{title}</b>\n<size=12>{note}</size>", false, 20);
+        var t = b.GetComponentInChildren<TextMeshProUGUI>();
+        t.characterSpacing = 0;
+        t.lineSpacing = 6;
+        return b;
+    }
+
+    // Added: a random Lbokator / Angkor fact (LoreFacts.cs), up to two lines.
+    void Fact(Transform parent, Vector2 pos)
+    {
+        var fact = Txt(f, "Fact", parent, TC, pos, new Vector2(1000, 44), "Did you know? " + LoreFacts.English[LoreFacts.RandomIndex()], 15, Gold);
+        fact.textWrappingMode = TextWrappingModes.Normal;
+    }
     /// Big title with a hard 6 px pixel drop shadow (a second text behind it).
     void Title(Transform parent, Vector2 pos, Vector2 size, string text, float fontSize, Color color, Color shadow)
     {
@@ -312,12 +350,17 @@ public class UIBuilder : MonoBehaviour
         Stretch(hint.rectTransform);
         hint.characterSpacing = 6;
 
+        // Changed: TMP_InputField sets itself up (typing cursor, text updates) when it is enabled.
+        // Before, it was enabled before it knew its text box, so typing into it did not work.
+        // Now the object is switched off while we connect everything, then switched back on.
+        bg.gameObject.SetActive(false);
         var field = bg.gameObject.AddComponent<TMP_InputField>();
         field.textViewport = viewport;
         field.textComponent = text;
         field.placeholder = hint;
         field.targetGraphic = bg;
         field.characterValidation = TMP_InputField.CharacterValidation.Alphanumeric;
+        bg.gameObject.SetActive(true);
         return field;
     }
 }
