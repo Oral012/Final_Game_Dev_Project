@@ -44,7 +44,7 @@ public class GameUI : MonoBehaviour
     [HideInInspector] public Image hpFill, furyFill, furyFrame;
     [HideInInspector]
     public TMP_Text hpText, scoreText, multiplierText, waveText, enemiesLeftText, comboText,
-        typingText, furyText, furyPrompt, statsText, pauseInfoText;
+    typingText, furyText, furyPrompt, statsText, pauseInfoText, playerNameText;
     [HideInInspector] public RectTransform typingBox, plateLayer, popupLayer;
     [HideInInspector] public TMP_Text goReason, goScore, goBest, goPlayer;
     [HideInInspector] public GameObject goNewBest;
@@ -108,11 +108,25 @@ public class GameUI : MonoBehaviour
         if (playerRenderer)
         {
             var b = playerRenderer.bounds;
+
             var feet = ToCanvas(cam, new Vector3(b.center.x, b.min.y, b.center.z));
             var head = ToCanvas(cam, new Vector3(b.center.x, b.max.y, b.center.z));
+
             float minY = -canvasRect.rect.height / 2 + typingBox.rect.height + 10;
-            typingBox.anchoredPosition = new Vector2(feet.x, Mathf.Max(feet.y - 10, minY));
-            comboText.rectTransform.anchoredPosition = head + new Vector2(0, 8);
+
+            typingBox.anchoredPosition =
+                new Vector2(feet.x, Mathf.Max(feet.y - 10, minY));
+
+            comboText.rectTransform.anchoredPosition =
+                head + new Vector2(0, 8);
+
+            // Player name above the head
+            if (playerNameText != null)
+            {
+                playerNameText.text = StartMenu.PlayerName;
+                playerNameText.rectTransform.anchoredPosition =
+                    head + new Vector2(0, 38);
+            }
         }
 
         List<Transform> gone = null;

@@ -135,6 +135,7 @@ public class UIBuilder : MonoBehaviour
         foreach (var layer in new[] { ui.plateLayer, ui.popupLayer }) { layer.anchorMin = layer.anchorMax = Center; layer.sizeDelta = Vector2.zero; }
 
         ui.comboText = Txt(f, "ComboText", hud, Center, Vector2.zero, new Vector2(200, 30), "0 COMBO", 24, Gold, TextAlignmentOptions.Center, true);
+        ui.playerNameText = Txt(f, "PlayerName", hud, Center, Vector2.zero, new Vector2(300, 36), "PLAYER", 26, Gold, TextAlignmentOptions.Center, true);
         ui.comboText.rectTransform.pivot = new Vector2(0.5f, 0f);
 
         ui.typingBox = Framed("TypingBox", hud, Center, Vector2.zero, new Vector2(200, 54), Gold);
