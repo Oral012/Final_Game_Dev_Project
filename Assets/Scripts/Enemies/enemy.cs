@@ -9,6 +9,7 @@ public class enemy : MonoBehaviour
     public static event Action<enemy> OnDefeated;
     // Added: tells GameSession and PlayerController about each typed letter (true = correct, false = mistake).
     public static event Action<bool> OnLetterTyped;
+    public static enemy LastHitTarget { get; private set; }
     // Added: tells TypingFeedback which enemy a correct letter hit, so it can flash it and play a sound.
     public static event Action<enemy> OnEnemyHit;
 
@@ -281,6 +282,7 @@ public class enemy : MonoBehaviour
             if (typingTarget.word.StartsWith(candidate, StringComparison.Ordinal))
             {
                 OnEnemyHit?.Invoke(typingTarget); // Added
+                enemy hitTarget = typingTarget;
                 typedWord = candidate;
                 if (candidate.Length == typingTarget.word.Length)
                 {
@@ -289,6 +291,11 @@ public class enemy : MonoBehaviour
                     typedWord = "";
                     defeated.Die();
                 }
+                else
+                {
+                    hitTarget.PlayHit();
+                }
+                LastHitTarget = hitTarget;
                 RefreshWordDisplays();
                 OnLetterTyped?.Invoke(true); // Added
                 return;
@@ -297,10 +304,22 @@ public class enemy : MonoBehaviour
 
         typingTarget = FindMatchingEnemy(typedCharacter);
         typedWord = typingTarget != null ? typedCharacter.ToString() : "";
+        LastHitTarget = typingTarget;
         RefreshWordDisplays();
         if (typingTarget != null)
         {
             OnEnemyHit?.Invoke(typingTarget); // Added: first letter of a new target is a hit too
+            if (typingTarget.word.Length == 1)
+            {
+                enemy defeated = typingTarget;
+                typingTarget = null;
+                typedWord = "";
+                defeated.Die();
+            }
+            else
+            {
+                typingTarget.PlayHit();
+            }
         }
         OnLetterTyped?.Invoke(typingTarget != null); // Added: no enemy starts with this letter = mistake
     }
@@ -379,6 +398,28 @@ public class enemy : MonoBehaviour
         }
 
         ui.SetTyping(typingTarget != null ? typingTarget.word : "", typingTarget != null ? typedWord.Length : 0);
+    }
+
+    private void PlayHit()
+    {
+        if (isDead || animator == null)
+        {
+            return;
+        }
+
+        animator.Play(GetStatePrefix() + "_Hit", 0, 0f);
+    }
+
+    private string GetStatePrefix()
+    {
+        switch (enemyType)
+        {
+            case 0: return "NeakTa";
+            case 1: return "TigerSpirit";
+            case 2: return "Dvarapala";
+            case 3: return "Yaksha";
+            default: return "";
+        }
     }
 
     private void Die()
@@ -500,6 +541,11 @@ public class enemy : MonoBehaviour
     {
         while (!isDead)
         {
+            if (animator != null)
+            {
+                animator.Play(GetStatePrefix() + "_Attack", 0, 0f);
+            }
+
             if (GameSession.Instance != null)
             {
                 GameSession.Instance.TakeHit(IsBoss);

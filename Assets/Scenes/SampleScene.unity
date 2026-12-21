@@ -486,13 +486,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d92f1dc69273344d8044aa02862683d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerNameTag
-  nameOffset: {x: 0, y: 2, z: 0}
-  fontSize: 4
-  nameColor:
-    r: 1
-    g: 0.8
-    b: 0.2
-    a: 1
 --- !u!1 &1369367413
 GameObject:
   m_ObjectHideFlags: 0
@@ -728,6 +721,10 @@ PrefabInstance:
     - target: {fileID: 525082944932628075, guid: 44a3ad96319a8a343b39b36c8551e6df, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 912345678901234102, guid: 44a3ad96319a8a343b39b36c8551e6df, type: 3}
+      propertyPath: returnSpeed
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 5803964841066620977, guid: 44a3ad96319a8a343b39b36c8551e6df, type: 3}
       propertyPath: m_Name

@@ -202,3 +202,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c0182fd8f6a4614b47f2a59bb8cd472, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  strikeOffset: 1.6
+  returnDelay: 0.25
+  returnSpeed: 0.2
