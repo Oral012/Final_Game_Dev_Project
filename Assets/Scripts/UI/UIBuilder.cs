@@ -28,16 +28,17 @@ public class UIBuilder : MonoBehaviour
         Cream = GameUI.Cream, Lilac = GameUI.Lilac, Krama = GameUI.Hex("#C8402F"), Jade = GameUI.Hex("#3FB58F"),
         Danger = GameUI.Hex("#E5533D"), Slot = GameUI.Hex("#3A2F5C"), Dark = GameUI.Hex("#1E1740"), Border = GameUI.Border;
 
-    TMP_FontAsset f, lf;
+    TMP_FontAsset f, lf, tf;   // body, labels, big titles
 
     void Awake() => Build();
 
     void Build()
     {
-        f = font ? font : LoadFont("PixelifySans-Regular", "PixelifySans-Bold");
+        // Kantumruy Pro for all text.
+        f = font ? font : LoadFont("KantumruyPro-Regular", "KantumruyPro-Bold");
         if (!f) f = ResolveFont();
-        lf = labelFont ? labelFont : LoadFont("Silkscreen-Regular", "Silkscreen-Bold");
-        if (!lf) lf = f;
+        lf = labelFont ? labelFont : f;
+        tf = f;   // one font everywhere, titles included
         EnsureEventSystem();
 
         var canvasGO = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -87,7 +88,9 @@ public class UIBuilder : MonoBehaviour
         var p = panel.transform;
 
         Title(p, new Vector2(0, -50), new Vector2(1100, 110), title, 96, Gold, GameUI.Hex("#6B2418"));
-        Txt(lf, "Subtitle", p, TC, new Vector2(0, -164), new Vector2(800, 34), subtitle, 24, Cream).characterSpacing = 30;
+        var sub = Txt(lf, "Subtitle", p, TC, new Vector2(0, -164), new Vector2(800, 34), subtitle, 24, Cream);
+        sub.characterSpacing = 12;
+        sub.wordSpacing = 80;   // keep clear gaps between words
         KramaStrip("TitleStrip", p, TC, new Vector2(0, -206), new Vector2(320, 8));
 
         var box = Framed("MenuBox", p, TC, new Vector2(0, -232), new Vector2(780, 340), Gold);
@@ -139,7 +142,7 @@ public class UIBuilder : MonoBehaviour
         Img("Arrow", ui.typingBox, TC, new Vector2(0, 8), new Vector2(12, 8), Gold);
         ui.typingText = Txt(f, "TypingText", ui.typingBox, Center, Vector2.zero, Vector2.zero, "", 30, Cream, TextAlignmentOptions.Center, true);
         Stretch(ui.typingText.rectTransform);
-        ui.typingText.characterSpacing = 8;
+        ui.typingText.characterSpacing = 4;
         ui.typingText.enableAutoSizing = true;
         ui.typingText.fontSizeMin = 12;
         ui.typingText.fontSizeMax = 30;
@@ -204,7 +207,9 @@ public class UIBuilder : MonoBehaviour
         dim.raycastTarget = true;
         var p = dim.transform;
         KramaStrip("KramaStrip", p, BC, Vector2.zero, new Vector2(0, 8));
-        Txt(lf, "TopLabel", p, TC, new Vector2(0, -110), new Vector2(800, 22), "THE TEMPLE HAS FALLEN", 16, Cream).characterSpacing = 30;
+        var fallen = Txt(lf, "TopLabel", p, TC, new Vector2(0, -110), new Vector2(800, 22), "THE TEMPLE HAS FALLEN", 16, Cream);
+        fallen.characterSpacing = 12;
+        fallen.wordSpacing = 80;
         Title(p, new Vector2(0, -136), new Vector2(900, 104), "DEFEATED", 96, Danger, GameUI.Hex("#3A0B10"));
         ui.goReason = Txt(f, "Reason", p, TC, new Vector2(0, -246), new Vector2(900, 26), "", 20, Cream);
 
@@ -235,8 +240,8 @@ public class UIBuilder : MonoBehaviour
     /// Big title with a hard 6 px pixel drop shadow (a second text behind it).
     void Title(Transform parent, Vector2 pos, Vector2 size, string text, float fontSize, Color color, Color shadow)
     {
-        Txt(f, "TitleShadow", parent, TC, pos + new Vector2(6, -6), size, text, fontSize, shadow, TextAlignmentOptions.Center, true).characterSpacing = 6;
-        Txt(f, "Title", parent, TC, pos, size, text, fontSize, color, TextAlignmentOptions.Center, true).characterSpacing = 6;
+        Txt(tf, "TitleShadow", parent, TC, pos + new Vector2(6, -6), size, text, fontSize, shadow, TextAlignmentOptions.Center, true).characterSpacing = 6;
+        Txt(tf, "Title", parent, TC, pos, size, text, fontSize, color, TextAlignmentOptions.Center, true).characterSpacing = 6;
     }
 
     /// Pixel fonts shipped in Assets/Resources/KunFonts. Returns null if the .ttf is missing.

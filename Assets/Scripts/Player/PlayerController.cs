@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -21,10 +20,21 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
-    void Update()
+    // Changed: the old Update() attacked on ANY key. Now Kun attacks only on a correct letter.
+    // enemy.cs decides if a letter is correct and fires OnLetterTyped.
+    void OnEnable()
     {
+        enemy.OnLetterTyped += OnLetterTyped;
+    }
 
-        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
+    void OnDisable()
+    {
+        enemy.OnLetterTyped -= OnLetterTyped;
+    }
+
+    void OnLetterTyped(bool correct)
+    {
+        if (correct)
         {
             PerformStrike();
         }

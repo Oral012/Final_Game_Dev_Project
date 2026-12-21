@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class spawner : MonoBehaviour
 {
+    // Added: lets GameSession read the wave number for the game over screen.
+    public static int CurrentWave { get; private set; }
+
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private float timeBetweenSpawns = 2f;
     [SerializeField, Min(1)] private int enemiesInFirstWave = 5;
@@ -22,6 +25,15 @@ public class spawner : MonoBehaviour
     private int activeBosses;
     private bool bossSpawned;
     private bool waveDisplaySynced;
+
+    private void Awake()
+    {
+        // Added: HP, score, combo and fury live in GameSession. Adding it here means no scene setup is needed.
+        if (GetComponent<GameSession>() == null)
+        {
+            gameObject.AddComponent<GameSession>();
+        }
+    }
 
     private void OnEnable()
     {
@@ -127,6 +139,7 @@ public class spawner : MonoBehaviour
     private void StartWave(int wave)
     {
         currentWave = wave;
+        CurrentWave = wave; // Added
         regularEnemiesToSpawn = Mathf.Max(1,
             Mathf.Max(1, enemiesInFirstWave) + (currentWave - 1) * Mathf.Max(0, enemiesAddedPerWave));
         activeRegularEnemies = 0;
@@ -146,14 +159,38 @@ public class spawner : MonoBehaviour
         float minimum = Mathf.Max(0.1f, minimumSpawnInterval);
         float initial = Mathf.Max(minimum, timeBetweenSpawns);
         float reduction = Mathf.Max(0f, spawnIntervalReductionPerWave);
-        return Mathf.Max(minimum, initial - (currentWave - 1) * reduction);
+        // Changed: multiplied by the difficulty setting.
+        return Mathf.Max(minimum, initial - (currentWave - 1) * reduction) * DifficultySpawnGap();
     }
 
     private float GetSpeedMultiplier()
     {
         float maximum = Mathf.Max(1f, maximumMovementSpeedMultiplier);
         float increase = Mathf.Max(0f, movementSpeedIncreasePerWave);
-        return Mathf.Min(maximum, 1f + (currentWave - 1) * increase);
+        // Changed: multiplied by the difficulty setting.
+        return Mathf.Min(maximum, 1f + (currentWave - 1) * increase) * DifficultySpeed();
+    }
+
+    // Added: difficulty picked on the start menu.
+    // Apprentice = slower enemies, more time between spawns. Grandmaster = faster enemies, less time between spawns.
+    private static float DifficultySpeed()
+    {
+        switch (StartMenu.SelectedDifficulty)
+        {
+            case Difficulty.Apprentice: return 0.75f;
+            case Difficulty.Grandmaster: return 1.35f;
+            default: return 1f;
+        }
+    }
+
+    private static float DifficultySpawnGap()
+    {
+        switch (StartMenu.SelectedDifficulty)
+        {
+            case Difficulty.Apprentice: return 1.3f;
+            case Difficulty.Grandmaster: return 0.75f;
+            default: return 1f;
+        }
     }
 
     private void SpawnRegularEnemy()

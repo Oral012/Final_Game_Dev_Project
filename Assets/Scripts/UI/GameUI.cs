@@ -42,7 +42,8 @@ public class GameUI : MonoBehaviour
     [HideInInspector] public Transform player;
     [HideInInspector] public GameObject hud, pausePanel, gameOverPanel;
     [HideInInspector] public Image hpFill, furyFill, furyFrame;
-    [HideInInspector] public TMP_Text hpText, scoreText, multiplierText, waveText, enemiesLeftText, comboText,
+    [HideInInspector]
+    public TMP_Text hpText, scoreText, multiplierText, waveText, enemiesLeftText, comboText,
         typingText, furyText, furyPrompt, statsText, pauseInfoText;
     [HideInInspector] public RectTransform typingBox, plateLayer, popupLayer;
     [HideInInspector] public TMP_Text goReason, goScore, goBest, goPlayer;
@@ -232,7 +233,7 @@ public class GameUI : MonoBehaviour
         UIKit.Inset(UIKit.Img("Fill", p.rt, UIKit.Center, Vector2.zero, Vector2.zero, Hex("#0C0920")).rectTransform, 2);
         p.text = UIKit.Txt(font, "Word", p.rt, UIKit.Center, Vector2.zero, Vector2.zero, "", 20, Cream, TextAlignmentOptions.Center, true);
         UIKit.Stretch(p.text.rectTransform);
-        p.text.characterSpacing = 8;
+        p.text.characterSpacing = 4;
         return p;
     }
 

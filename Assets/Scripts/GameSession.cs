@@ -1,0 +1,230 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// NEW SCRIPT (not written by the team).
+// Keeps track of one fight: HP, score, combo, fury (Tvear 12), WPM and accuracy.
+// It shows them on the HUD through GameUI and opens the game over screen when HP reaches 0.
+//
+// How it connects to the team's scripts:
+//   - spawner.cs adds this component automatically (no scene setup needed).
+//   - enemy.cs calls TakeHit() when an enemy hits the player.
+//   - enemy.OnDefeated (kill) and enemy.OnLetterTyped (each letter) are listened to below.
+public class GameSession : MonoBehaviour
+{
+    public static GameSession Instance { get; private set; }
+
+    [Header("Health")]
+    [SerializeField, Min(1)] private int maxHP = 100;
+
+    [Header("Score")]
+    [SerializeField] private int pointsPerEnemy = 10;
+    [SerializeField] private int pointsPerBoss = 50;
+
+    [Header("Fury (Tvear 12)")]
+    [SerializeField, Range(0f, 1f)] private float furyPerEnemy = 0.1f;   // 10 kills = full
+    [SerializeField, Range(0f, 1f)] private float furyPerBoss = 0.25f;
+
+    private int hp;
+    private int score;
+    private int combo;
+    private int maxCombo;
+    private int kills;
+    private int tvearUsed;
+    private float fury;
+
+    private int lettersTyped;
+    private int lettersCorrect;
+    private int wpm;
+    private int accuracy = 100;
+    private float typingStartTime = -1f;
+
+    private bool hudShown;
+
+    // x1 normally, x2 at 10 combo, x3 at 20, x4 at 30 and above.
+    private int Multiplier => Mathf.Min(4, 1 + combo / 10);
+
+    private void Awake()
+    {
+        Instance = this;
+        hp = maxHP;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    private void OnEnable()
+    {
+        enemy.OnDefeated += HandleEnemyDefeated;
+        enemy.OnLetterTyped += HandleLetterTyped;
+    }
+
+    private void OnDisable()
+    {
+        enemy.OnDefeated -= HandleEnemyDefeated;
+        enemy.OnLetterTyped -= HandleLetterTyped;
+    }
+
+    private void Update()
+    {
+        if (!StartMenu.GameStarted || GameUI.IsPaused || GameUI.IsGameOver)
+        {
+            return;
+        }
+
+        // GameUI fills the HUD with default numbers in its own Start(), so show ours once the fight begins.
+        if (!hudShown)
+        {
+            hudShown = true;
+            RefreshHud();
+        }
+
+        // Tvear 12: when fury is full, Enter defeats every enemy on screen.
+        Keyboard keyboard = Keyboard.current;
+        bool enterPressed = keyboard != null &&
+            (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame);
+        if (fury >= 1f && enterPressed)
+        {
+            fury = 0f;
+            tvearUsed++;
+            RefreshHud();
+            enemy.DefeatAll();
+        }
+    }
+
+    // ---------------- Damage ----------------
+
+    // Called by enemy.cs when an enemy hits the player. Boss hits do double damage.
+    public void TakeHit(bool fromBoss)
+    {
+        if (GameUI.IsGameOver || hp <= 0)
+        {
+            return;
+        }
+
+        int damage = GetDamagePerHit();
+        if (fromBoss)
+        {
+            damage *= 2;
+        }
+
+        hp = Mathf.Max(0, hp - damage);
+        combo = 0;   // getting hit breaks the combo
+        RefreshHud();
+
+        if (hp == 0)
+        {
+            EndGame();
+        }
+    }
+
+    // Matches the start menu text: light / standard / heavy damage.
+    private static int GetDamagePerHit()
+    {
+        switch (StartMenu.SelectedDifficulty)
+        {
+            case Difficulty.Apprentice: return 5;
+            case Difficulty.Grandmaster: return 20;
+            default: return 10;
+        }
+    }
+
+    // ---------------- Kills and typing ----------------
+
+    private void HandleEnemyDefeated(enemy defeatedEnemy)
+    {
+        if (GameUI.IsGameOver)
+        {
+            return;
+        }
+
+        kills++;
+        combo++;
+        maxCombo = Mathf.Max(maxCombo, combo);
+
+        int basePoints = defeatedEnemy.IsBoss ? pointsPerBoss : pointsPerEnemy;
+        int points = basePoints * Multiplier;
+        score += points;
+
+        float furyGain = defeatedEnemy.IsBoss ? furyPerBoss : furyPerEnemy;
+        fury = Mathf.Min(1f, fury + furyGain);
+
+        if (GameUI.Instance != null)
+        {
+            GameUI.Instance.Popup(defeatedEnemy.transform.position, "+" + points);
+        }
+        RefreshHud();
+    }
+
+    private void HandleLetterTyped(bool correct)
+    {
+        if (typingStartTime < 0f)
+        {
+            typingStartTime = Time.time;
+        }
+
+        lettersTyped++;
+        if (correct)
+        {
+            lettersCorrect++;
+        }
+
+        // WPM: every 5 correct letters count as one word. At least 1 second, so the first letter is not huge.
+        float minutes = Mathf.Max(Time.time - typingStartTime, 1f) / 60f;
+        wpm = Mathf.RoundToInt(lettersCorrect / 5f / minutes);
+        accuracy = Mathf.RoundToInt(100f * lettersCorrect / lettersTyped);
+
+        if (GameUI.Instance != null)
+        {
+            GameUI.Instance.SetStats(wpm, accuracy);
+        }
+
+        // A wrong letter breaks the combo.
+        if (!correct && combo > 0)
+        {
+            combo = 0;
+            RefreshHud();
+        }
+    }
+
+    // ---------------- HUD and game over ----------------
+
+    private void RefreshHud()
+    {
+        GameUI ui = GameUI.Instance;
+        if (ui == null)
+        {
+            return;
+        }
+
+        ui.SetHP(hp, maxHP);
+        ui.SetScore(score, Multiplier);
+        ui.SetCombo(combo);
+        ui.SetFury(fury);
+    }
+
+    private void EndGame()
+    {
+        if (GameUI.Instance == null)
+        {
+            return;
+        }
+
+        GameUI.GameResult result = new GameUI.GameResult
+        {
+            score = score,
+            wpm = wpm,
+            accuracy = accuracy,
+            maxCombo = maxCombo,
+            wavesCleared = Mathf.Max(0, spawner.CurrentWave - 1),
+            enemiesDefeated = kills,
+            tvearUsed = tvearUsed,
+            waveReached = spawner.CurrentWave
+        };
+        GameUI.Instance.ShowGameOver(result);
+    }
+}

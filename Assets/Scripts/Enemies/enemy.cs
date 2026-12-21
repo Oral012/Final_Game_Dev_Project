@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 public class enemy : MonoBehaviour
 {
     public static event Action<enemy> OnDefeated;
+    // Added: tells GameSession and PlayerController about each typed letter (true = correct, false = mistake).
+    public static event Action<bool> OnLetterTyped;
 
     // Neak Ta position Y= -2.87
     // Tiger Spirit position Y= -2.85
@@ -27,6 +29,10 @@ public class enemy : MonoBehaviour
     private bool isDead;
     private string word;
     private float waveSpeedMultiplier = 1f;
+
+    // Added: how often an enemy hits the player while standing next to them.
+    [SerializeField, Min(0.1f)] private float secondsBetweenAttacks = 1.5f;
+    private bool attacking;
 
     private static readonly HashSet<enemy> activeEnemies = new HashSet<enemy>();
     private static readonly Dictionary<int, List<string>> wordsByType = new Dictionary<int, List<string>>();
@@ -153,7 +159,8 @@ public class enemy : MonoBehaviour
 
     public void SetWaveSpeedMultiplier(float multiplier)
     {
-        waveSpeedMultiplier = Mathf.Max(1f, multiplier);
+        // Changed: was Mathf.Max(1f, ...). Lowered so Apprentice difficulty can make enemies slower than normal.
+        waveSpeedMultiplier = Mathf.Max(0.1f, multiplier);
     }
 
     private void AssignWord()
@@ -261,12 +268,29 @@ public class enemy : MonoBehaviour
                     defeated.Die();
                 }
                 RefreshWordDisplays();
+                OnLetterTyped?.Invoke(true); // Added
                 return;
             }
         }
 
         typingTarget = FindMatchingEnemy(typedCharacter);
         typedWord = typingTarget != null ? typedCharacter.ToString() : "";
+        RefreshWordDisplays();
+        OnLetterTyped?.Invoke(typingTarget != null); // Added: no enemy starts with this letter = mistake
+    }
+
+    // Added: Tvear 12 special move. GameSession calls this when fury is full and the player presses Enter.
+    public static void DefeatAll()
+    {
+        typingTarget = null;
+        typedWord = "";
+        foreach (enemy activeEnemy in new List<enemy>(activeEnemies))
+        {
+            if (activeEnemy != null && activeEnemy.isActiveAndEnabled)
+            {
+                activeEnemy.Die();
+            }
+        }
         RefreshWordDisplays();
     }
 
@@ -424,6 +448,26 @@ public class enemy : MonoBehaviour
         if (animator != null)
         {
             animator.SetBool("isWalk", false);
+        }
+
+        // Added: start hitting the player.
+        if (!attacking && !isDead)
+        {
+            attacking = true;
+            StartCoroutine(AttackPlayer());
+        }
+    }
+
+    // Added: hits the player once on arrival, then again every few seconds until this enemy is typed down.
+    private IEnumerator AttackPlayer()
+    {
+        while (!isDead)
+        {
+            if (GameSession.Instance != null)
+            {
+                GameSession.Instance.TakeHit(IsBoss);
+            }
+            yield return new WaitForSeconds(secondsBetweenAttacks);
         }
     }
 }
