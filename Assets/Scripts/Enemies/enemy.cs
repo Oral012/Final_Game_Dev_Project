@@ -25,10 +25,10 @@ public class enemy : MonoBehaviour
 
     private Animator animator;
     private float yPos;
-    private float speedNeakTa = 0.5f;
-    private float speedTigerSpirit = 1f;
-    private float speedDvarapala = 0.5f;
-    private float speedYaksha = 0.5f;
+    private float speedNeakTa = 1.5f;
+    private float speedTigerSpirit = 1.8f;
+    private float speedDvarapala = 1f;
+    private float speedYaksha = 0.8f;
     private bool isStopped;
     private bool isDead;
     private string word;
@@ -366,19 +366,59 @@ public class enemy : MonoBehaviour
         OnLetterTyped?.Invoke(typingTarget != null); // Added: no enemy starts with this letter = mistake
     }
 
-    // Added: Tvear 12 special move. GameSession calls this when fury is full and the player presses Enter.
-    public static void DefeatAll()
+    // Tvear 12 only defeats enemies whose render bounds overlap the main camera's view.
+    public static int DefeatVisibleEnemies()
     {
-        typingTarget = null;
-        typedWord = "";
-        foreach (enemy activeEnemy in new List<enemy>(activeEnemies))
+        Camera camera = Camera.main;
+        if (camera == null)
         {
-            if (activeEnemy != null && activeEnemy.isActiveAndEnabled)
+            return 0;
+        }
+
+        Plane[] cameraPlanes = GeometryUtility.CalculateFrustumPlanes(camera);
+        List<enemy> visibleEnemies = new List<enemy>();
+        foreach (enemy activeEnemy in activeEnemies)
+        {
+            if (activeEnemy == null || !activeEnemy.isActiveAndEnabled || activeEnemy.isDead)
             {
-                activeEnemy.Die();
+                continue;
+            }
+
+            Renderer enemyRenderer = activeEnemy.GetComponentInChildren<Renderer>();
+            bool isVisible = enemyRenderer != null
+                ? GeometryUtility.TestPlanesAABB(cameraPlanes, enemyRenderer.bounds)
+                : IsPositionOnScreen(camera, activeEnemy.transform.position);
+            if (isVisible)
+            {
+                visibleEnemies.Add(activeEnemy);
             }
         }
-        RefreshWordDisplays();
+
+        if (visibleEnemies.Contains(typingTarget))
+        {
+            typingTarget = null;
+            typedWord = "";
+        }
+
+        foreach (enemy visibleEnemy in visibleEnemies)
+        {
+            visibleEnemy.Die();
+        }
+
+        if (visibleEnemies.Count > 0)
+        {
+            RefreshWordDisplays();
+        }
+
+        return visibleEnemies.Count;
+    }
+
+    private static bool IsPositionOnScreen(Camera camera, Vector3 position)
+    {
+        Vector3 viewportPosition = camera.WorldToViewportPoint(position);
+        return viewportPosition.z > 0f &&
+            viewportPosition.x >= 0f && viewportPosition.x <= 1f &&
+            viewportPosition.y >= 0f && viewportPosition.y <= 1f;
     }
 
     // Added: Khmer practice takes Khmer keys (letters, vowel signs and the ្ subscript key).

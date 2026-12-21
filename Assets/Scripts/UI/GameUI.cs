@@ -202,7 +202,7 @@ public class GameUI : MonoBehaviour
         }
         if (typingKhmer != null) typingKhmer.root.gameObject.SetActive(false);
 
-        typingText.text = string.IsNullOrEmpty(word) ? "<color=#B9AED6>TYPE A WORD</color>" : Split(word, typed, "|");
+        typingText.text = string.IsNullOrEmpty(word) ? "" : Split(word, typed, "|");
     }
 
     public void SetStats(int wpm, int accuracy) => statsText.text = $"WPM <color=#F4B942>{wpm}</color>   ACC <color=#F4B942>{accuracy}%</color>";

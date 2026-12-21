@@ -107,16 +107,18 @@ public class GameSession : MonoBehaviour
             RefreshHud();
         }
 
-        // Tvear 12: when fury is full, Enter defeats every enemy on screen.
+        // Tvear 12: when fury is full, Enter defeats enemies currently visible on screen.
         Keyboard keyboard = Keyboard.current;
         bool enterPressed = keyboard != null &&
             (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame);
         if (fury >= 1f && enterPressed)
         {
-            fury = 0f;
-            tvearUsed++;
-            RefreshHud();
-            enemy.DefeatAll();
+            if (enemy.DefeatVisibleEnemies() > 0)
+            {
+                fury = 0f;
+                tvearUsed++;
+                RefreshHud();
+            }
         }
     }
 

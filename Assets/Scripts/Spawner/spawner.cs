@@ -23,7 +23,6 @@ public class spawner : MonoBehaviour
     private int regularEnemiesToSpawn;
     private int activeRegularEnemies;
     private int activeBosses;
-    private bool bossSpawned;
     private bool waveDisplaySynced;
 
     private void Awake()
@@ -122,14 +121,6 @@ public class spawner : MonoBehaviour
             return;
         }
 
-        if (IsBossWave() && !bossSpawned)
-        {
-            SpawnBoss();
-            bossSpawned = true;
-            UpdateWaveDisplay();
-            return;
-        }
-
         if (activeBosses == 0)
         {
             StartWave(currentWave + 1);
@@ -144,8 +135,15 @@ public class spawner : MonoBehaviour
             Mathf.Max(1, enemiesInFirstWave) + (currentWave - 1) * Mathf.Max(0, enemiesAddedPerWave));
         activeRegularEnemies = 0;
         activeBosses = 0;
-        bossSpawned = false;
         timeSinceLastSpawn = 0f;
+        if (IsBossWave())
+        {
+            int bossesThisWave = currentWave / 3;
+            for (int i = 0; i < bossesThisWave; i++)
+            {
+                SpawnBoss();
+            }
+        }
         UpdateWaveDisplay();
     }
 
@@ -229,8 +227,7 @@ public class spawner : MonoBehaviour
             return;
         }
 
-        int bossStillToCome = IsBossWave() && !bossSpawned ? 1 : 0;
-        int enemiesLeft = regularEnemiesToSpawn + activeRegularEnemies + activeBosses + bossStillToCome;
+        int enemiesLeft = regularEnemiesToSpawn + activeRegularEnemies + activeBosses;
         GameUI.Instance.SetWave(currentWave, enemiesLeft);
     }
 }
