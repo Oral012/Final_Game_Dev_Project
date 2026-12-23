@@ -14,6 +14,7 @@ public class spawner : MonoBehaviour
     [SerializeField, Min(0.1f)] private float minimumSpawnInterval = 0.5f;
     [SerializeField, Range(0f, 1f)] private float movementSpeedIncreasePerWave = 0.1f;
     [SerializeField, Min(1f)] private float maximumMovementSpeedMultiplier = 2f;
+    [SerializeField, Min(0f)] private float bossSpacing = 3.5f; // Added: gap between bosses in the same wave
     [SerializeField] private enemy[] enemyPrefabs;
 
     private readonly List<enemy> regularEnemyPrefabs = new List<enemy>();
@@ -141,7 +142,7 @@ public class spawner : MonoBehaviour
             int bossesThisWave = currentWave / 3;
             for (int i = 0; i < bossesThisWave; i++)
             {
-                SpawnBoss();
+                SpawnBoss(i * bossSpacing); // Changed: each boss starts further back, so they don't overlap
             }
         }
         UpdateWaveDisplay();
@@ -199,9 +200,10 @@ public class spawner : MonoBehaviour
         activeRegularEnemies++;
     }
 
-    private void SpawnBoss()
+    private void SpawnBoss(float distanceBehind)
     {
-        enemy spawnedBoss = Instantiate(bossPrefab, spawnPoint.position, spawnPoint.rotation);
+        Vector3 position = spawnPoint.position + new Vector3(distanceBehind, 0f, 0f);
+        enemy spawnedBoss = Instantiate(bossPrefab, position, spawnPoint.rotation);
         spawnedBoss.SetWaveSpeedMultiplier(GetSpeedMultiplier());
         activeBosses++;
     }

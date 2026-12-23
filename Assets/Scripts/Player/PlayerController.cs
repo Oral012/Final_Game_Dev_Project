@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     private Collider2D playerCollider;
     private Vector3 homePosition;
+    private Vector2 colliderOffset; // Added: where the collider sits on Kun normally
     private float returnTimer = 0f;
     private int comboIndex = 0;
 
@@ -28,6 +29,7 @@ public class PlayerController : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         playerCollider = GetComponent<Collider2D>();
+        colliderOffset = playerCollider.offset; // Added
     }
 
     void Start()
@@ -55,12 +57,16 @@ public class PlayerController : MonoBehaviour
                 return;
             }
 
-        transform.position = Vector3.MoveTowards(transform.position, homePosition, returnSpeed);
+        MoveTo(Vector3.MoveTowards(transform.position, homePosition, returnSpeed));
+    }
 
-        if (transform.position == homePosition)
-        {
-            playerCollider.enabled = true;
-        }
+    // Changed: the collider used to be turned off while Kun strikes, so enemies could walk past him.
+    // Now it stays on and stays at homePosition, and only the picture of Kun dashes.
+    private void MoveTo(Vector3 position)
+    {
+        transform.position = position;
+        float awayFromHome = (homePosition.x - position.x) / transform.lossyScale.x;
+        playerCollider.offset = colliderOffset + new Vector2(awayFromHome, 0f);
     }
 
     private void HandleLetterTyped(bool correct)
@@ -78,10 +84,8 @@ public class PlayerController : MonoBehaviour
     {
         if (target != null)
         {
-            playerCollider.enabled = false;
-
             float targetX = Mathf.Max(homePosition.x, target.transform.position.x - strikeOffset);
-            transform.position = new Vector3(targetX, homePosition.y, homePosition.z);
+            MoveTo(new Vector3(targetX, homePosition.y, homePosition.z)); // Changed
         }
 
         string moveName = comboMoves[comboIndex];

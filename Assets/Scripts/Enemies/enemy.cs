@@ -22,6 +22,8 @@ public class enemy : MonoBehaviour
 
     public bool IsBoss => enemyType == 3;
     public int EnemyType => enemyType;
+    // Added: true when Tvear 12 defeated this enemy, so GameSession doesn't give fury back for it.
+    public bool DefeatedByTvear { get; private set; }
 
     private Animator animator;
     private float yPos;
@@ -366,17 +368,19 @@ public class enemy : MonoBehaviour
         OnLetterTyped?.Invoke(typingTarget != null); // Added: no enemy starts with this letter = mistake
     }
 
+    // Changed: the search for visible enemies moved out of DefeatVisibleEnemies into its own method,
+    // so GameSession can check that there is someone to hit before Kun leaps.
     // Tvear 12 only defeats enemies whose render bounds overlap the main camera's view.
-    public static int DefeatVisibleEnemies()
+    public static List<enemy> FindVisibleEnemies()
     {
+        List<enemy> visibleEnemies = new List<enemy>();
         Camera camera = Camera.main;
         if (camera == null)
         {
-            return 0;
+            return visibleEnemies;
         }
 
         Plane[] cameraPlanes = GeometryUtility.CalculateFrustumPlanes(camera);
-        List<enemy> visibleEnemies = new List<enemy>();
         foreach (enemy activeEnemy in activeEnemies)
         {
             if (activeEnemy == null || !activeEnemy.isActiveAndEnabled || activeEnemy.isDead)
@@ -394,6 +398,14 @@ public class enemy : MonoBehaviour
             }
         }
 
+        return visibleEnemies;
+    }
+
+    // Changed: maxX lets Tvear 12 defeat enemies one by one as Hanuman reaches them (only those left of maxX).
+    public static int DefeatVisibleEnemies(float maxX = float.PositiveInfinity)
+    {
+        List<enemy> visibleEnemies = FindVisibleEnemies(); // Changed
+        visibleEnemies.RemoveAll(visibleEnemy => visibleEnemy.transform.position.x > maxX); // Added
         if (visibleEnemies.Contains(typingTarget))
         {
             typingTarget = null;
@@ -402,6 +414,8 @@ public class enemy : MonoBehaviour
 
         foreach (enemy visibleEnemy in visibleEnemies)
         {
+            visibleEnemy.DefeatedByTvear = true; // Added
+            OnEnemyHit?.Invoke(visibleEnemy); // Added: flash and strike sound for each enemy Hanuman hits
             visibleEnemy.Die();
         }
 

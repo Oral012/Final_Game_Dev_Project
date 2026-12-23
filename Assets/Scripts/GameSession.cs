@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -42,6 +43,7 @@ public class GameSession : MonoBehaviour
     private float typingStartTime = -1f;
 
     private bool hudShown;
+    private bool tvearPlaying;   // Added: true from ENTER until the punch lands
 
     // x1 normally, x2 at 10 combo, x3 at 20, x4 at 30 and above.
     private int Multiplier => Mathf.Min(4, 1 + combo / 10);
@@ -55,6 +57,12 @@ public class GameSession : MonoBehaviour
         if (GetComponent<TypingFeedback>() == null)
         {
             gameObject.AddComponent<TypingFeedback>();
+        }
+
+        // Added: screen animation for Tvear 12 (see KramaFuryEffect.cs).
+        if (GetComponent<KramaFuryEffect>() == null)
+        {
+            gameObject.AddComponent<KramaFuryEffect>();
         }
     }
 
@@ -111,15 +119,33 @@ public class GameSession : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         bool enterPressed = keyboard != null &&
             (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame);
-        if (fury >= 1f && enterPressed)
+        // Changed: Kun turns into Hanuman first (PlayTvear12), and the enemies fall as he charges through them.
+        if (fury >= 1f && enterPressed && !tvearPlaying && enemy.FindVisibleEnemies().Count > 0)
         {
-            if (enemy.DefeatVisibleEnemies() > 0)
-            {
-                fury = 0f;
-                tvearUsed++;
-                RefreshHud();
-            }
+            StartCoroutine(PlayTvear12());
         }
+    }
+
+    // Added: empties the fury meter, plays the ultimate, then defeats each enemy as Hanuman reaches it.
+    private IEnumerator PlayTvear12()
+    {
+        tvearPlaying = true;
+        fury = 0f;
+        tvearUsed++;
+        RefreshHud();
+
+        KramaFuryEffect effect = GetComponent<KramaFuryEffect>();
+        effect.Play();
+        GetComponent<TypingFeedback>().PlayUltimate();   // Added: ultimate sound
+
+        for (float time = 0f; time < KramaFuryEffect.HitTime; time += Time.deltaTime)
+        {
+            enemy.DefeatVisibleEnemies(effect.FistX);
+            yield return null;
+        }
+
+        enemy.DefeatVisibleEnemies();   // the last punch gets everyone still on screen
+        tvearPlaying = false;
     }
 
     // ---------------- Damage ----------------
@@ -127,7 +153,8 @@ public class GameSession : MonoBehaviour
     // Called by enemy.cs when an enemy hits the player. Boss hits do double damage.
     public void TakeHit(bool fromBoss)
     {
-        if (!StartMenu.GameStarted || GameUI.IsGameOver || hp <= 0)
+        // Changed: Kun can't be hurt between ENTER and the Tvear 12 punch.
+        if (!StartMenu.GameStarted || GameUI.IsGameOver || hp <= 0 || tvearPlaying)
         {
             return;
         }
@@ -183,8 +210,13 @@ public class GameSession : MonoBehaviour
         int points = basePoints * Multiplier;
         score += points;
 
-        float furyGain = defeatedEnemy.IsBoss ? furyPerBoss : furyPerEnemy;
-        fury = Mathf.Min(1f, fury + furyGain);
+        // Changed: enemies defeated by Tvear 12 give no fury. Their death animation ends after the meter
+        // was emptied, so they used to fill it straight back up.
+        if (!defeatedEnemy.DefeatedByTvear)
+        {
+            float furyGain = defeatedEnemy.IsBoss ? furyPerBoss : furyPerEnemy;
+            fury = Mathf.Min(1f, fury + furyGain);
+        }
 
         if (GameUI.Instance != null)
         {

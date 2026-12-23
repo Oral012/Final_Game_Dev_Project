@@ -130,19 +130,37 @@ public class GameUI : MonoBehaviour
             {
                 playerNameText.text = StartMenu.PlayerName;
                 playerNameText.rectTransform.anchoredPosition =
-                    head + new Vector2(0, 38);
+                    head + new Vector2(0, 55);   // Changed: was 38, which touched the combo text
             }
         }
 
         List<Transform> gone = null;
+        placedPlates.Clear();   // Added
         foreach (var kv in plates)
         {
             var p = kv.Value;
             if (!kv.Key || !kv.Key.gameObject.activeInHierarchy) { (gone ??= new List<Transform>()).Add(kv.Key); continue; }
             var top = p.target ? new Vector3(p.target.bounds.center.x, p.target.bounds.max.y, 0) : kv.Key.position;
-            p.rt.anchoredPosition = ToCanvas(cam, top) + new Vector2(0, 10);
+            p.rt.anchoredPosition = FreeSpot(ToCanvas(cam, top) + new Vector2(0, 10), p.rt.sizeDelta);   // Changed
+            placedPlates.Add(p.rt);   // Added
         }
         if (gone != null) foreach (var t in gone) HideWord(t);
+    }
+
+    // Added: moves a word plate up until it no longer covers a plate that is already placed.
+    readonly List<RectTransform> placedPlates = new List<RectTransform>();
+    Vector2 FreeSpot(Vector2 pos, Vector2 size)
+    {
+        for (int i = 0; i < placedPlates.Count; i++)
+        {
+            Vector2 other = placedPlates[i].anchoredPosition, otherSize = placedPlates[i].sizeDelta;
+            bool covers = Mathf.Abs(pos.x - other.x) < (size.x + otherSize.x) / 2 &&
+                pos.y < other.y + otherSize.y && other.y < pos.y + size.y;
+            if (!covers) continue;
+            pos.y = other.y + otherSize.y + 4;
+            i = -1;   // moved, so check every plate again
+        }
+        return pos;
     }
 
     Vector2 ToCanvas(Camera cam, Vector3 world)
