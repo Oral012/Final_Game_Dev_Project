@@ -53,15 +53,25 @@ public class StartMenu : MonoBehaviour
     public Button apprenticeButton, warriorButton, grandmasterButton;
     public Button englishTypingButton, khmerTypingButton;   // Added
     public TMP_Text khmerKeyboardHint;                      // Added: "switch your keyboard to Khmer" note
+    public Button khmerLanguageButton, englishLanguageButton;   // Added: interface language (Lang.cs), not the typing words
+    public Button soundButton;   // Added (clean layout): sound on / off, saved for next time
+    public Image soundIcon;
     public TMP_InputField nameInput;
     public TMP_Text modeDescriptionText;
     public TMP_Text bestScoreText;
     public TMP_Text nameErrorText;   // Added: red message shown when PLAY is pressed without a name
     public TMP_Text namePreviewText;
+    // Added: How to play board (UIBuilder.BuildHowTo). Shown before a game until "Don't show again" is ticked.
+    public GameObject howToPanel;
+    public Button howToButton, howToReadyButton, howToDontShowButton;
+    public GameObject howToDontShowMark;
     public Color selectedColor = new Color(1f, 0.8f, 0.2f);
     public Color normalColor = Color.white;
 
     const string NameKey = "kls_player_name";
+    const string SoundKey = "kls_sound";   // Added: 1 = sound on, 0 = off
+    const string HowToKey = "kls_howto_hidden";   // Added: 1 = don't show How to play before a game
+    bool startAfterHowTo, dontShowHowTo;
 
     void Awake()
     {
@@ -97,13 +107,33 @@ public class StartMenu : MonoBehaviour
         if (khmerTypingButton)   khmerTypingButton.onClick.AddListener(() => SetTypingMode(TypingMode.Khmer));
         SetTypingMode(PlayerPrefs.GetInt(TypingKey, 0) == 1 ? TypingMode.Khmer : TypingMode.English);
 
-        if (AutoStartNextLoad) { AutoStartNextLoad = false; Play(); }
+        // Added: interface language buttons (the choice is saved by Lang).
+        if (khmerLanguageButton)   khmerLanguageButton.onClick.AddListener(() => SetLanguage(Language.Khmer));
+        if (englishLanguageButton) englishLanguageButton.onClick.AddListener(() => SetLanguage(Language.English));
+        SetLanguage(Lang.Current);
+
+        // Added (clean layout): sound button. AudioListener.volume mutes every sound in the game.
+        if (soundButton) soundButton.onClick.AddListener(() => SetSound(AudioListener.volume <= 0f));
+        SetSound(PlayerPrefs.GetInt(SoundKey, 1) == 1);
+
+        // Added: How to play
+        if (howToButton) howToButton.onClick.AddListener(() => ShowHowTo(false));
+        if (howToReadyButton) howToReadyButton.onClick.AddListener(CloseHowTo);
+        if (howToDontShowButton) howToDontShowButton.onClick.AddListener(() => SetDontShowHowTo(!dontShowHowTo));
+        SetDontShowHowTo(PlayerPrefs.GetInt(HowToKey, 0) == 1);
+        if (howToPanel) howToPanel.SetActive(false);
+
+        if (AutoStartNextLoad) { AutoStartNextLoad = false; Play(skipHowTo: true); }
     }
 
     void Update()
     {
         var kb = Keyboard.current;
-        if (!GameStarted && kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)) Play();
+        if (!GameStarted && kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+        {
+            if (howToPanel && howToPanel.activeSelf) CloseHowTo();   // Added: ENTER = I'M READY
+            else Play();
+        }
     }
 
     void OnDestroy() => Time.timeScale = 1f;    
@@ -134,16 +164,55 @@ public class StartMenu : MonoBehaviour
         if (khmerKeyboardHint) khmerKeyboardHint.gameObject.SetActive(mode == TypingMode.Khmer);
     }
 
-    void Tint(Button b, bool on)
+    // Added: switches every menu, HUD and game over text between Khmer and English.
+    void SetLanguage(Language language)
     {
-        if (b && b.image) b.image.color = on ? selectedColor : normalColor;
-        var label = b ? b.GetComponentInChildren<TMP_Text>() : null;
-        if (label) label.color = on ? new Color(0.08f, 0.06f, 0.16f) : new Color(0.95f, 0.9f, 0.78f);
+        Lang.Set(language);
+        Tint(khmerLanguageButton,   language == Language.Khmer);
+        Tint(englishLanguageButton, language == Language.English);
     }
 
-    void Play()
+    // Added: turns all game sound on or off and remembers it.
+    void SetSound(bool on)
     {
-        if (GameStarted) return;
+        AudioListener.volume = on ? 1f : 0f;
+        PlayerPrefs.SetInt(SoundKey, on ? 1 : 0);
+        if (soundIcon) soundIcon.sprite = UIKit.Icon(on ? "speaker" : "mute");
+    }
+
+    void Tint(Button b, bool on)
+    {
+        if (!b) return;
+
+        // Added (clean layout): menu cards (they have a "Check" badge) get a light gold fill, a gold edge,
+        // a gold name and the check mark when picked, instead of turning solid gold.
+        var check = b.transform.Find("Check");
+        if (check)
+        {
+            check.gameObject.SetActive(on);
+            if (b.image) b.image.color = on ? UIKit.WithAlpha(GameUI.Gold, 0.14f) : new Color(1f, 1f, 1f, 0.04f);
+            var edge = b.transform.Find("Outline");
+            if (edge && edge.TryGetComponent<Image>(out var edgeImage)) edgeImage.color = on ? GameUI.Gold : UIKit.WithAlpha(GameUI.Cream, 0.2f);
+            foreach (var t in b.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (t.name == "Text") t.color = on ? GameUI.Gold : GameUI.Cream;
+                else if (t.name == "Desc") t.color = GameUI.Lilac;
+            }
+            return;
+        }
+
+        if (b.image) b.image.color = on ? selectedColor : normalColor;
+        // Changed: the first text is the name, any others are the small line under it.
+        var texts = b.GetComponentsInChildren<TMP_Text>(true);
+        for (int i = 0; i < texts.Length; i++)
+            texts[i].color = on ? new Color(0.11f, 0.08f, 0.04f) : i == 0 ? GameUI.Cream : GameUI.Lilac;
+    }
+
+    void Play() => Play(false);
+
+    void Play(bool skipHowTo)
+    {
+        if (GameStarted || (howToPanel && howToPanel.activeSelf)) return;
 
         string n = nameInput ? nameInput.text.Trim().ToUpperInvariant() : "";
 
@@ -157,12 +226,41 @@ public class StartMenu : MonoBehaviour
         PlayerName = string.IsNullOrEmpty(n) ? "PLAYER" : n;
         if (nameInput) PlayerPrefs.SetString(NameKey, nameInput.text);
 
+        // Added: show How to play first, unless the player ticked "Don't show again"
+        if (!skipHowTo && !dontShowHowTo && howToPanel) { ShowHowTo(true); return; }
+        Begin();
+    }
+
+    void Begin()
+    {
         GameStarted = true;
         Time.timeScale = 1f;
         if (menuPanel) menuPanel.SetActive(false);
         foreach (var go in showOnPlay) if (go) go.SetActive(true);
 
         OnPlay?.Invoke(SelectedDifficulty, PlayerName);
+    }
+
+    // Added: How to play. startGame = opened by PLAY, so I'M READY starts the game; from "?" it just closes.
+    void ShowHowTo(bool startGame)
+    {
+        if (!howToPanel || GameStarted) return;
+        startAfterHowTo = startGame;
+        howToPanel.SetActive(true);
+    }
+
+    void CloseHowTo()
+    {
+        if (!howToPanel || !howToPanel.activeSelf) return;
+        howToPanel.SetActive(false);
+        if (startAfterHowTo) Begin();
+    }
+
+    void SetDontShowHowTo(bool hide)
+    {
+        dontShowHowTo = hide;
+        PlayerPrefs.SetInt(HowToKey, hide ? 1 : 0);
+        if (howToDontShowMark) howToDontShowMark.SetActive(hide);
     }
 
     // Added: shows or hides the "please enter your name" message.

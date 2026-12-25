@@ -1,0 +1,81 @@
+# Interface text, English and Khmer. One line per text: key<TAB>English<TAB>Khmer
+# The game matches the English text exactly, so keep it as it is in the code.
+# In the Khmer column, | starts a new line in the picture.
+# After changing a Khmer text, run Tools/KhmerText/make_khmer_ui.py to remake the pictures.
+title	KUN LBOKATOR	គុនល្បុក្កតោ
+subtitle	SPIRIT OF ANGKOR	ព្រលឹងអង្គរ
+player_name	PLAYER NAME	ឈ្មោះអ្នកលេង
+type_name	TYPE YOUR NAME	វាយឈ្មោះរបស់អ្នក
+name_error	PLEASE ENTER YOUR NAME TO PLAY	សូមបញ្ចូលឈ្មោះ ដើម្បីលេង
+path	CHOOSE YOUR PATH	ជ្រើសរើសកម្រិត
+apprentice	APPRENTICE	សិស្ស
+warrior	WARRIOR	អ្នកចម្បាំង
+grandmaster	GRANDMASTER	មហាគ្រូ
+apprentice_desc	Slow · short words	យឺត · ពាក្យខ្លី
+warrior_desc	Normal · mixed words	មធ្យម · ពាក្យចម្រុះ
+grandmaster_desc	Fast · long phrases	លឿន · ពាក្យវែង
+typing	TYPING PRACTICE	ហាត់វាយអក្សរ
+typing_en	ENGLISH	អង់គ្លេស
+typing_en_desc	Latin letters A-Z	អក្សរឡាតាំង A-Z
+typing_km	KHMER	ខ្មែរ
+typing_km_desc	Khmer keyboard	ក្ដារចុចខ្មែរ
+keyboard_hint	Switch your keyboard to Khmer (Shift + Alt) before you play.	សូមប្ដូរក្ដារចុចទៅជាខ្មែរ (Shift + Alt) មុនពេលលេង
+language	LANGUAGE	ភាសា
+lang_km	ខ្មែរ	ខ្មែរ
+best	HIGHEST SCORE	ពិន្ទុខ្ពស់បំផុត
+play	PLAY	លេង
+how_to	Type the word above each enemy to strike. At 100% Krama Fury, press ENTER for Tvear 12.	វាយពាក្យនៅលើសត្រូវ ដើម្បីវាយប្រហារ។ ពេលកំហឹងក្រមាពេញ 100% ចុច ENTER ដើម្បីប្រើទ្វារ ១២
+did_you_know	Did you know?	តើអ្នកដឹងទេ?
+hp	HP	ជីវិត
+score	SCORE	ពិន្ទុ
+wave	WAVE	វគ្គ
+enemies_left	ENEMIES LEFT	សត្រូវនៅសល់
+combo	COMBO	ខូមបូ
+krama_fury	KRAMA FURY	កំហឹងក្រមា
+tvear12	TVEAR 12	ទ្វារ ១២
+fury_hint	Press ENTER at 100%	ចុច ENTER ពេលពេញ 100%
+fury_ready	READY! Press ENTER	រួចរាល់! ចុច ENTER
+wpm	WPM	ពាក្យ/នាទី
+acc	ACCURACY	ភាពត្រឹមត្រូវ
+paused	PAUSED	ផ្អាក
+resume	RESUME	បន្តលេង
+restart	RESTART	លេងម្ដងទៀត
+main_menu	MAIN MENU	ម៉ឺនុយដើម
+fallen	THE TEMPLE HAS FALLEN	ប្រាសាទបានដួលរលំ
+defeated	DEFEATED	បរាជ័យ
+reason	The Yaksha horde broke through the temple gate.	ពួកយក្សបានទម្លុះទ្វារប្រាសាទ
+final_score	FINAL SCORE	ពិន្ទុសរុប
+new_best	NEW BEST!	កំណត់ត្រាថ្មី!
+best_short	BEST	ល្អបំផុត
+max_combo	MAX COMBO	ខូមបូខ្ពស់បំផុត
+waves_cleared	WAVES CLEARED	វគ្គដែលឆ្លងផុត
+enemies_defeated	ENEMIES DEFEATED	សត្រូវដែលបានផ្ចាញ់
+tvear_used	TVEAR 12 USED	ប្រើទ្វារ ១២
+fight_again	FIGHT AGAIN	ប្រយុទ្ធម្ដងទៀត
+fact0	Kun Lbokator is an ancient Khmer martial art. In 2022 UNESCO listed it as Intangible Cultural Heritage of Humanity.	~គុនល្បុក្កតោ ជាក្បាច់គុនខ្មែរបុរាណ។|នៅឆ្នាំ ២០២២ យូណេស្កូបានចុះបញ្ជីជាបេតិកភណ្ឌវប្បធម៌អរូបីរបស់មនុស្សជាតិ។
+fact1	"Lbokator" is often explained as "pounding a lion": bok means to pound and tor means lion.	~«ល្បុក្កតោ» ច្រើនត្រូវបានពន្យល់ថា «វាយសត្វតោ»៖|បុក មានន័យថា វាយ ហើយ តោ មានន័យថា សត្វតោ។
+fact2	Stone carvings of fighters on the walls of the Bayon temple are often linked to Lbokator.	~ចម្លាក់អ្នកប្រយុទ្ធលើជញ្ជាំងប្រាសាទបាយ័ន|ច្រើនត្រូវបានភ្ជាប់ទៅនឹងគុនល្បុក្កតោ។
+fact3	Lbokator fighters tie a krama around the waist. Its colour shows their rank, like a belt.	~អ្នកហាត់ល្បុក្កតោចងក្រមានៅចង្កេះ។|ពណ៌ក្រមាបង្ហាញពីកម្រិតរបស់ពួកគេ ដូចខ្សែក្រវាត់។
+fact4	Lbokator uses elbows, knees, hands and feet, and many moves are inspired by animals such as the crane, horse and elephant.	~ល្បុក្កតោប្រើកែងដៃ ជង្គង់ ដៃ និងជើង ហើយក្បាច់ជាច្រើន|យកលំនាំតាមសត្វ ដូចជាក្រៀល សេះ និងដំរី។
+fact5	Grandmaster San Kim Sean helped bring Lbokator back after it was almost lost during the Khmer Rouge years.	~លោកមហាគ្រូ សាន គីមសៀន បានជួយស្ដារល្បុក្កតោឡើងវិញ|ក្រោយពេលវាជិតបាត់បង់ក្នុងសម័យខ្មែរក្រហម។
+fact6	Angkor Wat was built in the 12th century under King Suryavarman II. It is the largest religious monument in the world.	~ប្រាសាទអង្គរវត្តត្រូវបានសាងសង់នៅសតវត្សទី ១២ ក្នុងរជ្ជកាលព្រះបាទសូរ្យវរ្ម័នទី ២។|វាជាវិមានសាសនាធំជាងគេបំផុតនៅលើពិភពលោក។
+fact7	The Bayon temple is famous for its many giant smiling stone faces.	~ប្រាសាទបាយ័នល្បីល្បាញដោយសារ|ព្រះភក្ត្រញញឹមធំៗជាច្រើនឆ្លាក់ពីថ្ម។
+fact8	Angkor Wat is shown on the national flag of Cambodia.	~ប្រាសាទអង្គរវត្តមាននៅលើទង់ជាតិកម្ពុជា។
+fact9	The naga, a many-headed serpent, guards the bridges and causeways of Angkor's temples.	~នាគ ជាពស់មានក្បាលច្រើន|ការពារស្ពាន និងផ្លូវចូលប្រាសាទនានានៅអង្គរ។
+fact10	Kun Bokator was a sport at the 2023 SEA Games, which Cambodia hosted.	~គុនល្បុក្កតោ ជាប្រភេទកីឡាមួយក្នុងស៊ីហ្គេមឆ្នាំ ២០២៣|ដែលកម្ពុជាជាម្ចាស់ផ្ទះ។
+fact11	Lbokator is not only about fighting: it also teaches non-violence and respect for nature.	~ល្បុក្កតោ មិនត្រឹមតែជាការប្រយុទ្ធទេ|វាបង្រៀនអហិង្សា និងការគោរពធម្មជាតិផងដែរ។
+fact12	Lbokator is still performed at festivals and as an offering to local spirits.	~ល្បុក្កតោ នៅតែត្រូវបានសម្ដែងក្នុងពិធីបុណ្យ|និងជាការថ្វាយដល់អ្នកតាក្នុងស្រុក។
+acc_short	ACC	ត្រឹមត្រូវ
+kb_to_km	Switch your keyboard to Khmer (Shift + Alt)	សូមប្ដូរក្ដារចុចទៅជាខ្មែរ (Shift + Alt)
+kb_to_en	Switch your keyboard to English (Shift + Alt)	សូមប្ដូរក្ដារចុចទៅជាអង់គ្លេស (Shift + Alt)
+next_key	NEXT	បន្ទាប់
+how_title	HOW TO PLAY	របៀបលេង
+dont_show	Don't show again	កុំបង្ហាញម្ដងទៀត
+ready	I'M READY	ខ្ញុំរួចរាល់ហើយ
+how1_title	Type to strike	វាយពាក្យ ដើម្បីវាយប្រហារ
+how1_body	Type the word above an enemy to hit it.	វាយពាក្យនៅលើសត្រូវ|ដើម្បីវាយវា។
+how2_title	Keep your combo	រក្សាខូមបូ
+how2_body	No mistakes = up to x4 points. Don't let enemies reach Kun.	វាយមិនខុស ពិន្ទុកើនដល់ x4។|កុំឲ្យសត្រូវមកដល់គុន។
+how3_title	Unleash Krama Fury	បញ្ចេញកំហឹងក្រមា
+how3_body	Bar full? Press ENTER to clear the screen.	របារពេញ? ចុច ENTER|ដើម្បីកម្ទេចសត្រូវទាំងអស់។
+how_tips	ESC = Pause Game	ESC = ផ្អាកហ្គេម

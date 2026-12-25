@@ -1,0 +1,14 @@
+Where the sounds come from (all free to use, also in a school project)
+
+strike.ogg, enemy_hit.ogg
+  Mixed from real recordings, all CC0 1.0 (public domain, no credit needed):
+  - "Impact Sounds" by Kenney, kenney.nl
+  - slap and ground slam clips from OpenGameArt.org, via the npm package game-sound-effects 0.2.5
+  - "SFX Kit" by Wyzowl, github.com/wyzowl/sfx-kit, via the npm package @fastmotion/sfx 0.7.0
+
+music_fight.ogg
+  Original tune, played with recorded instruments from the FluidR3 GM sound font
+  by Frank Wen (MIT licence).
+
+music_menu.ogg, music_game_over.ogg, lose.ogg
+  Original, made with code. No recordings used.

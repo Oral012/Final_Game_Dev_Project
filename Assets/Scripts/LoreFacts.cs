@@ -15,7 +15,11 @@ public static class LoreFacts
         "Angkor Wat was built in the 12th century under King Suryavarman II. It is the largest religious monument in the world.",
         "The Bayon temple is famous for its many giant smiling stone faces.",
         "Angkor Wat is shown on the national flag of Cambodia.",
-        "The naga, a many-headed serpent, guards the bridges and causeways of Angkor's temples."
+        "The naga, a many-headed serpent, guards the bridges and causeways of Angkor's temples.",
+        // Added (2026-12-25): more Lbokator facts (sources: UNESCO Intangible Heritage listing, 2023 SEA Games)
+        "Kun Bokator was a sport at the 2023 SEA Games, which Cambodia hosted.",
+        "Lbokator is not only about fighting: it also teaches non-violence and respect for nature.",
+        "Lbokator is still performed at festivals and as an offering to local spirits."
     };
 
     public static int RandomIndex()

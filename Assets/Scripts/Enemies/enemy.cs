@@ -316,7 +316,17 @@ public class enemy : MonoBehaviour
         // Changed: was !char.IsLetter(character). IsTypingKey also lets Khmer keys through in Khmer practice.
         if (!StartMenu.GameStarted || GameUI.IsPaused || GameUI.IsGameOver || !IsTypingKey(character))
         {
+            // Added (UI, 2026-12-25): a key from the other language (e.g. Latin letters while the words are Khmer)
+            // shows "Switch your keyboard to ..." so the player knows why nothing happens. Typing logic unchanged.
+            if (StartMenu.GameStarted && !GameUI.IsPaused && !GameUI.IsGameOver && GameUI.Instance != null)
+            {
+                GameUI.Instance.KeyboardHint(character);
+            }
             return;
+        }
+        if (StartMenu.Typing != TypingMode.Khmer && KhmerWords.IsKhmer(character) && GameUI.Instance != null)
+        {
+            GameUI.Instance.KeyboardHint(character); // Added (UI, 2026-12-25): Khmer consonants count as letters, so hint here too
         }
 
         char typedCharacter = char.ToUpperInvariant(character);

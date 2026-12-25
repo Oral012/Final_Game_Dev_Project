@@ -34,8 +34,9 @@ public class GameUI : MonoBehaviour
     public static bool IsPaused { get; private set; }
     public static bool IsGameOver { get; private set; }
 
-    public static readonly Color Gold = Hex("#F4B942"), Cream = Hex("#F3E6C8"), Lilac = Hex("#B9AED6"),
-        Border = Hex("#5A4C8C"), PanelFill = Hex("#0C0920", 0.95f);
+    // Changed (redesign): Angkor sandstone, gold and jungle green.
+    public static readonly Color Gold = Hex("#E8B95A"), Cream = Hex("#F5E9CF"), Lilac = Hex("#B9C4A0"),
+        Border = Hex("#C9A46A"), PanelFill = Hex("#121A13"), Danger = Hex("#D9583B");   // Changed: added Danger. PanelFill is opaque (2026-12-25): at 0.9 the sand frame behind it showed through as brown in Unity
 
     // Filled in by UIBuilder.
     [HideInInspector] public TMP_FontAsset font;
@@ -44,19 +45,29 @@ public class GameUI : MonoBehaviour
     [HideInInspector] public Image hpFill, furyFill, furyFrame;
     [HideInInspector]
     public TMP_Text hpText, scoreText, multiplierText, waveText, enemiesLeftText, comboText,
-    typingText, furyText, furyPrompt, statsText, pauseInfoText, playerNameText;
+    typingText, furyText, furyPrompt, wpmText, accText, pauseWaveText, pauseScoreText, pauseComboText, playerNameText;   // Changed: stats and pause info are separate texts
     [HideInInspector] public RectTransform typingBox, plateLayer, popupLayer;
-    [HideInInspector] public TMP_Text goReason, goScore, goBest, goPlayer;
-    [HideInInspector] public GameObject goNewBest;
+    [HideInInspector] public RectTransform nameTag;   // Added (clean layout): small tag with the player name over Kun
+    [HideInInspector] public GameObject comboChip;    // Added (clean layout): combo chip under the score
+    [HideInInspector] public TMP_Text comboLabel, waveLabel, enemiesLeftLabel, furyLabel;   // Added (2026-12-25): placed next to their numbers
+    [HideInInspector] public TMP_Text goScore, goBest, goPlayer, goDifficulty;   // Changed: goReason is fixed text now, goDifficulty added
+    [HideInInspector] public GameObject goNewBest, goBestRow;
     [HideInInspector] public TMP_Text[] goStats;   // WPM, ACCURACY, MAX COMBO, WAVES CLEARED, ENEMIES DEFEATED, TVEAR 12 USED
     [HideInInspector] public Button pauseButton, resumeButton, restartButton, pauseMenuButton, fightAgainButton, gameOverMenuButton;
 
-    class Plate { public RectTransform rt; public Image frame; public TMP_Text text; public Renderer target; public KhmerWord khmer; }   // Changed: added khmer
+    // Changed: added khmer. Added (clean layout): fill, tip and glow, and boss for the Yaksha's red plate.
+    class Plate { public RectTransform rt; public Image frame, fill, tip; public Outline glow; public TMP_Text text; public Renderer target; public KhmerWord khmer; public bool boss; }
 
     // Added: a Khmer word shown as a picture (TextMeshPro draws Khmer wrong), with a gold progress bar under it
     // that fills as the player types, because a picture can't colour the typed letters one by one.
-    class KhmerWord { public RectTransform root; public RawImage picture; public Image progress; }
+    // Changed (2026-12-25): typed syllables also turn gold (picture `typed`, cut to the typed width).
+    class KhmerWord { public RectTransform root; public RawImage picture, typed; public Image progress; }
     KhmerWord typingKhmer;   // Added: the Khmer word in the typing box at Kun's feet
+    // Added (2026-12-25): the wrong-keyboard hint. (The "NEXT" key chip was removed 2026-12-25.)
+    RectTransform keyboardHint;
+    TMP_Text keyboardHintText;
+    float keyboardHintUntil;
+    Vector2 typingBoxCanvasSize = new Vector2(-1, -1);   // Added: the typing box is placed once per canvas size
     readonly Dictionary<Transform, Plate> plates = new Dictionary<Transform, Plate>();
     readonly Stack<Plate> freePlates = new Stack<Plate>();
     RectTransform canvasRect;
@@ -89,6 +100,8 @@ public class GameUI : MonoBehaviour
 
     void Update()
     {
+        if (keyboardHint && keyboardHint.gameObject.activeSelf && Time.unscaledTime > keyboardHintUntil)
+            keyboardHint.gameObject.SetActive(false);   // Added (2026-12-25)
         var kb = Keyboard.current;
         if (kb == null || !StartMenu.GameStarted) return;
         if (IsGameOver)
@@ -117,20 +130,23 @@ public class GameUI : MonoBehaviour
             var feet = ToCanvas(cam, new Vector3(b.center.x, b.min.y, b.center.z));
             var head = ToCanvas(cam, new Vector3(b.center.x, b.max.y, b.center.z));
 
-            float minY = -canvasRect.rect.height / 2 + typingBox.rect.height + 10;
-
-            typingBox.anchoredPosition =
-                new Vector2(feet.x, Mathf.Max(feet.y - 10, minY));
-
-            comboText.rectTransform.anchoredPosition =
-                head + new Vector2(0, 8);
-
-            // Player name above the head
-            if (playerNameText != null)
+            // Changed (2026-12-25): the typing box stays in one place under Kun's starting spot, instead of
+            // following him while he strikes. It is placed again only when the screen size changes.
+            if (canvasRect.rect.size != typingBoxCanvasSize)
             {
-                playerNameText.text = StartMenu.PlayerName;
-                playerNameText.rectTransform.anchoredPosition =
-                    head + new Vector2(0, 55);   // Changed: was 38, which touched the combo text
+                typingBoxCanvasSize = canvasRect.rect.size;
+                float minY = -canvasRect.rect.height / 2 + typingBox.rect.height + 10;
+                float halfW = canvasRect.rect.width / 2 - typingBox.rect.width / 2 - 12;
+                typingBox.anchoredPosition =
+                    new Vector2(Mathf.Clamp(feet.x, -halfW, halfW), Mathf.Max(feet.y - 10, minY));
+            }
+
+            // Changed (clean layout): the combo moved under the score, so the name tag sits just above the head.
+            if (playerNameText != null && nameTag != null)
+            {
+                if (playerNameText.text != StartMenu.PlayerName) playerNameText.text = StartMenu.PlayerName;
+                nameTag.sizeDelta = new Vector2(playerNameText.preferredWidth + 34, nameTag.sizeDelta.y);
+                nameTag.anchoredPosition = head + new Vector2(0, 12);
             }
         }
 
@@ -141,7 +157,7 @@ public class GameUI : MonoBehaviour
             var p = kv.Value;
             if (!kv.Key || !kv.Key.gameObject.activeInHierarchy) { (gone ??= new List<Transform>()).Add(kv.Key); continue; }
             var top = p.target ? new Vector3(p.target.bounds.center.x, p.target.bounds.max.y, 0) : kv.Key.position;
-            p.rt.anchoredPosition = FreeSpot(ToCanvas(cam, top) + new Vector2(0, 10), p.rt.sizeDelta);   // Changed
+            p.rt.anchoredPosition = FreeSpot(ToCanvas(cam, top) + new Vector2(0, 16), p.rt.sizeDelta);   // Changed: 16 leaves room for the plate's arrow
             placedPlates.Add(p.rt);   // Added
         }
         if (gone != null) foreach (var t in gone) HideWord(t);
@@ -186,14 +202,38 @@ public class GameUI : MonoBehaviour
     public void SetCombo(int value)
     {
         combo = value;
-        comboText.text = value + " <size=60%>COMBO</size>";
+        comboText.text = value.ToString();   // Changed: the word COMBO is its own text beside the number
+        comboChip.SetActive(value > 0);       // Changed (clean layout): the whole chip hides at 0
+        CenterPair(comboText, comboLabel, "combo");
     }
 
     public void SetWave(int value, int enemiesLeft)
     {
         wave = value;
-        waveText.text = "WAVE " + value;
-        enemiesLeftText.text = enemiesLeft + " ENEMIES LEFT · " + StartMenu.SelectedDifficulty.ToString().ToUpperInvariant();
+        waveText.text = value.ToString();   // Changed: the labels WAVE and ENEMIES LEFT are their own texts
+        enemiesLeftText.text = enemiesLeft.ToString();
+        CenterPair(enemiesLeftText, enemiesLeftLabel, "enemies_left");
+        // the label ends just left of the (right-aligned) wave number
+        var lp = waveLabel.rectTransform.anchoredPosition;
+        waveLabel.rectTransform.anchoredPosition = new Vector2(waveText.rectTransform.anchoredPosition.x - TextWidth(waveText) - 8f, lp.y);
+    }
+
+    // Added (2026-12-25): width the text really takes on screen, Khmer picture or English letters.
+    static float TextWidth(TMP_Text t, string key = null)
+    {
+        float w = t.GetPreferredValues(t.text).x;
+        var tex = key != null && Lang.Current == Language.Khmer ? Lang.Picture(key) : null;
+        if (tex) w = tex.width * t.fontSize * KhmerWords.Scale / Lang.RenderSize;
+        return Mathf.Min(w, t.rectTransform.sizeDelta.x);
+    }
+
+    // Added (2026-12-25): centres "number label" (e.g. "12 COMBO") as one group inside its chip.
+    static void CenterPair(TMP_Text number, TMP_Text label, string key)
+    {
+        float numW = TextWidth(number), labW = TextWidth(label, key), gap = 8f;
+        float x = (((RectTransform)number.transform.parent).sizeDelta.x - numW - gap - labW) / 2f;
+        number.rectTransform.anchoredPosition = new Vector2(x, number.rectTransform.anchoredPosition.y);
+        label.rectTransform.anchoredPosition = new Vector2(x + numW + gap, label.rectTransform.anchoredPosition.y);
     }
 
     public void SetFury(float amount)
@@ -202,7 +242,9 @@ public class GameUI : MonoBehaviour
         bool ready = amount >= 1f;
         furyFill.fillAmount = amount;
         furyText.text = Mathf.RoundToInt(amount * 100) + "%";
-        furyPrompt.text = ready ? "ENTER · TVEAR 12 READY!" : "ENTER · TVEAR 12";
+        var fp = furyText.rectTransform.anchoredPosition;   // Added (2026-12-25): no wide gap after the label
+        furyText.rectTransform.anchoredPosition = new Vector2(TextWidth(furyLabel, "krama_fury") + 8f, fp.y);
+        furyPrompt.text = ready ? "READY! Press ENTER" : "Press ENTER at 100%";   // Changed: these match ui_text.txt so they show in Khmer too
         furyPrompt.color = ready ? Gold : Lilac;
         furyFrame.color = ready ? Gold : Border;
     }
@@ -215,20 +257,26 @@ public class GameUI : MonoBehaviour
         if (khmer)
         {
             if (typingKhmer == null) typingKhmer = NewKhmerWord(typingBox);
-            ShowKhmerWord(typingKhmer, word, typed, 26, typingBox.rect.width - 16);
+            // Changed (2026-12-25): fits inside the box; letters still to type are faded, like the English word
+            ShowKhmerWord(typingKhmer, word, typed, 22, typingBox.rect.width - 20, typingBox.rect.height - 16, UIKit.WithAlpha(Cream, 0.5f));
             return;
         }
         if (typingKhmer != null) typingKhmer.root.gameObject.SetActive(false);
 
-        typingText.text = string.IsNullOrEmpty(word) ? "" : Split(word, typed, "|");
+        typingText.text = string.IsNullOrEmpty(word) ? "" : Split(word, typed, "|", "<alpha=#80>");   // Changed: letters still to type are faded
     }
 
-    public void SetStats(int wpm, int accuracy) => statsText.text = $"WPM <color=#F4B942>{wpm}</color>   ACC <color=#F4B942>{accuracy}%</color>";
+    public void SetStats(int wpm, int accuracy)   // Changed: labels are their own texts
+    {
+        wpmText.text = wpm.ToString();
+        accText.text = accuracy + "%";
+    }
 
-    static string Split(string word, int typed, string caret)
+    // Changed (clean layout): typed letters gold (no underline), then the caret, then the rest after restStyle.
+    static string Split(string word, int typed, string caret, string restStyle = "")
     {
         typed = Mathf.Clamp(typed, 0, word.Length);
-        return "<color=#F4B942><u>" + word.Substring(0, typed) + "</u></color>" + caret + word.Substring(typed);
+        return "<color=#E8B95A>" + word.Substring(0, typed) + "</color>" + caret + restStyle + word.Substring(typed);
     }
 
     // ---------------- word plates ----------------
@@ -239,10 +287,17 @@ public class GameUI : MonoBehaviour
         {
             p = freePlates.Count > 0 ? freePlates.Pop() : NewPlate();
             p.target = enemy.GetComponentInChildren<Renderer>();
+            var foe = enemy.GetComponent<enemy>();   // Added: the Yaksha boss gets a red plate
+            p.boss = foe != null && foe.IsBoss;
             p.rt.gameObject.SetActive(true);
             plates[enemy] = p;
         }
-        p.frame.color = isTarget ? Gold : Border;
+        // Changed (clean layout): the word being typed gets a thicker gold edge and a soft glow.
+        p.frame.color = isTarget ? Gold : p.boss ? Danger : Border;
+        p.tip.color = p.frame.color;
+        p.fill.color = p.boss ? Hex("#2A0E0A", 0.95f) : Hex("#121A13", 0.95f);
+        UIKit.Inset(p.fill.rectTransform, isTarget ? 3 : 2);
+        p.glow.enabled = isTarget;
         if (isTarget) p.rt.SetAsLastSibling();
 
         // Added: Khmer words are shown as a picture + progress bar.
@@ -251,16 +306,16 @@ public class GameUI : MonoBehaviour
         if (khmer)
         {
             if (p.khmer == null) p.khmer = NewKhmerWord(p.rt);
-            Vector2 khmerSize = ShowKhmerWord(p.khmer, word, typed, isTarget ? 26 : 20, 400);
-            p.rt.sizeDelta = khmerSize + new Vector2(28, 14);
+            Vector2 khmerSize = ShowKhmerWord(p.khmer, word, typed, 26, 400, 60, Color.white);   // Changed: same size for every plate, white like the English words
+            p.rt.sizeDelta = khmerSize + new Vector2(32, 16);
             return;
         }
         if (p.khmer != null) p.khmer.root.gameObject.SetActive(false);
 
         p.text.text = Split(word, typed, "");
-        p.text.fontSize = isTarget ? 26 : 20;
+        p.text.fontSize = 26;   // Changed (clean layout): every plate big and bold, so words are easy to see
         var size = p.text.GetPreferredValues(p.text.text);
-        p.rt.sizeDelta = new Vector2(size.x + 28, size.y + 14);
+        p.rt.sizeDelta = new Vector2(size.x + 32, size.y + 16);
     }
 
     public void HideWord(Transform enemy)
@@ -291,54 +346,97 @@ public class GameUI : MonoBehaviour
         p.rt.pivot = new Vector2(0.5f, 0f);
         p.frame = p.rt.gameObject.AddComponent<Image>();
         p.frame.raycastTarget = false;
-        UIKit.Inset(UIKit.Img("Fill", p.rt, UIKit.Center, Vector2.zero, Vector2.zero, Hex("#0C0920")).rectTransform, 2);
-        p.text = UIKit.Txt(font, "Word", p.rt, UIKit.Center, Vector2.zero, Vector2.zero, "", 20, Cream, TextAlignmentOptions.Center, true);
+        UIKit.Round(p.frame, 10);   // Changed (redesign): rounded plate
+        p.glow = p.rt.gameObject.AddComponent<Outline>();   // Added (clean layout): glow around the word being typed
+        p.glow.effectColor = UIKit.WithAlpha(Gold, 0.35f);
+        p.glow.effectDistance = new Vector2(3, 3);
+        p.glow.enabled = false;
+        p.fill = UIKit.Round(UIKit.Img("Fill", p.rt, UIKit.Center, Vector2.zero, Vector2.zero, Hex("#121A13")), 8);
+        UIKit.Inset(p.fill.rectTransform, 2);
+        p.tip = UIKit.Img("Tip", p.rt, UIKit.BC, new Vector2(0, -8), new Vector2(14, 8), Border);   // Added: small arrow down to the enemy
+        p.tip.sprite = UIKit.Icon("tip");
+        p.text = UIKit.Txt(font, "Word", p.rt, UIKit.Center, Vector2.zero, Vector2.zero, "", 26, Color.white, TextAlignmentOptions.Center, true);
         UIKit.Stretch(p.text.rectTransform);
         p.text.characterSpacing = 4;
         return p;
     }
 
     // Added: builds an empty Khmer word view (picture + progress bar) inside a plate or the typing box.
+    // Changed (2026-12-25): a gold copy of the picture on top shows the typed syllables, and the bar is thicker.
     KhmerWord NewKhmerWord(RectTransform parent)
     {
         var k = new KhmerWord();
         k.root = UIKit.Node("KhmerWord", parent, UIKit.Center, Vector2.zero, Vector2.zero);
-        k.picture = new GameObject("Picture", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
-        k.picture.rectTransform.SetParent(k.root, false);
-        k.picture.rectTransform.anchorMin = k.picture.rectTransform.anchorMax = k.picture.rectTransform.pivot = new Vector2(0.5f, 1f);
-        k.picture.raycastTarget = false;
-        k.picture.color = Cream;
+        k.picture = NewPicture("Picture", k.root, new Vector2(0.5f, 1f));
+        k.typed = NewPicture("Typed", k.picture.rectTransform, new Vector2(0f, 0.5f));
+        k.typed.color = Gold;
+        var t = k.typed.rectTransform;
+        t.anchorMin = Vector2.zero; t.anchorMax = new Vector2(0f, 1f);   // full height, width set per letter
 
-        var bar = UIKit.Img("ProgressBack", k.root, new Vector2(0.5f, 0f), Vector2.zero, Vector2.zero, Hex("#3A2F5C"));
+        var bar = UIKit.Img("ProgressBack", k.root, new Vector2(0.5f, 0f), Vector2.zero, Vector2.zero, Hex("#2C3A2A"));
         bar.rectTransform.anchorMin = new Vector2(0f, 0f);
         bar.rectTransform.anchorMax = new Vector2(1f, 0f);
-        bar.rectTransform.sizeDelta = new Vector2(0f, 4f);
+        bar.rectTransform.sizeDelta = new Vector2(0f, 3f);
         k.progress = UIKit.Fill("ProgressFill", bar.transform, Gold);
         return k;
     }
 
-    // Added: shows a Khmer word picture at the given font size (shrunk to maxWidth) and fills the bar by typed / length.
+    static RawImage NewPicture(string name, Transform parent, Vector2 pivot)
+    {
+        var img = new GameObject(name, typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+        img.rectTransform.SetParent(parent, false);
+        img.rectTransform.anchorMin = img.rectTransform.anchorMax = img.rectTransform.pivot = pivot;
+        img.raycastTarget = false;
+        return img;
+    }
+
+    // Added: shows a Khmer word picture, KhmerWords.Scale bigger than Latin text of fontSize, shrunk to fit
+    // maxWidth x maxHeight. Typed syllables are gold, the rest restColor; the bar fills by typed / length.
     // Returns the size it takes up.
-    Vector2 ShowKhmerWord(KhmerWord k, string word, int typed, float fontSize, float maxWidth)
+    Vector2 ShowKhmerWord(KhmerWord k, string word, int typed, float fontSize, float maxWidth, float maxHeight, Color restColor)
     {
         Texture2D picture = KhmerWords.WordPicture(word);
-        float height = picture.height * fontSize / KhmerWords.RenderSize;
+        float height = picture.height * fontSize * KhmerWords.Scale / KhmerWords.RenderSize;
         float width = picture.width * height / picture.height;
-        if (maxWidth > 0f && width > maxWidth)
-        {
-            height *= maxWidth / width;
-            width = maxWidth;
-        }
+        if (maxWidth > 0f && width > maxWidth) { height *= maxWidth / width; width = maxWidth; }
+        if (maxHeight > 0f && height > maxHeight) { width *= maxHeight / height; height = maxHeight; }
 
         k.root.gameObject.SetActive(true);
-        k.picture.texture = picture;
+        k.picture.texture = k.typed.texture = picture;
+        k.picture.color = restColor;
         k.picture.rectTransform.anchoredPosition = Vector2.zero;
         k.picture.rectTransform.sizeDelta = new Vector2(width, height);
-        k.progress.fillAmount = word.Length > 0 ? Mathf.Clamp01((float)typed / word.Length) : 0f;
 
-        Vector2 size = new Vector2(width, height + 8f);   // picture + gap + 4 px bar
+        float done = KhmerWords.TypedFraction(word, typed);
+        k.typed.enabled = done > 0f;
+        k.typed.uvRect = new Rect(0f, 0f, done, 1f);
+        k.typed.rectTransform.anchoredPosition = Vector2.zero;
+        k.typed.rectTransform.sizeDelta = new Vector2(width * done, 0f);
+        k.progress.fillAmount = word.Length > 0 ? Mathf.Clamp01((float)typed / word.Length) : 0f;
+        k.progress.transform.parent.gameObject.SetActive(typed > 0);   // the bar shows only once typing starts
+
+        Vector2 size = new Vector2(width, height + 7f);   // picture + gap + 3 px bar
         k.root.sizeDelta = size;
         return size;
+    }
+
+    // Added (2026-12-25): called by enemy.cs when a key is ignored because it is in the other script,
+    // e.g. Latin letters while the typing words are Khmer. Tells the player to switch the keyboard.
+    public void KeyboardHint(char typed)
+    {
+        bool wantKhmer = StartMenu.Typing == TypingMode.Khmer;
+        if (wantKhmer ? KhmerWords.IsKhmer(typed) || !char.IsLetter(typed) : !KhmerWords.IsKhmer(typed)) return;
+        if (!keyboardHint)
+        {
+            keyboardHint = UIKit.Round(UIKit.Img("KeyboardHint", typingBox, UIKit.TL, new Vector2(0, 100), new Vector2(440, 40), Hex("#2A0E0A", 0.95f)), 8).rectTransform;
+            UIKit.Border(keyboardHint, Danger, 1.5f);
+            keyboardHintText = UIKit.Txt(font, "Text", keyboardHint, UIKit.Center, Vector2.zero, Vector2.zero, "", 15, Cream, TextAlignmentOptions.Center, true);
+            UIKit.Stretch(keyboardHintText.rectTransform);
+            keyboardHintText.margin = new Vector4(12, 0, 12, 0);
+        }
+        keyboardHintText.text = wantKhmer ? "Switch your keyboard to Khmer (Shift + Alt)" : "Switch your keyboard to English (Shift + Alt)";
+        keyboardHint.gameObject.SetActive(true);
+        keyboardHintUntil = Time.unscaledTime + 3f;
     }
 
     // ---------------- pop-ups ----------------
@@ -368,7 +466,9 @@ public class GameUI : MonoBehaviour
         if (IsPaused || IsGameOver || !StartMenu.GameStarted) return;
         IsPaused = true;
         Time.timeScale = 0f;
-        pauseInfoText.text = $"WAVE {wave}   SCORE {score:000000}   COMBO {combo}";
+        pauseWaveText.text = wave.ToString();   // Changed: three label + value pairs
+        pauseScoreText.text = score.ToString("000000");
+        pauseComboText.text = combo.ToString();
         pausePanel.SetActive(true);
     }
 
@@ -389,12 +489,12 @@ public class GameUI : MonoBehaviour
         Time.timeScale = 0f;
 
         bool newBest = StartMenu.SubmitScore(r.score);
-        goReason.text = "The Yaksha horde broke through the gate on Wave " + Mathf.Max(r.waveReached, wave) + ".";
         goScore.text = r.score.ToString("000000");
         goNewBest.SetActive(newBest);
-        goBest.gameObject.SetActive(!newBest);
-        goBest.text = "BEST <color=#F3E6C8>" + StartMenu.GetBest(StartMenu.SelectedDifficulty).ToString("000000") + "</color>";
-        goPlayer.text = StartMenu.PlayerName + " · " + StartMenu.SelectedDifficulty.ToString().ToUpperInvariant();
+        goBestRow.SetActive(!newBest);
+        goBest.text = StartMenu.GetBest(StartMenu.SelectedDifficulty).ToString("000000");
+        goPlayer.text = StartMenu.PlayerName;
+        goDifficulty.text = StartMenu.SelectedDifficulty.ToString().ToUpperInvariant();   // e.g. WARRIOR, shown in Khmer too
         int[] v = { r.wpm, r.accuracy, r.maxCombo, r.wavesCleared, r.enemiesDefeated, r.tvearUsed };
         for (int i = 0; i < goStats.Length && i < v.Length; i++) goStats[i].text = i == 1 ? v[i] + "%" : v[i].ToString();
         gameOverPanel.SetActive(true);
@@ -427,7 +527,7 @@ public static class UIKit
 {
     public static readonly Vector2 TL = new Vector2(0, 1), TC = new Vector2(0.5f, 1), TR = new Vector2(1, 1),
         BL = new Vector2(0, 0), BC = new Vector2(0.5f, 0), BR = new Vector2(1, 0), Center = new Vector2(0.5f, 0.5f),
-        ML = new Vector2(0, 0.5f);
+        ML = new Vector2(0, 0.5f), MR = new Vector2(1, 0.5f);
 
     static Sprite white;
     /// Plain white sprite so Image.Type.Filled bars can fill.
@@ -450,15 +550,31 @@ public static class UIKit
     }
 
     static Texture2D stripTex;
-    /// Red and cream krama checks, 8 px squares. A size.x of 0 means full width.
+    /// Changed (2026-12-25): looks like real krama cloth: red and cream bands crossing each other, so the
+    /// checks come in three tones (deep red, light red, cream) instead of flat red / cream blocks.
+    static Texture2D KramaCloth()
+    {
+        Color deep = GameUI.Hex("#B3261E"), mid = GameUI.Hex("#D9786A"), cream = GameUI.Hex("#F3E6D3");
+        var tex = new Texture2D(8, 8) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Repeat };
+        for (int x = 0; x < 8; x++)
+            for (int y = 0; y < 8; y++)
+            {
+                bool rx = x < 4, ry = y < 4;
+                tex.SetPixel(x, y, rx && ry ? deep : rx || ry ? mid : cream);
+            }
+        tex.Apply();
+        return tex;
+    }
+
+    /// Krama checks, 4 px bands. A size.x of 0 means full width.
     public static RawImage KramaStrip(string name, Transform parent, Vector2 anchor, Vector2 pos, Vector2 size)
     {
-        if (!stripTex) stripTex = Checker(2, 2);
+        if (!stripTex) stripTex = KramaCloth();
         var raw = Node(name, parent, anchor, pos, size).gameObject.AddComponent<RawImage>();
         raw.texture = stripTex;
         raw.raycastTarget = false;
         float w = size.x > 0 ? size.x : 1280;
-        raw.uvRect = new Rect(0, 0, w / 16f, size.y / 16f);
+        raw.uvRect = new Rect(0, 0, w / 8f, size.y / 8f);
         if (size.x <= 0) { var rt = raw.rectTransform; rt.anchorMin = new Vector2(0, rt.anchorMin.y); rt.anchorMax = new Vector2(1, rt.anchorMax.y); }
         return raw;
     }
@@ -472,6 +588,100 @@ public static class UIKit
             if (!kramaBar) { var t = Checker(36, 3); kramaBar = Sprite.Create(t, new Rect(0, 0, 36, 3), new Vector2(0.5f, 0.5f)); }
             return kramaBar;
         }
+    }
+
+    /// Added (clean layout): a soft fade from color a to color b, left to right (horizontal) or bottom to top.
+    /// Anchored at the bottom left; callers usually stretch it to a screen edge.
+    public static RectTransform Gradient(string name, Transform parent, Vector2 pos, Vector2 size, Color a, Color b, bool horizontal)
+    {
+        const int n = 32;
+        var tex = new Texture2D(horizontal ? n : 1, horizontal ? 1 : n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+        for (int i = 0; i < n; i++)
+        {
+            var c = Color.Lerp(a, b, i / (n - 1f));
+            if (horizontal) tex.SetPixel(i, 0, c); else tex.SetPixel(0, i, c);
+        }
+        tex.Apply();
+        var raw = Node(name, parent, BL, pos, size).gameObject.AddComponent<RawImage>();
+        raw.texture = tex;
+        raw.raycastTarget = false;
+        return raw.rectTransform;
+    }
+
+    static readonly Dictionary<string, Sprite> icons = new Dictionary<string, Sprite>();
+    /// Added (clean layout): small white icons drawn in code, tinted by the Image colour:
+    /// "dot", "heart", "check", "tip" (arrow pointing down), "speaker" and "mute".
+    public static Sprite Icon(string kind)
+    {
+        if (icons.TryGetValue(kind, out var sprite) && sprite) return sprite;
+        const int n = 64, ss = 4;   // 64 px, 4 x 4 samples per pixel for smooth edges
+        var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+        for (int px = 0; px < n; px++)
+            for (int py = 0; py < n; py++)
+            {
+                int hits = 0;
+                for (int sx = 0; sx < ss; sx++)
+                    for (int sy = 0; sy < ss; sy++)
+                    {
+                        float x = (px + (sx + 0.5f) / ss) / n * 2f - 1f, y = (py + (sy + 0.5f) / ss) / n * 2f - 1f;
+                        if (IconInside(kind, x, y)) hits++;
+                    }
+                tex.SetPixel(px, py, new Color(1, 1, 1, hits / (float)(ss * ss)));
+            }
+        tex.Apply();
+        sprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f));
+        icons[kind] = sprite;
+        return sprite;
+    }
+
+    // x and y go from -1 (left / bottom) to 1 (right / top).
+    static bool IconInside(string kind, float x, float y)
+    {
+        switch (kind)
+        {
+            case "dot": return x * x + y * y <= 0.96f;
+            case "heart":
+            {
+                float hx = x * 1.2f, hy = y * 1.3f + 0.2f, q = hx * hx + hy * hy - 1f;
+                return q * q * q - hx * hx * hy * hy * hy <= 0f;
+            }
+            case "check": return Mathf.Min(Segment(x, y, -0.6f, 0.05f, -0.15f, -0.45f), Segment(x, y, -0.15f, -0.45f, 0.65f, 0.5f)) < 0.17f;
+            case "tip": return y <= 1f && Mathf.Abs(x) <= (y + 1f) / 2f;
+            case "lotus":   // Added (2026-12-25): a Khmer lotus bud (kbach), pointing up, with two side petals and a base
+                return Lens(x, y, 0f, 0.12f, 0f, 0.8f, 0.36f)
+                    || Lens(x, y, -0.42f, -0.18f, -0.75f, 0.52f, 0.2f) || Lens(x, y, 0.42f, -0.18f, 0.75f, 0.52f, 0.2f)
+                    || (y >= -0.88f && y <= -0.7f && Mathf.Abs(x) <= 0.5f);
+            case "speaker":
+            case "mute":
+            {
+                bool body = x >= -0.8f && x <= -0.35f && Mathf.Abs(y) <= 0.28f;
+                bool cone = x >= -0.36f && x <= 0.1f && Mathf.Abs(y) <= 0.28f + (x + 0.36f) * 1.25f;
+                if (body || cone) return true;
+                if (kind == "mute") return Mathf.Min(Segment(x, y, 0.35f, -0.3f, 0.85f, 0.3f), Segment(x, y, 0.35f, 0.3f, 0.85f, -0.3f)) < 0.09f;
+                float r = Mathf.Sqrt((x - 0.05f) * (x - 0.05f) + y * y);
+                bool front = x > 0.2f && Mathf.Abs(y) < (x - 0.05f) * 1.2f;
+                return front && (Mathf.Abs(r - 0.45f) < 0.08f || Mathf.Abs(r - 0.78f) < 0.08f);
+            }
+        }
+        return false;
+    }
+
+    // Added (2026-12-25): a pointed petal (two circles overlapping) centred at (cx, cy), turned by angle
+    // radians from pointing up, with half length l and half width w.
+    static bool Lens(float x, float y, float cx, float cy, float angle, float l, float w)
+    {
+        float dx = x - cx, dy = y - cy, c = Mathf.Cos(angle), s = Mathf.Sin(angle);
+        float u = dx * c - dy * s, v = dx * s + dy * c;   // v runs along the petal
+        float r = (l * l + w * w) / (2f * w), off = r - w;
+        return (u - off) * (u - off) + v * v <= r * r && (u + off) * (u + off) + v * v <= r * r;
+    }
+
+    static float Segment(float x, float y, float ax, float ay, float bx, float by)
+    {
+        float dx = bx - ax, dy = by - ay;
+        float t = Mathf.Clamp01(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy));
+        float ex = x - (ax + t * dx), ey = y - (ay + t * dy);
+        return Mathf.Sqrt(ex * ex + ey * ey);
     }
 
     /// anchor = pivot = the given point; pos and size in reference pixels (1280 x 720).
@@ -511,14 +721,72 @@ public static class UIKit
         return img;
     }
 
-    /// Coloured frame + dark fill + hard drop shadow. Children go on the returned transform.
+    /// Changed (redesign): a carved frame like temple stone. Rounded sandstone edge, jungle-green fill,
+    /// a thin inner line, and small stone gems on the corners of big panels. Children go on the returned transform.
     public static RectTransform Framed(string name, Transform parent, Vector2 anchor, Vector2 pos, Vector2 size, Color border, out Image frame)
     {
-        frame = Img(name, parent, anchor, pos, size, border);
+        frame = Round(Img(name, parent, anchor, pos, size, border), 14);
         var sh = frame.gameObject.AddComponent<Shadow>();
-        sh.effectColor = Color.black; sh.effectDistance = new Vector2(6, -6);
-        Inset(Img("Fill", frame.transform, Center, Vector2.zero, Vector2.zero, GameUI.Hex("#0C0920")).rectTransform, 3);
+        sh.effectColor = new Color(0, 0, 0, 0.45f); sh.effectDistance = new Vector2(0, -6);
+        Inset(Round(Img("Fill", frame.transform, Center, Vector2.zero, Vector2.zero, GameUI.PanelFill), 12).rectTransform, 2);
+        if (size.y >= 60) Inset(Ring(Img("Line", frame.transform, Center, Vector2.zero, Vector2.zero, WithAlpha(border, 0.4f)), 9).rectTransform, 5);
+        if (size.y > 100)
+        {
+            // Changed (2026-12-25): lotus buds point out of the corners (was a plain diamond), and a lotus
+            // crest sits in the middle of the top edge, like the carved kbach on temple lintels.
+            var corners = new[] { TL, TR, BL, BR };
+            float[] turn = { 45f, -45f, 135f, -135f };
+            for (int i = 0; i < 4; i++)
+            {
+                var bud = Img("Lotus", frame.transform, corners[i], Vector2.zero, new Vector2(18, 18), border);
+                bud.sprite = Icon("lotus");
+                bud.rectTransform.pivot = Center;
+                bud.rectTransform.localEulerAngles = new Vector3(0, 0, turn[i]);
+            }
+            var gap = Round(Img("CrestGap", frame.transform, TC, Vector2.zero, new Vector2(40, 8), GameUI.PanelFill), 4);
+            gap.rectTransform.pivot = Center;
+            var crest = Img("Crest", frame.transform, TC, new Vector2(0, 4), new Vector2(24, 24), border);
+            crest.sprite = Icon("lotus");
+            crest.rectTransform.pivot = Center;
+        }
         return frame.rectTransform;
+    }
+
+    public static Color WithAlpha(Color c, float a) { c.a = a; return c; }
+
+    static readonly Dictionary<int, Sprite> roundFill = new Dictionary<int, Sprite>(), roundRing = new Dictionary<int, Sprite>();
+    /// Gives an Image rounded corners (a 9-sliced sprite made in code). Returns the same Image.
+    public static Image Round(Image img, int radius) => UseSprite(img, RoundSprite(radius, false, roundFill));
+    /// Like Round, but only a 1 px outline.
+    public static Image Ring(Image img, int radius) => UseSprite(img, RoundSprite(radius, true, roundRing));
+
+    static Image UseSprite(Image img, Sprite sprite)
+    {
+        img.sprite = sprite;
+        img.type = Image.Type.Sliced;
+        return img;
+    }
+
+    static Sprite RoundSprite(int r, bool ring, Dictionary<int, Sprite> cache)
+    {
+        if (cache.TryGetValue(r, out var sprite) && sprite) return sprite;
+        int n = r * 2 + 4;
+        var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+        for (int x = 0; x < n; x++)
+            for (int y = 0; y < n; y++)
+            {
+                // distance outside the rounded rectangle (negative = inside), anti-aliased over 1 px
+                float dx = Mathf.Max(Mathf.Abs(x + 0.5f - n / 2f) - (n / 2f - r), 0f);
+                float dy = Mathf.Max(Mathf.Abs(y + 0.5f - n / 2f) - (n / 2f - r), 0f);
+                float d = Mathf.Sqrt(dx * dx + dy * dy) - r;
+                float a = Mathf.Clamp01(0.5f - d);
+                if (ring) a = Mathf.Min(a, Mathf.Clamp01(d + 1.5f));
+                tex.SetPixel(x, y, new Color(1, 1, 1, a));
+            }
+        tex.Apply();
+        sprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect, new Vector4(r + 1, r + 1, r + 1, r + 1));
+        cache[r] = sprite;
+        return sprite;
     }
 
     public static RectTransform Framed(string name, Transform parent, Vector2 anchor, Vector2 pos, Vector2 size, Color border)
@@ -536,6 +804,7 @@ public static class UIKit
         t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
         t.textWrappingMode = TextWrappingModes.NoWrap;
         t.raycastTarget = false;
+        t.gameObject.AddComponent<LocText>();   // Added: shows the Khmer picture when the interface language is Khmer
         return t;
     }
 
@@ -554,21 +823,33 @@ public static class UIKit
         }
     }
 
+    public static readonly Color ButtonFill = GameUI.Hex("#1F2A1F"), DarkText = GameUI.Hex("#1B140A");
+
+    /// Changed (redesign): rounded button. Primary = gold, other = dark green with a light outline.
+    /// key = a small key hint on the right, like "ENTER" (empty = none).
     public static Button Btn(TMP_FontAsset font, string name, Transform parent, Vector2 anchor, Vector2 pos, Vector2 size,
-        string label, bool primary, float fontSize = 24)
+        string label, bool primary, float fontSize = 24, string key = "")
     {
-        var img = Img(name, parent, anchor, pos, size, primary ? GameUI.Gold : GameUI.Hex("#1E1740"));
+        var img = Round(Img(name, parent, anchor, pos, size, primary ? GameUI.Gold : ButtonFill), 12);
         img.raycastTarget = true;
         var b = img.gameObject.AddComponent<Button>();
         b.targetGraphic = img;
         var sh = img.gameObject.AddComponent<Shadow>();
-        sh.effectColor = primary ? GameUI.Hex("#9A6A12") : Color.black;
-        sh.effectDistance = new Vector2(0, -6);
-        if (!primary) Border(img.transform, GameUI.Cream, 2);
+        sh.effectColor = new Color(0, 0, 0, 0.35f);
+        sh.effectDistance = new Vector2(0, -4);
+        Inset(Ring(Img("Outline", img.transform, Center, Vector2.zero, Vector2.zero, WithAlpha(GameUI.Cream, primary ? 0f : 0.25f)), 12).rectTransform, 0);
         var t = Txt(font, "Text", img.transform, Center, Vector2.zero, Vector2.zero, label, fontSize,
-            primary ? GameUI.Hex("#140F2A") : GameUI.Cream, TextAlignmentOptions.Center, true);
+            primary ? DarkText : GameUI.Cream, TextAlignmentOptions.Center, true);
         Stretch(t.rectTransform);
-        t.characterSpacing = 8;
+        t.characterSpacing = 2;
+        if (!string.IsNullOrEmpty(key))
+        {
+            var chip = Ring(Img("Key", img.transform, new Vector2(1, 0.5f), new Vector2(-12, 0), new Vector2(key.Length * 8 + 14, 20),
+                WithAlpha(primary ? DarkText : GameUI.Cream, 0.6f)), 5);
+            var k = Txt(font, "KeyText", chip.transform, Center, Vector2.zero, Vector2.zero, key, 11,
+                WithAlpha(primary ? DarkText : GameUI.Cream, 0.75f), TextAlignmentOptions.Center, true);
+            Stretch(k.rectTransform);
+        }
         return b;
     }
 }
