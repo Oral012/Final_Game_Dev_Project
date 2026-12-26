@@ -533,7 +533,20 @@ public class GameUI : MonoBehaviour
         goDifficulty.text = StartMenu.SelectedDifficulty.ToString().ToUpperInvariant();   // e.g. WARRIOR, shown in Khmer too
         int[] v = { r.wpm, r.accuracy, r.maxCombo, r.wavesCleared, r.enemiesDefeated, r.tvearUsed };
         for (int i = 0; i < goStats.Length && i < v.Length; i++) goStats[i].text = i == 1 ? v[i] + "%" : v[i].ToString();
+        // Added (2026-12-26): game over is one clean screen (Thida): the HUD, word plates, typing box, Kun and the
+        // enemies are hidden, only the temple background stays. Fight again / Main menu reload the scene, which
+        // brings everything back.
+        hud.SetActive(false);
+        HideFighters();
         gameOverPanel.SetActive(true);
+    }
+
+    // Added (2026-12-26): hides every sprite in the scene except the temple background.
+    static void HideFighters()
+    {
+        var background = GameObject.Find("background");
+        foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            if (!background || !r.transform.IsChildOf(background.transform)) r.enabled = false;
     }
 
     public void Restart()

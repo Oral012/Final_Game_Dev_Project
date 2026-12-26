@@ -300,10 +300,11 @@ public class UIBuilder : MonoBehaviour
         fallen.characterSpacing = 12;
         fallen.wordSpacing = 60;
         Title(p, new Vector2(0, -112), new Vector2(900, 104), "DEFEATED", 84, Danger, GameUI.Hex("#3A0B10"));
-        KbachDivider(p, new Vector2(0, -222), 300);   // Added (2026-12-25)
-        Txt(f, "Reason", p, TC, new Vector2(0, -234), new Vector2(900, 26), "The Yaksha horde broke through the temple gate.", 18, Cream);
+        KbachDivider(p, new Vector2(0, -218), 300);   // Added (2026-12-25). Changed (2026-12-26): 4 px higher
+        Txt(f, "Reason", p, TC, new Vector2(0, -230), new Vector2(900, 26), "The Yaksha horde broke through the temple gate.", 18, Cream);
 
-        var box = Framed("ResultsPanel", p, TC, new Vector2(0, -276), new Vector2(900, 210), Sand);   // Changed (2026-12-25): 10 px lower, room for the lotus crest
+        // Changed (2026-12-26): 14 px lower, so the panel's lotus crest no longer touches the line above it
+        var box = Framed("ResultsPanel", p, TC, new Vector2(0, -290), new Vector2(900, 210), Sand);
         Txt(lf, "FinalScoreLabel", box, TL, new Vector2(30, -26), new Vector2(260, 16), "FINAL SCORE", 13, Muted, TextAlignmentOptions.Left, true);
         ui.goScore = Txt(f, "FinalScore", box, TL, new Vector2(30, -44), new Vector2(280, 64), "000000", 56, Gold, TextAlignmentOptions.Left, true);
         var badge = Round(Img("NewBestBadge", box, TL, new Vector2(30, -118), new Vector2(130, 28), Gold), 8);
@@ -329,9 +330,9 @@ public class UIBuilder : MonoBehaviour
             Txt(lf, "Label", card.transform, TL, new Vector2(14, -10), new Vector2(148, 16), labels[i], 11, Muted, TextAlignmentOptions.Left, true);
             ui.goStats[i] = Txt(f, "Value", card.transform, TL, new Vector2(14, -28), new Vector2(148, 36), "0", 28, Cream, TextAlignmentOptions.Left, true);
         }
-        ui.fightAgainButton = Btn(f, "FightAgainButton", p, TC, new Vector2(-160, -506), new Vector2(300, 60), "FIGHT AGAIN", true, 20, "ENTER");
-        ui.gameOverMenuButton = Btn(f, "MainMenuButton", p, TC, new Vector2(160, -506), new Vector2(300, 60), "MAIN MENU", false, 20, "ESC");
-        Fact(p, -598);
+        ui.fightAgainButton = Btn(f, "FightAgainButton", p, TC, new Vector2(-160, -522), new Vector2(300, 60), "FIGHT AGAIN", true, 20, "ENTER");
+        ui.gameOverMenuButton = Btn(f, "MainMenuButton", p, TC, new Vector2(160, -522), new Vector2(300, 60), "MAIN MENU", false, 20, "ESC");
+        Fact(p, -610);   // Changed (2026-12-26): moved down with the panel and buttons
         ui.gameOverPanel = dim.gameObject;
         ui.gameOverPanel.SetActive(false);
     }
