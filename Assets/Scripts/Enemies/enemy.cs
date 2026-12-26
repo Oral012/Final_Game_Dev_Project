@@ -15,8 +15,8 @@ public class enemy : MonoBehaviour
 
     // Neak Ta position Y= -2.87
     // Tiger Spirit position Y= -2.85
-    // Dvarapala position Y= -2.63
-    // Yaksha position Y= -2.40
+    // Dvarapala position Y= -2.45
+    // Yaksha position Y= -1.86
     [SerializeField] private int enemyType; // 0=Neak Ta, 1=Tiger Spirit, 2=Dvarapala, 3=Yaksha
     [SerializeField] private TextAsset wordList;
 
@@ -112,10 +112,10 @@ public class enemy : MonoBehaviour
                 yPos = -2.85f;
                 break;
             case 2:
-                yPos = -2.63f;
+                yPos = -2.45f;
                 break;
             case 3:
-                yPos = -2.40f;
+                yPos = -1.86f;
                 break;
         }
         transform.position = new Vector3(transform.position.x, yPos, transform.position.z);
