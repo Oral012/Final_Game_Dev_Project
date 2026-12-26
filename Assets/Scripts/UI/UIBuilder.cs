@@ -649,7 +649,8 @@ public class UIBuilder : MonoBehaviour
         field.textComponent = text;
         field.placeholder = hint;
         field.targetGraphic = bg;
-        field.characterValidation = TMP_InputField.CharacterValidation.Alphanumeric;
+        field.characterLimit = 20;
+        field.characterValidation = TMP_InputField.CharacterValidation.None;
         bg.gameObject.SetActive(true);
         return field;
     }

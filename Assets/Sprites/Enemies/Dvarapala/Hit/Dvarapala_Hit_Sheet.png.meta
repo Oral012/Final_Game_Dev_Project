@@ -14,6 +14,444 @@ TextureImporter:
   - first:
       213: 6745096923560665181
     second: Dvarapala_Hit_Sheet_3
+  - first:
+      213: -4335451500853922975
+    second: Dvarapala_Hit_Sheet_4
+  - first:
+      213: 4403628029400408125
+    second: Dvarapala_Hit_Sheet_5
+  - first:
+      213: -5035145303180947239
+    second: Dvarapala_Hit_Sheet_6
+  - first:
+      213: -2737638724921769316
+    second: Dvarapala_Hit_Sheet_7
+  - first:
+      213: -2088266525249388767
+    second: Dvarapala_Hit_Sheet_8
+  - first:
+      213: -436804492487757290
+    second: Dvarapala_Hit_Sheet_9
+  - first:
+      213: -8667772820928545434
+    second: Dvarapala_Hit_Sheet_10
+  - first:
+      213: -236427598596210702
+    second: Dvarapala_Hit_Sheet_11
+  - first:
+      213: -2131942836584849108
+    second: Dvarapala_Hit_Sheet_12
+  - first:
+      213: 4911534062209746475
+    second: Dvarapala_Hit_Sheet_13
+  - first:
+      213: 4919788568556524727
+    second: Dvarapala_Hit_Sheet_14
+  - first:
+      213: -8703549108169719409
+    second: Dvarapala_Hit_Sheet_15
+  - first:
+      213: -1900077353337292133
+    second: Dvarapala_Hit_Sheet_16
+  - first:
+      213: -3357094684316166798
+    second: Dvarapala_Hit_Sheet_17
+  - first:
+      213: -6070113509195336372
+    second: Dvarapala_Hit_Sheet_18
+  - first:
+      213: -7338422915534699316
+    second: Dvarapala_Hit_Sheet_19
+  - first:
+      213: 5579355613284970381
+    second: Dvarapala_Hit_Sheet_20
+  - first:
+      213: -7214974236180631952
+    second: Dvarapala_Hit_Sheet_21
+  - first:
+      213: -3130368258085848167
+    second: Dvarapala_Hit_Sheet_22
+  - first:
+      213: -8060572288807442614
+    second: Dvarapala_Hit_Sheet_23
+  - first:
+      213: 3258080824890158070
+    second: Dvarapala_Hit_Sheet_24
+  - first:
+      213: -7089627625265611224
+    second: Dvarapala_Hit_Sheet_25
+  - first:
+      213: 5704067540710790648
+    second: Dvarapala_Hit_Sheet_26
+  - first:
+      213: -9113445683602239572
+    second: Dvarapala_Hit_Sheet_27
+  - first:
+      213: 977358128576457143
+    second: Dvarapala_Hit_Sheet_28
+  - first:
+      213: 1535602096070815516
+    second: Dvarapala_Hit_Sheet_29
+  - first:
+      213: -1484410002427415656
+    second: Dvarapala_Hit_Sheet_30
+  - first:
+      213: 399894184799949238
+    second: Dvarapala_Hit_Sheet_31
+  - first:
+      213: -4887222026993450037
+    second: Dvarapala_Hit_Sheet_32
+  - first:
+      213: -1240495345681022983
+    second: Dvarapala_Hit_Sheet_33
+  - first:
+      213: 5780300164762965172
+    second: Dvarapala_Hit_Sheet_34
+  - first:
+      213: 2673239395939634491
+    second: Dvarapala_Hit_Sheet_35
+  - first:
+      213: 1009818133367945176
+    second: Dvarapala_Hit_Sheet_36
+  - first:
+      213: 3476550005559951793
+    second: Dvarapala_Hit_Sheet_37
+  - first:
+      213: 261528219315638995
+    second: Dvarapala_Hit_Sheet_38
+  - first:
+      213: 7077006632103168585
+    second: Dvarapala_Hit_Sheet_39
+  - first:
+      213: 160291833796672441
+    second: Dvarapala_Hit_Sheet_40
+  - first:
+      213: 5558523720669054710
+    second: Dvarapala_Hit_Sheet_41
+  - first:
+      213: 1536775121509075455
+    second: Dvarapala_Hit_Sheet_42
+  - first:
+      213: -7118964590859258025
+    second: Dvarapala_Hit_Sheet_43
+  - first:
+      213: -5705132595231933278
+    second: Dvarapala_Hit_Sheet_44
+  - first:
+      213: -7604280827446089999
+    second: Dvarapala_Hit_Sheet_45
+  - first:
+      213: 7199652941813749553
+    second: Dvarapala_Hit_Sheet_46
+  - first:
+      213: 594009562425592627
+    second: Dvarapala_Hit_Sheet_47
+  - first:
+      213: -2324627917694213297
+    second: Dvarapala_Hit_Sheet_48
+  - first:
+      213: 5343647823509962795
+    second: Dvarapala_Hit_Sheet_49
+  - first:
+      213: 6848564683636676725
+    second: Dvarapala_Hit_Sheet_50
+  - first:
+      213: -6811097324997978960
+    second: Dvarapala_Hit_Sheet_51
+  - first:
+      213: 8111529667735820899
+    second: Dvarapala_Hit_Sheet_52
+  - first:
+      213: 892193902448015978
+    second: Dvarapala_Hit_Sheet_53
+  - first:
+      213: 8195486860472451619
+    second: Dvarapala_Hit_Sheet_54
+  - first:
+      213: 4317944403998645471
+    second: Dvarapala_Hit_Sheet_55
+  - first:
+      213: 8174534060618666631
+    second: Dvarapala_Hit_Sheet_56
+  - first:
+      213: -1285417487724389929
+    second: Dvarapala_Hit_Sheet_57
+  - first:
+      213: -1425142293281836964
+    second: Dvarapala_Hit_Sheet_58
+  - first:
+      213: -5416989327648616179
+    second: Dvarapala_Hit_Sheet_59
+  - first:
+      213: 3856046504499710347
+    second: Dvarapala_Hit_Sheet_60
+  - first:
+      213: 1619895295266874295
+    second: Dvarapala_Hit_Sheet_61
+  - first:
+      213: -3619159625942173825
+    second: Dvarapala_Hit_Sheet_62
+  - first:
+      213: 3321271912361530545
+    second: Dvarapala_Hit_Sheet_63
+  - first:
+      213: 181778574308998376
+    second: Dvarapala_Hit_Sheet_64
+  - first:
+      213: -4073265623081063868
+    second: Dvarapala_Hit_Sheet_65
+  - first:
+      213: -5203534814559920659
+    second: Dvarapala_Hit_Sheet_66
+  - first:
+      213: 8726870225841087423
+    second: Dvarapala_Hit_Sheet_67
+  - first:
+      213: 1065310323628014153
+    second: Dvarapala_Hit_Sheet_68
+  - first:
+      213: 7465919229320773369
+    second: Dvarapala_Hit_Sheet_69
+  - first:
+      213: 3413348378293254446
+    second: Dvarapala_Hit_Sheet_70
+  - first:
+      213: -506712906722737447
+    second: Dvarapala_Hit_Sheet_71
+  - first:
+      213: 1387127599730985268
+    second: Dvarapala_Hit_Sheet_72
+  - first:
+      213: -3142479664633895882
+    second: Dvarapala_Hit_Sheet_73
+  - first:
+      213: -2725150653534793711
+    second: Dvarapala_Hit_Sheet_74
+  - first:
+      213: 8993698167076471136
+    second: Dvarapala_Hit_Sheet_75
+  - first:
+      213: -7723173216822766369
+    second: Dvarapala_Hit_Sheet_76
+  - first:
+      213: 3183015998318360235
+    second: Dvarapala_Hit_Sheet_77
+  - first:
+      213: -8139086825847425376
+    second: Dvarapala_Hit_Sheet_78
+  - first:
+      213: 733045164339801981
+    second: Dvarapala_Hit_Sheet_79
+  - first:
+      213: -2351750356892966413
+    second: Dvarapala_Hit_Sheet_80
+  - first:
+      213: -300176901044473685
+    second: Dvarapala_Hit_Sheet_81
+  - first:
+      213: 8899860656294201890
+    second: Dvarapala_Hit_Sheet_82
+  - first:
+      213: 7094303111452488392
+    second: Dvarapala_Hit_Sheet_83
+  - first:
+      213: 7036209491352781851
+    second: Dvarapala_Hit_Sheet_84
+  - first:
+      213: -6490744355031558437
+    second: Dvarapala_Hit_Sheet_85
+  - first:
+      213: 4714963067693781862
+    second: Dvarapala_Hit_Sheet_86
+  - first:
+      213: -6415391975783610754
+    second: Dvarapala_Hit_Sheet_87
+  - first:
+      213: 8442301212718446941
+    second: Dvarapala_Hit_Sheet_88
+  - first:
+      213: 2228141669910335245
+    second: Dvarapala_Hit_Sheet_89
+  - first:
+      213: 8734296296463722495
+    second: Dvarapala_Hit_Sheet_90
+  - first:
+      213: -343621843803734360
+    second: Dvarapala_Hit_Sheet_91
+  - first:
+      213: -6615794495616233749
+    second: Dvarapala_Hit_Sheet_92
+  - first:
+      213: -5687525141006727797
+    second: Dvarapala_Hit_Sheet_93
+  - first:
+      213: 862495055769383339
+    second: Dvarapala_Hit_Sheet_94
+  - first:
+      213: 3403702438447914637
+    second: Dvarapala_Hit_Sheet_95
+  - first:
+      213: -5834675442453590267
+    second: Dvarapala_Hit_Sheet_96
+  - first:
+      213: -6563502679760492389
+    second: Dvarapala_Hit_Sheet_97
+  - first:
+      213: -2955755388613051930
+    second: Dvarapala_Hit_Sheet_98
+  - first:
+      213: 6609704572665824873
+    second: Dvarapala_Hit_Sheet_99
+  - first:
+      213: -4294574681000900580
+    second: Dvarapala_Hit_Sheet_100
+  - first:
+      213: 8365768305153790680
+    second: Dvarapala_Hit_Sheet_101
+  - first:
+      213: 27064910947348273
+    second: Dvarapala_Hit_Sheet_102
+  - first:
+      213: 6819728831127232369
+    second: Dvarapala_Hit_Sheet_103
+  - first:
+      213: -1034512655024501492
+    second: Dvarapala_Hit_Sheet_104
+  - first:
+      213: -2878620254102977620
+    second: Dvarapala_Hit_Sheet_105
+  - first:
+      213: -4681816565782792507
+    second: Dvarapala_Hit_Sheet_106
+  - first:
+      213: 8949374169281619555
+    second: Dvarapala_Hit_Sheet_107
+  - first:
+      213: -2430752036551299993
+    second: Dvarapala_Hit_Sheet_108
+  - first:
+      213: 6733073305056287985
+    second: Dvarapala_Hit_Sheet_109
+  - first:
+      213: 1706342324581752221
+    second: Dvarapala_Hit_Sheet_110
+  - first:
+      213: 8038861143973187494
+    second: Dvarapala_Hit_Sheet_111
+  - first:
+      213: 891853745445287978
+    second: Dvarapala_Hit_Sheet_112
+  - first:
+      213: -3319144021312547328
+    second: Dvarapala_Hit_Sheet_113
+  - first:
+      213: -4528244492786339145
+    second: Dvarapala_Hit_Sheet_114
+  - first:
+      213: 5843303122709639470
+    second: Dvarapala_Hit_Sheet_115
+  - first:
+      213: 2739552858318020407
+    second: Dvarapala_Hit_Sheet_116
+  - first:
+      213: 373621671099344205
+    second: Dvarapala_Hit_Sheet_117
+  - first:
+      213: 2477182921346345857
+    second: Dvarapala_Hit_Sheet_118
+  - first:
+      213: -59747825074971081
+    second: Dvarapala_Hit_Sheet_119
+  - first:
+      213: -8542791999903403471
+    second: Dvarapala_Hit_Sheet_120
+  - first:
+      213: -1814439682667666013
+    second: Dvarapala_Hit_Sheet_121
+  - first:
+      213: 7467145352331995126
+    second: Dvarapala_Hit_Sheet_122
+  - first:
+      213: -957391699027192816
+    second: Dvarapala_Hit_Sheet_123
+  - first:
+      213: 7839966924192720313
+    second: Dvarapala_Hit_Sheet_124
+  - first:
+      213: -8539903000959834826
+    second: Dvarapala_Hit_Sheet_125
+  - first:
+      213: -8196864464925409193
+    second: Dvarapala_Hit_Sheet_126
+  - first:
+      213: 786047836282559436
+    second: Dvarapala_Hit_Sheet_127
+  - first:
+      213: -5705785907157714208
+    second: Dvarapala_Hit_Sheet_128
+  - first:
+      213: 1316994459404584671
+    second: Dvarapala_Hit_Sheet_129
+  - first:
+      213: -3876845899384322970
+    second: Dvarapala_Hit_Sheet_130
+  - first:
+      213: -3545575949863914761
+    second: Dvarapala_Hit_Sheet_131
+  - first:
+      213: 1442755534821167508
+    second: Dvarapala_Hit_Sheet_132
+  - first:
+      213: 164005724295743541
+    second: Dvarapala_Hit_Sheet_133
+  - first:
+      213: 6136250150209291904
+    second: Dvarapala_Hit_Sheet_134
+  - first:
+      213: 3782598391267304701
+    second: Dvarapala_Hit_Sheet_135
+  - first:
+      213: 3159997308683198795
+    second: Dvarapala_Hit_Sheet_136
+  - first:
+      213: 3298941297714007725
+    second: Dvarapala_Hit_Sheet_137
+  - first:
+      213: 6849972574656985468
+    second: Dvarapala_Hit_Sheet_138
+  - first:
+      213: 3714694533926333463
+    second: Dvarapala_Hit_Sheet_139
+  - first:
+      213: -1380773649069790561
+    second: Dvarapala_Hit_Sheet_140
+  - first:
+      213: 3572660846806287895
+    second: Dvarapala_Hit_Sheet_141
+  - first:
+      213: -6857951677213836878
+    second: Dvarapala_Hit_Sheet_142
+  - first:
+      213: -2193736242689517350
+    second: Dvarapala_Hit_Sheet_143
+  - first:
+      213: 5187477588157094217
+    second: Dvarapala_Hit_Sheet_144
+  - first:
+      213: 2808905840578039576
+    second: Dvarapala_Hit_Sheet_145
+  - first:
+      213: -8629316310404891036
+    second: Dvarapala_Hit_Sheet_146
+  - first:
+      213: 9040042822148373814
+    second: Dvarapala_Hit_Sheet_147
+  - first:
+      213: -391126185216292089
+    second: Dvarapala_Hit_Sheet_148
+  - first:
+      213: 9197453408779637573
+    second: Dvarapala_Hit_Sheet_149
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -60,7 +498,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 152.0
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +522,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -97,7 +535,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,10 +550,10 @@ TextureImporter:
       name: Dvarapala_Hit_Sheet_0
       rect:
         serializedVersion: 2
-        x: 69
-        y: 593
-        width: 434
-        height: 439
+        x: 0
+        y: 0
+        width: 757
+        height: 1120
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -134,10 +572,10 @@ TextureImporter:
       name: Dvarapala_Hit_Sheet_1
       rect:
         serializedVersion: 2
-        x: 550
-        y: 593
-        width: 426
-        height: 403
+        x: 453
+        y: 955
+        width: 45
+        height: 41
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,10 +594,10 @@ TextureImporter:
       name: Dvarapala_Hit_Sheet_2
       rect:
         serializedVersion: 2
-        x: 1020
-        y: 575
-        width: 467
-        height: 295
+        x: 550
+        y: 589
+        width: 438
+        height: 404
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -178,10 +616,10 @@ TextureImporter:
       name: Dvarapala_Hit_Sheet_3
       rect:
         serializedVersion: 2
-        x: 1547
-        y: 591
-        width: 406
-        height: 392
+        x: 749
+        y: 0
+        width: 805
+        height: 1086
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -192,6 +630,3218 @@ TextureImporter:
       bones: []
       spriteID: d50e9683ae56b9d50800000000000000
       internalID: 6745096923560665181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 0
+        width: 456
+        height: 1073
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163faa684d165d3c0800000000000000
+      internalID: -4335451500853922975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 927
+        width: 40
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d306d5f7c54dc1d30800000000000000
+      internalID: 4403628029400408125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 259
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d05c6b26029f1ab0800000000000000
+      internalID: -5035145303180947239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 243
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c924fa59514f10ad0800000000000000
+      internalID: -2737638724921769316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 240
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12fbb2ec8acf403e0800000000000000
+      internalID: -2088266525249388767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 141
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612f8fcd0a820f9f0800000000000000
+      internalID: -436804492487757290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 135
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66db4ce0b82e5b780800000000000000
+      internalID: -8667772820928545434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 140
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fff29a0a5a08bcf0800000000000000
+      internalID: -236427598596210702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 129
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21ebef1941d962e0800000000000000
+      internalID: -2131942836584849108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 112
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b264e380536492440800000000000000
+      internalID: 4911534062209746475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 117
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4d6de03a9964440800000000000000
+      internalID: 4919788568556524727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 114
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8140621338c63780800000000000000
+      internalID: -8703549108169719409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 108
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9af094d6b191a5e0800000000000000
+      internalID: -1900077353337292133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 110
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2759bf7db243961d0800000000000000
+      internalID: -3357094684316166798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 110
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45bc1a9cef92cba0800000000000000
+      internalID: -6070113509195336372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 95
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4c7fb2d3fa82a90800000000000000
+      internalID: -7338422915534699316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 104
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8fae6d9e5add6d40800000000000000
+      internalID: 5579355613284970381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 97
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07eabd4a8234fdb90800000000000000
+      internalID: -7214974236180631952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 93
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b72a897a2be84d0800000000000000
+      internalID: -3130368258085848167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 104
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a476647c538132090800000000000000
+      internalID: -8060572288807442614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 100
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbe6198f37073d20800000000000000
+      internalID: 3258080824890158070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 98
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e3f3ebc359c9d90800000000000000
+      internalID: -7089627625265611224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 94
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f517e2f43be82f40800000000000000
+      internalID: 5704067540710790648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 86
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf42159f69868180800000000000000
+      internalID: -9113445683602239572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 92
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b9e3282a06409d00800000000000000
+      internalID: 977358128576457143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 83
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f65ac68fd8f4510800000000000000
+      internalID: 1535602096070815516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 92
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893f640b7f0566be0800000000000000
+      internalID: -1484410002427415656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 93
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1deb074a5bc8500800000000000000
+      internalID: 399894184799949238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 92
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc34796c5791d2cb0800000000000000
+      internalID: -4887222026993450037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 91
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff38273e00e8cee0800000000000000
+      internalID: -1240495345681022983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 85
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b414dfdf50c73050800000000000000
+      internalID: 5780300164762965172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 88
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3dcf823111491520800000000000000
+      internalID: 2673239395939634491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 92
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7f427fd38930e00800000000000000
+      internalID: 1009818133367945176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 86
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1884d7fcf2f3030800000000000000
+      internalID: 3476550005559951793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 88
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d29c03a78221a300800000000000000
+      internalID: 261528219315638995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 94
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ac79b4904963260800000000000000
+      internalID: 7077006632103168585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 76
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bbb8d5d298793200800000000000000
+      internalID: 160291833796672441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6cf06afd7d32d40800000000000000
+      internalID: 5558523720669054710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 83
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff9c431b4d8b35510800000000000000
+      internalID: 1536775121509075455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 78
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757ff392c6b543d90800000000000000
+      internalID: -7118964590859258025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 56
+        width: 39
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2acb2b8b12c43d0b0800000000000000
+      internalID: -5705132595231933278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 82
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f623cb60ea287690800000000000000
+      internalID: -7604280827446089999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_46
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 81
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13797e6843e4ae360800000000000000
+      internalID: 7199652941813749553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_47
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 80
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b0091cc885e3800800000000000000
+      internalID: 594009562425592627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_48
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 60
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4361eaa9334dbfd0800000000000000
+      internalID: -2324627917694213297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_49
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 80
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20c9153263782a40800000000000000
+      internalID: 5343647823509962795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_50
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 77
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57813756b4dfa0f50800000000000000
+      internalID: 6848564683636676725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_51
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 62
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4d1e4d11f1a71a0800000000000000
+      internalID: -6811097324997978960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_52
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 75
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a9f6e8141f19070800000000000000
+      internalID: 8111529667735820899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_53
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 67
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6afe2290a5b16c00800000000000000
+      internalID: 892193902448015978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_54
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 69
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32287d7c0e73cb170800000000000000
+      internalID: 8195486860472451619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_55
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 69
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc9938de8b6ceb30800000000000000
+      internalID: 4317944403998645471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_56
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 65
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782d187ea67c17170800000000000000
+      internalID: 8174534060618666631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_57
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 70
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9dc18fa97492ee0800000000000000
+      internalID: -1285417487724389929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_58
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 74
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50fc8e82a0e83ce0800000000000000
+      internalID: -1425142293281836964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_59
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 73
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d011c6d28ecf2d4b0800000000000000
+      internalID: -5416989327648616179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_60
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 59
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89871a9ddd638530800000000000000
+      internalID: 3856046504499710347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_61
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 64
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b365bf30360b7610800000000000000
+      internalID: 1619895295266874295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_62
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 67
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77f74ece7926cdc0800000000000000
+      internalID: -3619159625942173825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_63
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 62
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b49aca1537871e20800000000000000
+      internalID: 3321271912361530545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_64
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 63
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ecf67576aec58200800000000000000
+      internalID: 181778574308998376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_65
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 54
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a61743f7ad877c0800000000000000
+      internalID: -4073265623081063868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_66
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 46
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded17c9d7a459c7b0800000000000000
+      internalID: -5203534814559920659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_67
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 53
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3e034cb321c1970800000000000000
+      internalID: 8726870225841087423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_68
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 46
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a7767581eb8ce00800000000000000
+      internalID: 1065310323628014153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_69
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 47
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fe3c61abf54c9760800000000000000
+      internalID: 7465919229320773369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_70
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 54
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2933dee346ae5f20800000000000000
+      internalID: 3413348378293254446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_71
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 42
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d28fa7cb4bc7f8f0800000000000000
+      internalID: -506712906722737447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_72
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 54
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4390b10e331104310800000000000000
+      internalID: 1387127599730985268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_73
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 49
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634ab93056ba364d0800000000000000
+      internalID: -3142479664633895882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_74
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 57
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11092a84be15e2ad0800000000000000
+      internalID: -2725150653534793711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_75
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 44
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061cca115d800dc70800000000000000
+      internalID: 8993698167076471136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_76
+      rect:
+        serializedVersion: 2
+        x: 1471
+        y: 40
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4d770e0e6c1d490800000000000000
+      internalID: -7723173216822766369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_77
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 51
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba6b626af285c2c20800000000000000
+      internalID: 3183015998318360235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_78
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 59
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a67d4597a72c0f80800000000000000
+      internalID: -8139086825847425376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_79
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 50
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7faac071bc4c2a00800000000000000
+      internalID: 733045164339801981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_80
+      rect:
+        serializedVersion: 2
+        x: 1517
+        y: 37
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f12ff0b287ec5fd0800000000000000
+      internalID: -2351750356892966413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_81
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 48
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0777be2be85dbf0800000000000000
+      internalID: -300176901044473685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_82
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 57
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a04e80d18a28b70800000000000000
+      internalID: 8899860656294201890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_83
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 42
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2f217b717047260800000000000000
+      internalID: 7094303111452488392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_84
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 53
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b148051c043a5a160800000000000000
+      internalID: 7036209491352781851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_85
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 41
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6d876066e3ce5a0800000000000000
+      internalID: -6490744355031558437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_86
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 50
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66359fadde9ee6140800000000000000
+      internalID: 4714963067693781862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_87
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 31
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76c68cfcf2f7f6a0800000000000000
+      internalID: -6415391975783610754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_88
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 38
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d59bee64934192570800000000000000
+      internalID: 8442301212718446941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_89
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 46
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f40482b03fbee10800000000000000
+      internalID: 2228141669910335245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_90
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 38
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7eab19434763970800000000000000
+      internalID: 8734296296463722495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_91
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 30
+        width: 38
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae730fe0c53b3bf0800000000000000
+      internalID: -343621843803734360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_92
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 36
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee4fcd45f9ff24a0800000000000000
+      internalID: -6615794495616233749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_93
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 22
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85c03f940ad111b0800000000000000
+      internalID: -5687525141006727797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_94
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 28
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba13aabfea238fb00800000000000000
+      internalID: 862495055769383339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_95
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 29
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e91dc85516c3f20800000000000000
+      internalID: 3403702438447914637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_96
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 7
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50fcbd83991170fa0800000000000000
+      internalID: -5834675442453590267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_97
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 36
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b982d827611c9e4a0800000000000000
+      internalID: -6563502679760492389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_98
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 24
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e9b5c2622c0bf6d0800000000000000
+      internalID: -2955755388613051930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_99
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 23
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96685040a436abb50800000000000000
+      internalID: 6609704572665824873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_100
+      rect:
+        serializedVersion: 2
+        x: 1471
+        y: 36
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c180e8dc41b9664c0800000000000000
+      internalID: -4294574681000900580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_101
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 16
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2d9e523fd291470800000000000000
+      internalID: 8365768305153790680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_102
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 33
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fe4e2a467206000800000000000000
+      internalID: 27064910947348273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_103
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 32
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f14db4d3b84ae50800000000000000
+      internalID: 6819728831127232369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_104
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 30
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d4e99a83ca4a1f0800000000000000
+      internalID: -1034512655024501492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_105
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca382f661261d08d0800000000000000
+      internalID: -2878620254102977620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_106
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 16
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c63af483a8d60fb0800000000000000
+      internalID: -4681816565782792507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_107
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 24
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36666122460923c70800000000000000
+      internalID: 8949374169281619555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_108
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 26
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c6d44c6eb344ed0800000000000000
+      internalID: -2430752036551299993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_109
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 19
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc9b826f7ea07d50800000000000000
+      internalID: 6733073305056287985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_110
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 19
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9dd8e9bd452ea710800000000000000
+      internalID: 1706342324581752221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_111
+      rect:
+        serializedVersion: 2
+        x: 1413
+        y: 17
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af46356e95cf8f60800000000000000
+      internalID: 8038861143973187494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_112
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 11
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a283ed89140806c00800000000000000
+      internalID: 891853745445287978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_113
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 19
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006dd43291800f1d0800000000000000
+      internalID: -3319144021312547328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_114
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 14
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2f95f10a17821c0800000000000000
+      internalID: -4528244492786339145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_115
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 20
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e21f9002b35971150800000000000000
+      internalID: 5843303122709639470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_116
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 2
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f93735fc8d40620800000000000000
+      internalID: 2739552858318020407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_117
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 25
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45a34a2eee5f2500800000000000000
+      internalID: 373621671099344205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_118
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 20
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b63860eb8b06220800000000000000
+      internalID: 2477182921346345857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_119
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 16
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73edd4e6babbb2ff0800000000000000
+      internalID: -59747825074971081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_120
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 24
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13275bf00f7e17980800000000000000
+      internalID: -8542791999903403471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_121
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 14
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5a830d8b0d1d6e0800000000000000
+      internalID: -1814439682667666013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_122
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 18
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f725f3a221a0a760800000000000000
+      internalID: 7467145352331995126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_123
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 26
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014939c7259a6b2f0800000000000000
+      internalID: -957391699027192816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_124
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 20
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5a15f21682dcc60800000000000000
+      internalID: 7839966924192720313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_125
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 25
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6352f7b877b2c7980800000000000000
+      internalID: -8539903000959834826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_126
+      rect:
+        serializedVersion: 2
+        x: 1387
+        y: 3
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7504910b233ee3e80800000000000000
+      internalID: -8196864464925409193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_127
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 10
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb161aa75a98ea00800000000000000
+      internalID: 786047836282559436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_128
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 12
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea3f6fa2f9f0d0b0800000000000000
+      internalID: -5705785907157714208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_129
+      rect:
+        serializedVersion: 2
+        x: 1413
+        y: 7
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6c7fbab77e64210800000000000000
+      internalID: 1316994459404584671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_130
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 2
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6648446e13da23ac0800000000000000
+      internalID: -3876845899384322970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_131
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 11
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2713875759bcec0800000000000000
+      internalID: -3545575949863914761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_132
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 4
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4919ebec382b50410800000000000000
+      internalID: 1442755534821167508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_133
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 2
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53847c9565aa64200800000000000000
+      internalID: 164005724295743541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_134
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 6
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08689281007582550800000000000000
+      internalID: 6136250150209291904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_135
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 12
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4a37f123d7e7430800000000000000
+      internalID: 3782598391267304701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_136
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 0
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41a0435fc09adb20800000000000000
+      internalID: 3159997308683198795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_137
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 10
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae0c19b1a138cd20800000000000000
+      internalID: 3298941297714007725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_138
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 2
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79f89193cdff0f50800000000000000
+      internalID: 6849972574656985468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_139
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 11
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ca3cf4ffe3d8330800000000000000
+      internalID: 3714694533926333463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_140
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 13
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9aa9fb8ea186dce0800000000000000
+      internalID: -1380773649069790561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_141
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 12
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716c5d48c14a49130800000000000000
+      internalID: 3572660846806287895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_142
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 7
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9ffd8d849a3d0a0800000000000000
+      internalID: -6857951677213836878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_143
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 4
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad8579b92884e81e0800000000000000
+      internalID: -2193736242689517350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_144
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 3
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 949576ac16f9df740800000000000000
+      internalID: 5187477588157094217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_145
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 2
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f8c23dafc3bf620800000000000000
+      internalID: 2808905840578039576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_146
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 0
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ef4d729828e3880800000000000000
+      internalID: -8629316310404891036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_147
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 2
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d3970fc0fa47d70800000000000000
+      internalID: 9040042822148373814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_148
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 0
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b44db8ec0729af0800000000000000
+      internalID: -391126185216292089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dvarapala_Hit_Sheet_149
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5431484252be3af70800000000000000
+      internalID: 9197453408779637573
       vertices: []
       indices: 
       edges: []
@@ -212,8 +3862,154 @@ TextureImporter:
     nameFileIdTable:
       Dvarapala_Hit_Sheet_0: -2595671069576433213
       Dvarapala_Hit_Sheet_1: 2004952400435756786
+      Dvarapala_Hit_Sheet_10: -8667772820928545434
+      Dvarapala_Hit_Sheet_100: -4294574681000900580
+      Dvarapala_Hit_Sheet_101: 8365768305153790680
+      Dvarapala_Hit_Sheet_102: 27064910947348273
+      Dvarapala_Hit_Sheet_103: 6819728831127232369
+      Dvarapala_Hit_Sheet_104: -1034512655024501492
+      Dvarapala_Hit_Sheet_105: -2878620254102977620
+      Dvarapala_Hit_Sheet_106: -4681816565782792507
+      Dvarapala_Hit_Sheet_107: 8949374169281619555
+      Dvarapala_Hit_Sheet_108: -2430752036551299993
+      Dvarapala_Hit_Sheet_109: 6733073305056287985
+      Dvarapala_Hit_Sheet_11: -236427598596210702
+      Dvarapala_Hit_Sheet_110: 1706342324581752221
+      Dvarapala_Hit_Sheet_111: 8038861143973187494
+      Dvarapala_Hit_Sheet_112: 891853745445287978
+      Dvarapala_Hit_Sheet_113: -3319144021312547328
+      Dvarapala_Hit_Sheet_114: -4528244492786339145
+      Dvarapala_Hit_Sheet_115: 5843303122709639470
+      Dvarapala_Hit_Sheet_116: 2739552858318020407
+      Dvarapala_Hit_Sheet_117: 373621671099344205
+      Dvarapala_Hit_Sheet_118: 2477182921346345857
+      Dvarapala_Hit_Sheet_119: -59747825074971081
+      Dvarapala_Hit_Sheet_12: -2131942836584849108
+      Dvarapala_Hit_Sheet_120: -8542791999903403471
+      Dvarapala_Hit_Sheet_121: -1814439682667666013
+      Dvarapala_Hit_Sheet_122: 7467145352331995126
+      Dvarapala_Hit_Sheet_123: -957391699027192816
+      Dvarapala_Hit_Sheet_124: 7839966924192720313
+      Dvarapala_Hit_Sheet_125: -8539903000959834826
+      Dvarapala_Hit_Sheet_126: -8196864464925409193
+      Dvarapala_Hit_Sheet_127: 786047836282559436
+      Dvarapala_Hit_Sheet_128: -5705785907157714208
+      Dvarapala_Hit_Sheet_129: 1316994459404584671
+      Dvarapala_Hit_Sheet_13: 4911534062209746475
+      Dvarapala_Hit_Sheet_130: -3876845899384322970
+      Dvarapala_Hit_Sheet_131: -3545575949863914761
+      Dvarapala_Hit_Sheet_132: 1442755534821167508
+      Dvarapala_Hit_Sheet_133: 164005724295743541
+      Dvarapala_Hit_Sheet_134: 6136250150209291904
+      Dvarapala_Hit_Sheet_135: 3782598391267304701
+      Dvarapala_Hit_Sheet_136: 3159997308683198795
+      Dvarapala_Hit_Sheet_137: 3298941297714007725
+      Dvarapala_Hit_Sheet_138: 6849972574656985468
+      Dvarapala_Hit_Sheet_139: 3714694533926333463
+      Dvarapala_Hit_Sheet_14: 4919788568556524727
+      Dvarapala_Hit_Sheet_140: -1380773649069790561
+      Dvarapala_Hit_Sheet_141: 3572660846806287895
+      Dvarapala_Hit_Sheet_142: -6857951677213836878
+      Dvarapala_Hit_Sheet_143: -2193736242689517350
+      Dvarapala_Hit_Sheet_144: 5187477588157094217
+      Dvarapala_Hit_Sheet_145: 2808905840578039576
+      Dvarapala_Hit_Sheet_146: -8629316310404891036
+      Dvarapala_Hit_Sheet_147: 9040042822148373814
+      Dvarapala_Hit_Sheet_148: -391126185216292089
+      Dvarapala_Hit_Sheet_149: 9197453408779637573
+      Dvarapala_Hit_Sheet_15: -8703549108169719409
+      Dvarapala_Hit_Sheet_16: -1900077353337292133
+      Dvarapala_Hit_Sheet_17: -3357094684316166798
+      Dvarapala_Hit_Sheet_18: -6070113509195336372
+      Dvarapala_Hit_Sheet_19: -7338422915534699316
       Dvarapala_Hit_Sheet_2: -1670049762378102207
+      Dvarapala_Hit_Sheet_20: 5579355613284970381
+      Dvarapala_Hit_Sheet_21: -7214974236180631952
+      Dvarapala_Hit_Sheet_22: -3130368258085848167
+      Dvarapala_Hit_Sheet_23: -8060572288807442614
+      Dvarapala_Hit_Sheet_24: 3258080824890158070
+      Dvarapala_Hit_Sheet_25: -7089627625265611224
+      Dvarapala_Hit_Sheet_26: 5704067540710790648
+      Dvarapala_Hit_Sheet_27: -9113445683602239572
+      Dvarapala_Hit_Sheet_28: 977358128576457143
+      Dvarapala_Hit_Sheet_29: 1535602096070815516
       Dvarapala_Hit_Sheet_3: 6745096923560665181
+      Dvarapala_Hit_Sheet_30: -1484410002427415656
+      Dvarapala_Hit_Sheet_31: 399894184799949238
+      Dvarapala_Hit_Sheet_32: -4887222026993450037
+      Dvarapala_Hit_Sheet_33: -1240495345681022983
+      Dvarapala_Hit_Sheet_34: 5780300164762965172
+      Dvarapala_Hit_Sheet_35: 2673239395939634491
+      Dvarapala_Hit_Sheet_36: 1009818133367945176
+      Dvarapala_Hit_Sheet_37: 3476550005559951793
+      Dvarapala_Hit_Sheet_38: 261528219315638995
+      Dvarapala_Hit_Sheet_39: 7077006632103168585
+      Dvarapala_Hit_Sheet_4: -4335451500853922975
+      Dvarapala_Hit_Sheet_40: 160291833796672441
+      Dvarapala_Hit_Sheet_41: 5558523720669054710
+      Dvarapala_Hit_Sheet_42: 1536775121509075455
+      Dvarapala_Hit_Sheet_43: -7118964590859258025
+      Dvarapala_Hit_Sheet_44: -5705132595231933278
+      Dvarapala_Hit_Sheet_45: -7604280827446089999
+      Dvarapala_Hit_Sheet_46: 7199652941813749553
+      Dvarapala_Hit_Sheet_47: 594009562425592627
+      Dvarapala_Hit_Sheet_48: -2324627917694213297
+      Dvarapala_Hit_Sheet_49: 5343647823509962795
+      Dvarapala_Hit_Sheet_5: 4403628029400408125
+      Dvarapala_Hit_Sheet_50: 6848564683636676725
+      Dvarapala_Hit_Sheet_51: -6811097324997978960
+      Dvarapala_Hit_Sheet_52: 8111529667735820899
+      Dvarapala_Hit_Sheet_53: 892193902448015978
+      Dvarapala_Hit_Sheet_54: 8195486860472451619
+      Dvarapala_Hit_Sheet_55: 4317944403998645471
+      Dvarapala_Hit_Sheet_56: 8174534060618666631
+      Dvarapala_Hit_Sheet_57: -1285417487724389929
+      Dvarapala_Hit_Sheet_58: -1425142293281836964
+      Dvarapala_Hit_Sheet_59: -5416989327648616179
+      Dvarapala_Hit_Sheet_6: -5035145303180947239
+      Dvarapala_Hit_Sheet_60: 3856046504499710347
+      Dvarapala_Hit_Sheet_61: 1619895295266874295
+      Dvarapala_Hit_Sheet_62: -3619159625942173825
+      Dvarapala_Hit_Sheet_63: 3321271912361530545
+      Dvarapala_Hit_Sheet_64: 181778574308998376
+      Dvarapala_Hit_Sheet_65: -4073265623081063868
+      Dvarapala_Hit_Sheet_66: -5203534814559920659
+      Dvarapala_Hit_Sheet_67: 8726870225841087423
+      Dvarapala_Hit_Sheet_68: 1065310323628014153
+      Dvarapala_Hit_Sheet_69: 7465919229320773369
+      Dvarapala_Hit_Sheet_7: -2737638724921769316
+      Dvarapala_Hit_Sheet_70: 3413348378293254446
+      Dvarapala_Hit_Sheet_71: -506712906722737447
+      Dvarapala_Hit_Sheet_72: 1387127599730985268
+      Dvarapala_Hit_Sheet_73: -3142479664633895882
+      Dvarapala_Hit_Sheet_74: -2725150653534793711
+      Dvarapala_Hit_Sheet_75: 8993698167076471136
+      Dvarapala_Hit_Sheet_76: -7723173216822766369
+      Dvarapala_Hit_Sheet_77: 3183015998318360235
+      Dvarapala_Hit_Sheet_78: -8139086825847425376
+      Dvarapala_Hit_Sheet_79: 733045164339801981
+      Dvarapala_Hit_Sheet_8: -2088266525249388767
+      Dvarapala_Hit_Sheet_80: -2351750356892966413
+      Dvarapala_Hit_Sheet_81: -300176901044473685
+      Dvarapala_Hit_Sheet_82: 8899860656294201890
+      Dvarapala_Hit_Sheet_83: 7094303111452488392
+      Dvarapala_Hit_Sheet_84: 7036209491352781851
+      Dvarapala_Hit_Sheet_85: -6490744355031558437
+      Dvarapala_Hit_Sheet_86: 4714963067693781862
+      Dvarapala_Hit_Sheet_87: -6415391975783610754
+      Dvarapala_Hit_Sheet_88: 8442301212718446941
+      Dvarapala_Hit_Sheet_89: 2228141669910335245
+      Dvarapala_Hit_Sheet_9: -436804492487757290
+      Dvarapala_Hit_Sheet_90: 8734296296463722495
+      Dvarapala_Hit_Sheet_91: -343621843803734360
+      Dvarapala_Hit_Sheet_92: -6615794495616233749
+      Dvarapala_Hit_Sheet_93: -5687525141006727797
+      Dvarapala_Hit_Sheet_94: 862495055769383339
+      Dvarapala_Hit_Sheet_95: 3403702438447914637
+      Dvarapala_Hit_Sheet_96: -5834675442453590267
+      Dvarapala_Hit_Sheet_97: -6563502679760492389
+      Dvarapala_Hit_Sheet_98: -2955755388613051930
+      Dvarapala_Hit_Sheet_99: 6609704572665824873
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -23,6 +23,7 @@ public class StartMenu : MonoBehaviour
     public static Difficulty SelectedDifficulty { get; private set; } = Difficulty.Warrior;
     public static string PlayerName { get; private set; } = "PLAYER";
     public static event Action<Difficulty, string> OnPlay;
+    const int NameMaxLength = 20;
 
     // Added: typing practice picked on the start menu (saved for next time). enemy.cs reads it to pick words.
     public static TypingMode Typing { get; private set; } = TypingMode.English;
@@ -86,8 +87,9 @@ public class StartMenu : MonoBehaviour
 
         if (nameInput)
         {
-            nameInput.characterLimit = 12;
-            nameInput.text = PlayerPrefs.GetString(NameKey, "");
+            nameInput.characterLimit = NameMaxLength;
+            string savedName = PlayerPrefs.GetString(NameKey, "");
+            nameInput.text = savedName.Length > NameMaxLength ? savedName.Substring(0, NameMaxLength) : savedName;
             nameInput.onSubmit.AddListener(_ => Play());         
             nameInput.onValueChanged.AddListener(_ => ShowNameError(false));   // Added: hide the error once they type
             nameInput.onValueChanged.AddListener(UpdateNamePreview);

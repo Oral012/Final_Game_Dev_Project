@@ -23,6 +23,153 @@ TextureImporter:
   - first:
       213: -5544869158774120247
     second: Yaksha_Idle_Sheet_6
+  - first:
+      213: 177774890294400005
+    second: Yaksha_Idle_Sheet_7
+  - first:
+      213: -4578114398273134652
+    second: Yaksha_Idle_Sheet_8
+  - first:
+      213: 6543546378811945016
+    second: Yaksha_Idle_Sheet_9
+  - first:
+      213: 102169577639550846
+    second: Yaksha_Idle_Sheet_10
+  - first:
+      213: 2987712542154580194
+    second: Yaksha_Idle_Sheet_11
+  - first:
+      213: -5161669077046610465
+    second: Yaksha_Idle_Sheet_12
+  - first:
+      213: 1008332680535606032
+    second: Yaksha_Idle_Sheet_13
+  - first:
+      213: -7527254007972210235
+    second: Yaksha_Idle_Sheet_14
+  - first:
+      213: -6189333529732288693
+    second: Yaksha_Idle_Sheet_15
+  - first:
+      213: 4226674726681425991
+    second: Yaksha_Idle_Sheet_16
+  - first:
+      213: 5254371610619687606
+    second: Yaksha_Idle_Sheet_17
+  - first:
+      213: 4362561256551318156
+    second: Yaksha_Idle_Sheet_18
+  - first:
+      213: -9102830457559290748
+    second: Yaksha_Idle_Sheet_19
+  - first:
+      213: 3910255680717058264
+    second: Yaksha_Idle_Sheet_20
+  - first:
+      213: 4189869977366686410
+    second: Yaksha_Idle_Sheet_21
+  - first:
+      213: -6939333324978264050
+    second: Yaksha_Idle_Sheet_22
+  - first:
+      213: 7598419078829801077
+    second: Yaksha_Idle_Sheet_23
+  - first:
+      213: -4189256355022565744
+    second: Yaksha_Idle_Sheet_24
+  - first:
+      213: 3064792291022984205
+    second: Yaksha_Idle_Sheet_25
+  - first:
+      213: 6534723835851941487
+    second: Yaksha_Idle_Sheet_26
+  - first:
+      213: -3929571312202959928
+    second: Yaksha_Idle_Sheet_27
+  - first:
+      213: -521919569347271160
+    second: Yaksha_Idle_Sheet_28
+  - first:
+      213: 502686431892516778
+    second: Yaksha_Idle_Sheet_29
+  - first:
+      213: 2722565596196131262
+    second: Yaksha_Idle_Sheet_30
+  - first:
+      213: -9033341868344685761
+    second: Yaksha_Idle_Sheet_31
+  - first:
+      213: -35611027268139296
+    second: Yaksha_Idle_Sheet_32
+  - first:
+      213: 5777135948278278745
+    second: Yaksha_Idle_Sheet_33
+  - first:
+      213: -5114590832791894991
+    second: Yaksha_Idle_Sheet_34
+  - first:
+      213: -5607205450959017140
+    second: Yaksha_Idle_Sheet_35
+  - first:
+      213: -8831542075818260699
+    second: Yaksha_Idle_Sheet_36
+  - first:
+      213: 3147273499623023776
+    second: Yaksha_Idle_Sheet_37
+  - first:
+      213: 4844986669534462309
+    second: Yaksha_Idle_Sheet_38
+  - first:
+      213: 4939770796796417939
+    second: Yaksha_Idle_Sheet_39
+  - first:
+      213: 2559533468607226580
+    second: Yaksha_Idle_Sheet_40
+  - first:
+      213: -627327864589304842
+    second: Yaksha_Idle_Sheet_41
+  - first:
+      213: -6887478523836365342
+    second: Yaksha_Idle_Sheet_42
+  - first:
+      213: -6511120033737347800
+    second: Yaksha_Idle_Sheet_43
+  - first:
+      213: -7144913033010180935
+    second: Yaksha_Idle_Sheet_44
+  - first:
+      213: 8899893342337263057
+    second: Yaksha_Idle_Sheet_45
+  - first:
+      213: -8977302835403420379
+    second: Yaksha_Idle_Sheet_46
+  - first:
+      213: 1522253577884742418
+    second: Yaksha_Idle_Sheet_47
+  - first:
+      213: -1713614300838710315
+    second: Yaksha_Idle_Sheet_48
+  - first:
+      213: -440737454678340304
+    second: Yaksha_Idle_Sheet_49
+  - first:
+      213: 229362883180607572
+    second: Yaksha_Idle_Sheet_50
+  - first:
+      213: 8125552832946952564
+    second: Yaksha_Idle_Sheet_51
+  - first:
+      213: -3499267127261015835
+    second: Yaksha_Idle_Sheet_52
+  - first:
+      213: -6114988472154996106
+    second: Yaksha_Idle_Sheet_53
+  - first:
+      213: -2146895919276509324
+    second: Yaksha_Idle_Sheet_54
+  - first:
+      213: 5857221082661879206
+    second: Yaksha_Idle_Sheet_55
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -69,7 +216,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 132.5
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -93,7 +240,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -106,7 +253,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,12 +268,12 @@ TextureImporter:
       name: Yaksha_Idle_Sheet_0
       rect:
         serializedVersion: 2
-        x: 83
-        y: 594
-        width: 337
-        height: 435
+        x: 0
+        y: 1012
+        width: 142
+        height: 113
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,12 +290,12 @@ TextureImporter:
       name: Yaksha_Idle_Sheet_1
       rect:
         serializedVersion: 2
-        x: 584
-        y: 594
-        width: 338
-        height: 435
+        x: 0
+        y: 1077
+        width: 7
+        height: 7
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -165,12 +312,12 @@ TextureImporter:
       name: Yaksha_Idle_Sheet_2
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 594
-        width: 337
-        height: 435
+        x: 0
+        y: 0
+        width: 445
+        height: 1028
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -184,15 +331,37 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1045
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a6ccf250d62c360800000000000000
+      internalID: 7188427824280922677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: Yaksha_Idle_Sheet_4
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 594
-        width: 337
-        height: 435
+        x: 11
+        y: 1058
+        width: 12
+        height: 12
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -209,12 +378,12 @@ TextureImporter:
       name: Yaksha_Idle_Sheet_5
       rect:
         serializedVersion: 2
-        x: 83
-        y: 32
-        width: 338
-        height: 433
+        x: 17
+        y: 1086
+        width: 6
+        height: 7
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -231,12 +400,12 @@ TextureImporter:
       name: Yaksha_Idle_Sheet_6
       rect:
         serializedVersion: 2
-        x: 584
-        y: 32
-        width: 338
-        height: 433
+        x: 17
+        y: 1050
+        width: 7
+        height: 7
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -249,11 +418,1089 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 1034
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5045bf12255977200800000000000000
+      internalID: 177774890294400005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 1049
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf14dde5354770c0800000000000000
+      internalID: -4578114398273134652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 441
+        width: 509
+        height: 684
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830316823c85fca50800000000000000
+      internalID: 6543546378811945016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 1055
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f9e0680bafa6100800000000000000
+      internalID: 102169577639550846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 1072
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e06a1e3abc767920800000000000000
+      internalID: 2987712542154580194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1085
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5b48672511e58b0800000000000000
+      internalID: -5161669077046610465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 967
+        width: 71
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0130eb60b315efd00800000000000000
+      internalID: 1008332680535606032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 1062
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c95ea06c52d98790800000000000000
+      internalID: -7527254007972210235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 1095
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f64eb72f11b1aa0800000000000000
+      internalID: -6189333529732288693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 0
+        width: 619
+        height: 1125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 748b7f0254a28aa30800000000000000
+      internalID: 4226674726681425991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 1059
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b232e814274be840800000000000000
+      internalID: 5254371610619687606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1061
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c828f97595eea8c30800000000000000
+      internalID: 4362561256551318156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 1090
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c629e7def3ca180800000000000000
+      internalID: -9102830457559290748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 1051
+        width: 18
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0f71ef2d4044630800000000000000
+      internalID: 3910255680717058264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 1100
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acae308ab88652a30800000000000000
+      internalID: 4189869977366686410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 1078
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08e3aa6b1982bf90800000000000000
+      internalID: -6939333324978264050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 1065
+        width: 49
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e7330e4e1037960800000000000000
+      internalID: 7598419078829801077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 974
+        width: 64
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e05dd6a85ccd5c0800000000000000
+      internalID: -4189256355022565744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 1048
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04d7c8c954588a20800000000000000
+      internalID: 3064792291022984205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 1102
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66ab3dc4b000ba50800000000000000
+      internalID: 6534723835851941487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 1093
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3b39816bb5779c0800000000000000
+      internalID: -3929571312202959928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 1077
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8062bbbbae4c1c8f0800000000000000
+      internalID: -521919569347271160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 1088
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafac5e75a6e9f600800000000000000
+      internalID: 502686431892516778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 1054
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb158f62cfe78c520800000000000000
+      internalID: 2722565596196131262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 1074
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bc6a27e6f13a280800000000000000
+      internalID: -9033341868344685761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 1471
+        y: 1008
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6889995fb718ff0800000000000000
+      internalID: -35611027268139296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 1014
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a244059828c2050800000000000000
+      internalID: 5777135948278278745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 1055
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13448ff5cb25509b0800000000000000
+      internalID: -5114590832791894991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 1044
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b24f0c9543f22b0800000000000000
+      internalID: -5607205450959017140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 1019
+        width: 87
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527cfe7064f007580800000000000000
+      internalID: -8831542075818260699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 1045
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4e70ca29c5dab20800000000000000
+      internalID: 3147273499623023776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 1060
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 561ca13c4b9dc3340800000000000000
+      internalID: 4844986669534462309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 1067
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39716ee1e579d8440800000000000000
+      internalID: 4939770796796417939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 1491
+        y: 1036
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2ae03f02a458320800000000000000
+      internalID: 2559533468607226580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 1067
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb337181a84b47f0800000000000000
+      internalID: -627327864589304842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 1104
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e50a9426c2ca60a0800000000000000
+      internalID: -6887478523836365342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 1062
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82de723a3dad3a5a0800000000000000
+      internalID: -6511120033737347800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 1069
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc8e5ca37b28dc90800000000000000
+      internalID: -7144913033010180935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 1513
+        y: 1058
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d560e857d5c28b70800000000000000
+      internalID: 8899893342337263057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_46
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1058
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52d0cae82a63a6380800000000000000
+      internalID: -8977302835403420379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_47
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 1061
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21333e75091202510800000000000000
+      internalID: 1522253577884742418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_48
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 0
+        width: 441
+        height: 1125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3ba7c5fd40838e0800000000000000
+      internalID: -1713614300838710315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_49
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 33
+        width: 337
+        height: 435
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d00bebe9f22e9f0800000000000000
+      internalID: -440737454678340304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_50
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 0
+        width: 395
+        height: 462
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458b3a8b35cde2300800000000000000
+      internalID: 229362883180607572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_51
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 124
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479d8732043c3c070800000000000000
+      internalID: 8125552832946952564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_52
+      rect:
+        serializedVersion: 2
+        x: 1491
+        y: 50
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e0d761761b107fc0800000000000000
+      internalID: -3499267127261015835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_53
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 38
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672c7971262332ba0800000000000000
+      internalID: -6114988472154996106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_54
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 41
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477b9c14981b432e0800000000000000
+      internalID: -2146895919276509324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yaksha_Idle_Sheet_55
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 25
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ad7df2ba87094150800000000000000
+      internalID: 5857221082661879206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 65ffaf55999ab5a4f8527996f647fec5
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -265,11 +1512,60 @@ TextureImporter:
     nameFileIdTable:
       Yaksha_Idle_Sheet_0: 8892764043429237532
       Yaksha_Idle_Sheet_1: -457820242429635208
+      Yaksha_Idle_Sheet_10: 102169577639550846
+      Yaksha_Idle_Sheet_11: 2987712542154580194
+      Yaksha_Idle_Sheet_12: -5161669077046610465
+      Yaksha_Idle_Sheet_13: 1008332680535606032
+      Yaksha_Idle_Sheet_14: -7527254007972210235
+      Yaksha_Idle_Sheet_15: -6189333529732288693
+      Yaksha_Idle_Sheet_16: 4226674726681425991
+      Yaksha_Idle_Sheet_17: 5254371610619687606
+      Yaksha_Idle_Sheet_18: 4362561256551318156
+      Yaksha_Idle_Sheet_19: -9102830457559290748
       Yaksha_Idle_Sheet_2: -3416469254126319269
+      Yaksha_Idle_Sheet_20: 3910255680717058264
+      Yaksha_Idle_Sheet_21: 4189869977366686410
+      Yaksha_Idle_Sheet_22: -6939333324978264050
+      Yaksha_Idle_Sheet_23: 7598419078829801077
+      Yaksha_Idle_Sheet_24: -4189256355022565744
+      Yaksha_Idle_Sheet_25: 3064792291022984205
+      Yaksha_Idle_Sheet_26: 6534723835851941487
+      Yaksha_Idle_Sheet_27: -3929571312202959928
+      Yaksha_Idle_Sheet_28: -521919569347271160
+      Yaksha_Idle_Sheet_29: 502686431892516778
       Yaksha_Idle_Sheet_3: 7188427824280922677
+      Yaksha_Idle_Sheet_30: 2722565596196131262
+      Yaksha_Idle_Sheet_31: -9033341868344685761
+      Yaksha_Idle_Sheet_32: -35611027268139296
+      Yaksha_Idle_Sheet_33: 5777135948278278745
+      Yaksha_Idle_Sheet_34: -5114590832791894991
+      Yaksha_Idle_Sheet_35: -5607205450959017140
+      Yaksha_Idle_Sheet_36: -8831542075818260699
+      Yaksha_Idle_Sheet_37: 3147273499623023776
+      Yaksha_Idle_Sheet_38: 4844986669534462309
+      Yaksha_Idle_Sheet_39: 4939770796796417939
       Yaksha_Idle_Sheet_4: -4216449054401416041
+      Yaksha_Idle_Sheet_40: 2559533468607226580
+      Yaksha_Idle_Sheet_41: -627327864589304842
+      Yaksha_Idle_Sheet_42: -6887478523836365342
+      Yaksha_Idle_Sheet_43: -6511120033737347800
+      Yaksha_Idle_Sheet_44: -7144913033010180935
+      Yaksha_Idle_Sheet_45: 8899893342337263057
+      Yaksha_Idle_Sheet_46: -8977302835403420379
+      Yaksha_Idle_Sheet_47: 1522253577884742418
+      Yaksha_Idle_Sheet_48: -1713614300838710315
+      Yaksha_Idle_Sheet_49: -440737454678340304
       Yaksha_Idle_Sheet_5: 609525520261684477
+      Yaksha_Idle_Sheet_50: 229362883180607572
+      Yaksha_Idle_Sheet_51: 8125552832946952564
+      Yaksha_Idle_Sheet_52: -3499267127261015835
+      Yaksha_Idle_Sheet_53: -6114988472154996106
+      Yaksha_Idle_Sheet_54: -2146895919276509324
+      Yaksha_Idle_Sheet_55: 5857221082661879206
       Yaksha_Idle_Sheet_6: -5544869158774120247
+      Yaksha_Idle_Sheet_7: 177774890294400005
+      Yaksha_Idle_Sheet_8: -4578114398273134652
+      Yaksha_Idle_Sheet_9: 6543546378811945016
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
