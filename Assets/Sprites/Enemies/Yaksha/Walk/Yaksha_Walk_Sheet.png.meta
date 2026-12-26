@@ -75,7 +75,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 60
+  spritePixelsToUnits: 132.5
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -99,7 +99,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,7 +112,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -127,10 +127,10 @@ TextureImporter:
       name: Yaksha_Walk_Sheet_0
       rect:
         serializedVersion: 2
-        x: 148
-        y: 469
-        width: 179
-        height: 197
+        x: 83
+        y: 594
+        width: 337
+        height: 435
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,10 +149,10 @@ TextureImporter:
       name: Yaksha_Walk_Sheet_1
       rect:
         serializedVersion: 2
-        x: 591
-        y: 466
-        width: 182
-        height: 197
+        x: 584
+        y: 594
+        width: 337
+        height: 435
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,10 +171,10 @@ TextureImporter:
       name: Yaksha_Walk_Sheet_2
       rect:
         serializedVersion: 2
-        x: 1040
-        y: 469
-        width: 185
-        height: 191
+        x: 1084
+        y: 593
+        width: 337
+        height: 436
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,10 +193,10 @@ TextureImporter:
       name: Yaksha_Walk_Sheet_3
       rect:
         serializedVersion: 2
-        x: 1484
-        y: 469
-        width: 188
-        height: 191
+        x: 1584
+        y: 594
+        width: 337
+        height: 435
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,10 +215,10 @@ TextureImporter:
       name: Yaksha_Walk_Sheet_4
       rect:
         serializedVersion: 2
-        x: 136
-        y: 27
-        width: 194
-        height: 188
+        x: 83
+        y: 32
+        width: 337
+        height: 433
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,10 +237,10 @@ TextureImporter:
       name: Yaksha_Walk_Sheet_5
       rect:
         serializedVersion: 2
-        x: 595
-        y: 27
-        width: 173
-        height: 188
+        x: 584
+        y: 32
+        width: 337
+        height: 433
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -259,10 +259,10 @@ TextureImporter:
       name: Yaksha_Walk_Sheet_7
       rect:
         serializedVersion: 2
-        x: 1041
-        y: 27
-        width: 176
-        height: 188
+        x: 1084
+        y: 32
+        width: 337
+        height: 441
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,10 +281,10 @@ TextureImporter:
       name: Yaksha_Walk_Sheet_8
       rect:
         serializedVersion: 2
-        x: 1486
-        y: 27
-        width: 176
-        height: 188
+        x: 1584
+        y: 32
+        width: 337
+        height: 448
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -99,4 +99,9 @@ public class PlayerController : MonoBehaviour
 
         returnTimer = returnDelay;
     }
+
+    public void PlayBlock()
+    {
+        animator.Play("Kun_Karpear", 0, 0f);
+    }
 }

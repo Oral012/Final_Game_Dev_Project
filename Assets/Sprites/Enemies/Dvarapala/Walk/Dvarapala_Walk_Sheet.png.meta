@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 68
+  spritePixelsToUnits: 152.0
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -96,7 +96,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -109,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -124,10 +124,10 @@ TextureImporter:
       name: Dvarapala_Walk_Sheet_0
       rect:
         serializedVersion: 2
-        x: 170
-        y: 466
-        width: 146
-        height: 176
+        x: 98
+        y: 593
+        width: 361
+        height: 441
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -146,10 +146,10 @@ TextureImporter:
       name: Dvarapala_Walk_Sheet_1
       rect:
         serializedVersion: 2
-        x: 603
-        y: 466
-        width: 155
-        height: 176
+        x: 599
+        y: 593
+        width: 360
+        height: 440
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -168,10 +168,10 @@ TextureImporter:
       name: Dvarapala_Walk_Sheet_2
       rect:
         serializedVersion: 2
-        x: 1047
-        y: 466
-        width: 155
-        height: 176
+        x: 1098
+        y: 592
+        width: 361
+        height: 443
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -190,10 +190,10 @@ TextureImporter:
       name: Dvarapala_Walk_Sheet_3
       rect:
         serializedVersion: 2
-        x: 1494
-        y: 466
-        width: 164
-        height: 176
+        x: 1563
+        y: 593
+        width: 396
+        height: 442
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -212,10 +212,10 @@ TextureImporter:
       name: Dvarapala_Walk_Sheet_4
       rect:
         serializedVersion: 2
-        x: 149
-        y: 18
-        width: 161
-        height: 173
+        x: 94
+        y: 30
+        width: 366
+        height: 445
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -234,10 +234,10 @@ TextureImporter:
       name: Dvarapala_Walk_Sheet_5
       rect:
         serializedVersion: 2
-        x: 601
-        y: 21
-        width: 161
-        height: 170
+        x: 597
+        y: 30
+        width: 362
+        height: 444
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -256,10 +256,10 @@ TextureImporter:
       name: Dvarapala_Walk_Sheet_6
       rect:
         serializedVersion: 2
-        x: 1054
-        y: 21
-        width: 152
-        height: 170
+        x: 1092
+        y: 29
+        width: 365
+        height: 448
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -278,10 +278,10 @@ TextureImporter:
       name: Dvarapala_Walk_Sheet_7
       rect:
         serializedVersion: 2
-        x: 1514
-        y: 21
-        width: 140
-        height: 170
+        x: 1568
+        y: 29
+        width: 390
+        height: 449
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

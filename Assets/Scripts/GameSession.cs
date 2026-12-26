@@ -168,6 +168,16 @@ public class GameSession : MonoBehaviour
         hp = Mathf.Max(0, hp - damage);
         combo = 0;   // getting hit breaks the combo
 
+        // Play Kun's block animation when hit by an enemy.
+        if (GameUI.Instance != null && GameUI.Instance.player != null)
+        {
+            PlayerController player = GameUI.Instance.player.GetComponent<PlayerController>();
+            if (player != null)
+            {
+                player.PlayBlock();
+            }
+        }
+
         // Added: enemy attack sound.
         TypingFeedback feedback = GetComponent<TypingFeedback>();
         if (feedback != null)
