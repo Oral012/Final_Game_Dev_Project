@@ -23,9 +23,6 @@ TextureImporter:
   - first:
       213: 3760929193263824584
     second: Dvarapala_Attack_Sheet_6
-  - first:
-      213: 8809595229805241404
-    second: Dvarapala_Attack_Sheet_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +69,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 152.0
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -96,7 +93,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -109,7 +106,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,37 +118,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Dvarapala_Attack_Sheet_0
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 596
-        width: 426
-        height: 490
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ac1907ee9551bbfd0800000000000000
-      internalID: -2325241306610101814
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Dvarapala_Attack_Sheet_1
       rect:
         serializedVersion: 2
-        x: 38
-        y: 22
-        width: 435
-        height: 392
+        x: 83
+        y: 594
+        width: 373
+        height: 441
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -168,12 +143,12 @@ TextureImporter:
       name: Dvarapala_Attack_Sheet_2
       rect:
         serializedVersion: 2
-        x: 514
-        y: 23
-        width: 616
-        height: 467
+        x: 584
+        y: 593
+        width: 372
+        height: 442
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,12 +165,12 @@ TextureImporter:
       name: Dvarapala_Attack_Sheet_3
       rect:
         serializedVersion: 2
-        x: 585
-        y: 596
-        width: 368
-        height: 436
+        x: 997
+        y: 593
+        width: 393
+        height: 429
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,12 +187,12 @@ TextureImporter:
       name: Dvarapala_Attack_Sheet_4
       rect:
         serializedVersion: 2
-        x: 999
-        y: 596
-        width: 388
-        height: 475
+        x: 1543
+        y: 593
+        width: 452
+        height: 419
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -234,12 +209,12 @@ TextureImporter:
       name: Dvarapala_Attack_Sheet_5
       rect:
         serializedVersion: 2
-        x: 1479
-        y: 184
-        width: 513
-        height: 921
+        x: 38
+        y: 20
+        width: 451
+        height: 395
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -256,12 +231,12 @@ TextureImporter:
       name: Dvarapala_Attack_Sheet_6
       rect:
         serializedVersion: 2
-        x: 456
-        y: 91
-        width: 30
-        height: 37
+        x: 584
+        y: 30
+        width: 372
+        height: 447
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -274,33 +249,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Dvarapala_Attack_Sheet_7
-      rect:
-        serializedVersion: 2
-        x: 465
-        y: 57
-        width: 17
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c34648faf28f14a70800000000000000
-      internalID: 8809595229805241404
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 10612f4ce40da224bbc9c32cf990d4c1
     internalID: 0
     vertices: []
     indices: 
@@ -317,7 +270,6 @@ TextureImporter:
       Dvarapala_Attack_Sheet_4: 7530506935934250437
       Dvarapala_Attack_Sheet_5: 4432257029872109158
       Dvarapala_Attack_Sheet_6: 3760929193263824584
-      Dvarapala_Attack_Sheet_7: 8809595229805241404
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

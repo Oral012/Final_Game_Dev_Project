@@ -14,15 +14,6 @@ TextureImporter:
   - first:
       213: -4156480237159758768
     second: Yaksha_Hit_Sheet_3
-  - first:
-      213: -8643654043245875304
-    second: Yaksha_Hit_Sheet_4
-  - first:
-      213: -2885619886646469575
-    second: Yaksha_Hit_Sheet_5
-  - first:
-      213: 4016726213534427058
-    second: Yaksha_Hit_Sheet_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -69,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 132.5
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -93,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -106,7 +97,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,10 +112,10 @@ TextureImporter:
       name: Yaksha_Hit_Sheet_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 59
-        width: 418
-        height: 968
+        x: 83
+        y: 594
+        width: 390
+        height: 435
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,10 +134,10 @@ TextureImporter:
       name: Yaksha_Hit_Sheet_1
       rect:
         serializedVersion: 2
-        x: 393
-        y: 973
-        width: 26
-        height: 36
+        x: 579
+        y: 594
+        width: 350
+        height: 337
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -165,10 +156,10 @@ TextureImporter:
       name: Yaksha_Hit_Sheet_2
       rect:
         serializedVersion: 2
-        x: 416
-        y: 952
-        width: 46
-        height: 43
+        x: 1088
+        y: 594
+        width: 312
+        height: 321
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,10 +178,10 @@ TextureImporter:
       name: Yaksha_Hit_Sheet_3
       rect:
         serializedVersion: 2
-        x: 479
-        y: 0
-        width: 586
-        height: 1122
+        x: 1582
+        y: 594
+        width: 344
+        height: 329
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -201,72 +192,6 @@ TextureImporter:
       bones: []
       spriteID: 054492c0f373156c0800000000000000
       internalID: -4156480237159758768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Yaksha_Hit_Sheet_4
-      rect:
-        serializedVersion: 2
-        x: 1503
-        y: 595
-        width: 423
-        height: 396
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 89fe5f691729b0880800000000000000
-      internalID: -8643654043245875304
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Yaksha_Hit_Sheet_5
-      rect:
-        serializedVersion: 2
-        x: 427
-        y: 924
-        width: 71
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 93c52a3700834f7d0800000000000000
-      internalID: -2885619886646469575
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Yaksha_Hit_Sheet_6
-      rect:
-        serializedVersion: 2
-        x: 1058
-        y: 0
-        width: 906
-        height: 913
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2b728bda5374eb730800000000000000
-      internalID: 4016726213534427058
       vertices: []
       indices: 
       edges: []
@@ -289,9 +214,6 @@ TextureImporter:
       Yaksha_Hit_Sheet_1: 340697197566127648
       Yaksha_Hit_Sheet_2: 13990071916276075
       Yaksha_Hit_Sheet_3: -4156480237159758768
-      Yaksha_Hit_Sheet_4: -8643654043245875304
-      Yaksha_Hit_Sheet_5: -2885619886646469575
-      Yaksha_Hit_Sheet_6: 4016726213534427058
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

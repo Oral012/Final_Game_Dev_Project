@@ -69,7 +69,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 152.0
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -93,7 +93,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -106,7 +106,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,10 +121,10 @@ TextureImporter:
       name: Dvarapala_Death_Sheet_0
       rect:
         serializedVersion: 2
-        x: 86
-        y: 596
-        width: 367
-        height: 436
+        x: 83
+        y: 594
+        width: 373
+        height: 441
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,10 +143,10 @@ TextureImporter:
       name: Dvarapala_Death_Sheet_1
       rect:
         serializedVersion: 2
-        x: 566
-        y: 596
-        width: 402
-        height: 364
+        x: 563
+        y: 594
+        width: 408
+        height: 369
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -165,10 +165,10 @@ TextureImporter:
       name: Dvarapala_Death_Sheet_2
       rect:
         serializedVersion: 2
-        x: 1067
-        y: 580
-        width: 416
-        height: 532
+        x: 1064
+        y: 577
+        width: 407
+        height: 316
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,10 +187,10 @@ TextureImporter:
       name: Dvarapala_Death_Sheet_3
       rect:
         serializedVersion: 2
-        x: 1553
-        y: 435
-        width: 422
-        height: 447
+        x: 1550
+        y: 574
+        width: 428
+        height: 311
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -209,10 +209,10 @@ TextureImporter:
       name: Dvarapala_Death_Sheet_4
       rect:
         serializedVersion: 2
-        x: 38
-        y: 17
-        width: 440
-        height: 226
+        x: 36
+        y: 14
+        width: 444
+        height: 231
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -231,10 +231,10 @@ TextureImporter:
       name: Dvarapala_Death_Sheet_5
       rect:
         serializedVersion: 2
-        x: 525
-        y: 15
-        width: 465
-        height: 176
+        x: 522
+        y: 12
+        width: 471
+        height: 182
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -253,10 +253,10 @@ TextureImporter:
       name: Dvarapala_Death_Sheet_6
       rect:
         serializedVersion: 2
-        x: 1010
-        y: 13
-        width: 743
-        height: 253
+        x: 1008
+        y: 10
+        width: 496
+        height: 164
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

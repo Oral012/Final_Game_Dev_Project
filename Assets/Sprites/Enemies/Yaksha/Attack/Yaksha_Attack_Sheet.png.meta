@@ -20,6 +20,12 @@ TextureImporter:
   - first:
       213: -1089228705310369961
     second: Yaksha_Attack_Sheet_5
+  - first:
+      213: -1669720401255504063
+    second: Yaksha_Attack_Sheet_6
+  - first:
+      213: 7190488414537224535
+    second: Yaksha_Attack_Sheet_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -66,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 132.5
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -90,7 +96,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -103,7 +109,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -118,12 +124,12 @@ TextureImporter:
       name: Yaksha_Attack_Sheet_0
       rect:
         serializedVersion: 2
-        x: 68
-        y: 597
-        width: 385
-        height: 528
+        x: 83
+        y: 594
+        width: 372
+        height: 435
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -140,12 +146,12 @@ TextureImporter:
       name: Yaksha_Attack_Sheet_1
       rect:
         serializedVersion: 2
-        x: 585
-        y: 595
-        width: 404
-        height: 516
+        x: 584
+        y: 594
+        width: 394
+        height: 435
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,37 +165,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Yaksha_Attack_Sheet_2
-      rect:
-        serializedVersion: 2
-        x: 1032
-        y: 9
-        width: 453
-        height: 1115
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9b8d66f5c4e118460800000000000000
-      internalID: 7242102989155391673
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Yaksha_Attack_Sheet_3
       rect:
         serializedVersion: 2
-        x: 1531
-        y: 330
-        width: 469
-        height: 752
+        x: 1061
+        y: 591
+        width: 427
+        height: 432
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -206,12 +190,12 @@ TextureImporter:
       name: Yaksha_Attack_Sheet_4
       rect:
         serializedVersion: 2
-        x: 30
-        y: 0
-        width: 519
-        height: 379
+        x: 1528
+        y: 591
+        width: 463
+        height: 492
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -228,12 +212,12 @@ TextureImporter:
       name: Yaksha_Attack_Sheet_5
       rect:
         serializedVersion: 2
-        x: 586
-        y: 32
-        width: 379
-        height: 466
+        x: 27
+        y: 11
+        width: 477
+        height: 371
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -246,11 +230,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Yaksha_Attack_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 32
+        width: 470
+        height: 433
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7519d0ebd1fb9c360800000000000000
+      internalID: 7190488414537224535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 66744ae48367d75498695e8854cac402
     internalID: 0
     vertices: []
     indices: 
@@ -266,6 +272,8 @@ TextureImporter:
       Yaksha_Attack_Sheet_3: 1752286027532793493
       Yaksha_Attack_Sheet_4: 1347706797830587767
       Yaksha_Attack_Sheet_5: -1089228705310369961
+      Yaksha_Attack_Sheet_6: -1669720401255504063
+      Yaksha_Attack_Sheet_7: 7190488414537224535
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
