@@ -61,7 +61,7 @@ public class GameUI : MonoBehaviour
     // Added: a Khmer word shown as a picture (TextMeshPro draws Khmer wrong), with a gold progress bar under it
     // that fills as the player types, because a picture can't colour the typed letters one by one.
     // Changed (2026-12-25): typed syllables also turn gold (picture `typed`, cut to the typed width).
-    class KhmerWord { public RectTransform root; public RawImage picture, typed; public Image progress; }
+    class KhmerWord { public RectTransform root; public RawImage picture, typed; public Image progress; public Texture2D painted; public string paintedKey; }   // Changed (2026-12-26): painted = word with typed letters gold
     KhmerWord typingKhmer;   // Added: the Khmer word in the typing box at Kun's feet
     // Added (2026-12-25): the wrong-keyboard hint. (The "NEXT" key chip was removed 2026-12-25.)
     RectTransform keyboardHint;
@@ -73,6 +73,7 @@ public class GameUI : MonoBehaviour
     RectTransform canvasRect;
     Renderer playerRenderer;
     int wave = 1, score, combo;
+    float cameraX = float.NaN;   // Added: where the camera sits in the scene
 
     void Awake()
     {
@@ -123,6 +124,12 @@ public class GameUI : MonoBehaviour
     {
         var cam = Camera.main;
         if (!cam) return;
+        // Added: a screen narrower than 16:9 (many laptops are 16:10) shows less of the sides and cut off Kun.
+        // Moving the camera left keeps the left edge where it is on 16:9. 16:9 and wider screens don't change.
+        if (float.IsNaN(cameraX)) cameraX = cam.transform.position.x;
+        var camPos = cam.transform.position;
+        camPos.x = cameraX - Mathf.Max(0f, 16f / 9f - cam.aspect) * cam.orthographicSize;
+        cam.transform.position = camPos;
         if (playerRenderer)
         {
             var b = playerRenderer.bounds;
@@ -395,6 +402,25 @@ public class GameUI : MonoBehaviour
     // Returns the size it takes up.
     Vector2 ShowKhmerWord(KhmerWord k, string word, int typed, float fontSize, float maxWidth, float maxHeight, Color restColor)
     {
+        // Changed (2026-12-26): every typed key turns its own letter gold, like the English words, with no
+        // progress line (Thida). Uses the word's order map; the old syllable picture + bar is only a fallback.
+        string key = word + "|" + typed + "|" + ColorUtility.ToHtmlStringRGBA(restColor);
+        bool painted = key == k.paintedKey || KhmerWords.PaintTyped(word, typed, restColor, Gold, ref k.painted);
+        if (painted)
+        {
+            k.paintedKey = key;
+            Vector2 drawn = FitKhmer(k.painted, fontSize, maxWidth, maxHeight);
+            k.root.gameObject.SetActive(true);
+            k.picture.texture = k.painted;
+            k.picture.color = Color.white;
+            k.picture.rectTransform.anchoredPosition = Vector2.zero;
+            k.picture.rectTransform.sizeDelta = drawn;
+            k.typed.enabled = false;
+            k.progress.transform.parent.gameObject.SetActive(false);
+            k.root.sizeDelta = drawn;
+            return drawn;
+        }
+
         Texture2D picture = KhmerWords.WordPicture(word);
         float height = picture.height * fontSize * KhmerWords.Scale / KhmerWords.RenderSize;
         float width = picture.width * height / picture.height;
@@ -418,6 +444,16 @@ public class GameUI : MonoBehaviour
         Vector2 size = new Vector2(width, height + 7f);   // picture + gap + 3 px bar
         k.root.sizeDelta = size;
         return size;
+    }
+
+    // Added (2026-12-26): size of a Khmer picture drawn KhmerWords.Scale bigger than Latin text of fontSize, shrunk to fit.
+    static Vector2 FitKhmer(Texture2D picture, float fontSize, float maxWidth, float maxHeight)
+    {
+        float height = picture.height * fontSize * KhmerWords.Scale / KhmerWords.RenderSize;
+        float width = picture.width * height / picture.height;
+        if (maxWidth > 0f && width > maxWidth) { height *= maxWidth / width; width = maxWidth; }
+        if (maxHeight > 0f && height > maxHeight) { width *= maxHeight / height; height = maxHeight; }
+        return new Vector2(width, height);
     }
 
     // Added (2026-12-25): called by enemy.cs when a key is ignored because it is in the other script,

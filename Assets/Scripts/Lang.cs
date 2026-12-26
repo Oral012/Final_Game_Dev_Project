@@ -92,8 +92,13 @@ public class LocText : MonoBehaviour
     {
         if (text.text != shownText || Lang.Current != shownLanguage) Refresh();
         if (!showingPicture) return;
-        picture.color = text.color;
-        if (field) picture.enabled = string.IsNullOrEmpty(field.text);
+        Color color = text.color;
+        if (field)
+        {
+            color.a = 1f;   // Changed: Refresh hides the English hint with alpha 0, which hid this Khmer hint too
+            picture.enabled = string.IsNullOrEmpty(field.text);
+        }
+        picture.color = color;
     }
 
     void Refresh()

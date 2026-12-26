@@ -13,9 +13,9 @@ public class enemy : MonoBehaviour
     // Added: tells TypingFeedback which enemy a correct letter hit, so it can flash it and play a sound.
     public static event Action<enemy> OnEnemyHit;
 
-    // Neak Ta position Y= -2.87
+    // Neak Ta position Y= -2.95
     // Tiger Spirit position Y= -2.85
-    // Dvarapala position Y= -2.9891
+    // Dvarapala position Y= -2.65
     // Yaksha position Y= -2.39
     [SerializeField] private int enemyType; // 0=Neak Ta, 1=Tiger Spirit, 2=Dvarapala, 3=Yaksha
     [SerializeField] private TextAsset wordList;
@@ -106,13 +106,13 @@ public class enemy : MonoBehaviour
         switch (enemyType)
         {
             case 0:
-                yPos = -2.87f;
+                yPos = -2.95f; // Changed: Neak Ta is as tall as Kun now, so his feet stay on the ground
                 break;
             case 1:
                 yPos = -2.85f;
                 break;
             case 2:
-                yPos = -2.9891f;
+                yPos = -2.65f; // Changed: Dvarapala is bigger now, so his feet stay on the ground
                 break;
             case 3:
                 yPos = -2.39f;
@@ -561,6 +561,20 @@ public class enemy : MonoBehaviour
         animator.SetBool("isWalk", false);
         animator.SetBool("isDead", true);
         StartCoroutine(CompleteDeathAfterAnimation(deathStateHash));
+    }
+
+    // Added: the death pictures get shorter as the enemy falls, which left the body floating in the air.
+    // This keeps the bottom of the picture on the ground. It runs after the animation changes the picture.
+    private void LateUpdate()
+    {
+        if (!isDead)
+        {
+            return;
+        }
+
+        float groundY = enemyType == 1 ? -3.4f : -4f; // Tiger Spirit walks a little higher than the others
+        float feetY = GetComponent<SpriteRenderer>().bounds.min.y;
+        transform.position += new Vector3(0f, groundY - feetY, 0f);
     }
 
     private string GetDeathStatePath()

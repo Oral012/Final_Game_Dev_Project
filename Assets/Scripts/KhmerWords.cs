@@ -51,6 +51,48 @@ public static class KhmerWords
         return progress.TryGetValue(Name("w", word), out float[] e) && typed - 1 < e.Length ? e[typed - 1] : 0f;
     }
 
+    // Added (2026-12-26): order maps (Resources/KunKhmer/order/o<hex>.png, made by make_khmer_images.py).
+    // Alpha is the word's ink and red says which character drew each pixel (1 = first character), so every
+    // typed key turns its own letter gold at once, like the English words, even vowels drawn before their consonant.
+    private static readonly Dictionary<string, Color32[]> orders = new Dictionary<string, Color32[]>();
+    private static readonly Dictionary<string, Vector2Int> orderSizes = new Dictionary<string, Vector2Int>();
+
+    /// Draws `word` into `target` with the first `typed` characters in `gold` and the rest in `rest`.
+    /// Returns false when the word has no readable order map (then the caller uses the old picture).
+    public static bool PaintTyped(string word, int typed, Color32 rest, Color32 gold, ref Texture2D target)
+    {
+        if (string.IsNullOrEmpty(word) || !IsKhmer(word[0])) return false;
+        if (!orders.TryGetValue(word, out Color32[] map))
+        {
+            Texture2D file = Resources.Load<Texture2D>("KunKhmer/order/" + Name("o", word));
+            map = file != null && file.isReadable ? file.GetPixels32() : null;
+            if (map != null) orderSizes[word] = new Vector2Int(file.width, file.height);
+            else Debug.LogWarning("KhmerWords: no readable order map Resources/KunKhmer/order/" + Name("o", word) + ".png for " + word);
+            orders[word] = map;
+        }
+        if (map == null) return false;
+
+        Vector2Int size = orderSizes[word];
+        if (target == null || target.width != size.x || target.height != size.y)
+        {
+            if (target != null) Object.Destroy(target);
+            target = new Texture2D(size.x, size.y, TextureFormat.RGBA32, true);
+            target.filterMode = FilterMode.Trilinear;   // same as the word pictures: smooth when shrunk
+            target.mipMapBias = -0.5f;
+            target.wrapMode = TextureWrapMode.Clamp;
+        }
+        var pixels = new Color32[map.Length];
+        for (int i = 0; i < map.Length; i++)
+        {
+            Color32 c = map[i].r >= 1 && map[i].r <= typed ? gold : rest;
+            c.a = (byte)(map[i].a * c.a / 255);
+            pixels[i] = c;
+        }
+        target.SetPixels32(pixels);
+        target.Apply(true);
+        return true;
+    }
+
     /// Picture of the key to press after `typed` characters (the subscript key ្ is shown with its consonant), or null.
     public static Texture2D NextKeyPicture(string word, int typed)
     {

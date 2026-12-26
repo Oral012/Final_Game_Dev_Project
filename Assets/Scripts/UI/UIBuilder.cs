@@ -243,7 +243,7 @@ public class UIBuilder : MonoBehaviour
         // and the enemies left count is a gold number in its own chip so it is easy to spot.
         ui.waveLabel = Txt(f, "WaveLabel", hud, TR, new Vector2(-112, -26), new Vector2(110, 26), "WAVE", 20, Cream, TextAlignmentOptions.Right, true);
         ui.waveLabel.characterSpacing = 6;
-        ui.waveText = Txt(f, "Wave", hud, TR, new Vector2(-84, -24), new Vector2(40, 28), "1", 24, Cream, TextAlignmentOptions.Right, true);
+        ui.waveText = Txt(f, "Wave", hud, TR, new Vector2(-96, -24), new Vector2(40, 28), "1", 24, Cream, TextAlignmentOptions.Right, true);
         var foes = Round(Img("EnemiesLeftChip", hud, TR, new Vector2(-84, -58), new Vector2(150, 30), GameUI.Hex("#080D08", 0.85f)), 12);
         Inset(Ring(Img("Outline", foes.transform, Center, Vector2.zero, Vector2.zero, Sand), 12).rectTransform, 0);
         ui.enemiesLeftText = Txt(f, "EnemiesLeft", foes.transform, ML, new Vector2(12, 0), new Vector2(40, 26), "0", 20, Gold, TextAlignmentOptions.Left, true);
