@@ -4,6 +4,11 @@ A 2D typing action game made with Unity. Type the word above each enemy to strik
 
 **Type fast. Fight hard. Protect the temple.**
 
+## Demo & Download
+
+- **Gameplay Demo:** [Watch on YouTube](https://www.youtube.com/watch?v=r_Huz26eKE4)
+- **Built Game:** [Download from Google Drive](https://drive.google.com/drive/folders/1R3YLpUBI1gQrnLnuACQlCf5CL1t9vRt8?usp=sharing)
+
 ## Features
 
 - Type in **Khmer script** or **romanized Khmer** (Latin letters), from a bank of 187 words
